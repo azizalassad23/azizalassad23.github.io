@@ -4,8 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portofolio M. Aziz Al Assad</title>
-<meta name="claude:search" content="Portofolio M. Aziz Al Assad untuk posisi System Analyst Officer. Berisi studi kasus sistem akademik SASMA-GM dan aplikasi seleksi olimpiade SSO, 11 aplikasi web yang dipisah antara pengumpul data lewat Apps Script dan yang berjalan di browser, proyek IoT PJU adaptif berbasis LoRa dan pencatat suhu ESP32, serta rencana proyek berikutnya, dan rencana proyek berikutnya. Tampilan kertas hangat dan hijau tua dengan indeks karya bergaya tipografi, seperti dokumen analisis sistem.">
-<meta name="description" content="Portofolio M. Aziz Al Assad, S.T., Gr.: studi kasus SASMA-GM dan SSO serta proyek IoT.">
+<meta name="claude:search" content="Portofolio M. Aziz Al Assad untuk posisi System Analyst Officer, dalam bahasa Indonesia dan Inggris lewat tombol ID/EN. Berisi studi kasus sistem akademik SASMA-GM dan aplikasi seleksi olimpiade SSO lengkap dengan diagram use case, ERD, sequence, dan activity serta contoh dokumen operasional PDF, 11 aplikasi web yang dipisah antara pengumpul data lewat Apps Script dan yang berjalan di browser, proyek IoT PJU adaptif berbasis LoRa dan pencatat suhu ESP32, serta rencana proyek berikutnya. Tampilan kertas hangat dan hijau tua dengan indeks karya bergaya tipografi, seperti dokumen analisis sistem.">
+<meta name="description" content="Portofolio M. Aziz Al Assad, S.T., Gr.: studi kasus SASMA-GM dan SSO, aplikasi web, serta proyek IoT.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://azizalassad23.github.io/">
+<meta property="og:title" content="M. Aziz Al Assad · Portofolio System Analyst">
+<meta property="og:description" content="Guru informatika yang merancang dan menjalankan sistem sekolah: SASMA-GM, SSO, aplikasi web, dan IoT.">
+<meta property="og:image" content="https://azizalassad23.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,7 +27,6 @@
 --acc:light-dark(#2f6b34,#9cc97a);
 --field:#123a2a;--field2:#194a35;--leaf:#a9d46c;
 --mono:"IBM Plex Mono",ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
@@ -48,6 +57,11 @@ nav b{font-weight:600;font-size:16px;color:#f3efe6;white-space:nowrap}
 nav .scroll{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 nav .scroll a{flex:none;color:#cfd8cf;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
 nav .scroll a:hover{background:#ffffff10;color:#fff}
+.lang{display:flex;flex:none;gap:2px;border:1px solid #ffffff24;border-radius:10px;padding:2px}
+.lang button{background:none;border:0;cursor:pointer;font:500 13px var(--mono);color:#cfd8cf;min-width:44px;min-height:40px;border-radius:8px;transition:background-color .15s var(--ease)}
+.lang button:hover{background:#ffffff10;color:#fff}
+.lang button[aria-pressed=true]{background:#ffffff1f;color:#fff}
+@media (max-width:600px){nav .wrap{gap:12px}nav b{display:none}nav .scroll{margin-left:0}.lang{margin-left:auto}}
 
 /* hero */
 header{background:var(--field);color:#f3efe6}
@@ -74,6 +88,8 @@ html{scroll-behavior:smooth}
 /* profil */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,6vw,80px);align-items:start}
 .two .lead+.lead{margin-top:12px}
+.bridge{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.bridge p{color:var(--ink2);margin-top:8px;max-width:62ch}
 .kit>div{display:grid;grid-template-columns:12em minmax(0,1fr);gap:12px;padding-block:16px;border-bottom:1px solid var(--line)}
 .kit>div:first-child{padding-top:4px}
 .kit h4{padding-top:2px}
@@ -114,6 +130,20 @@ html{scroll-behavior:smooth}
 .res ul{columns:2;column-gap:48px;color:var(--ink2);font-size:15px}
 .res li{break-inside:avoid}
 
+/* diagram & dokumen */
+.uml{border-top:1px solid var(--line);padding:clamp(24px,4vw,40px)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.figs figure{margin:0}
+.figs a{display:block;text-align:center;background:#fdfbf7;border:1px solid var(--line);border-radius:12px;padding:12px;transition:border-color .15s var(--ease)}
+.figs a:hover{border-color:var(--mute)}
+.figs img{display:inline-block;vertical-align:top;width:auto;max-width:100%;height:auto;max-height:420px}
+.figs figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
+.figs figcaption span{font-family:var(--mono);font-size:12px;color:var(--mute);margin-left:8px;white-space:nowrap}
+.doc{display:grid;grid-template-columns:12em minmax(0,1fr);gap:4px 24px;align-items:baseline;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.doc a{font-weight:500}
+.doc p{color:var(--ink2);font-size:15px;grid-column:2}
+@media (max-width:760px){.figs{grid-template-columns:minmax(0,1fr)}.doc{grid-template-columns:minmax(0,1fr)}.doc p{grid-column:auto}}
+
 /* aplikasi */
 .apps{display:grid;gap:48px;margin-top:40px}
 .grp h3{font-size:20px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--ink)}
@@ -152,7 +182,9 @@ html{scroll-behavior:smooth}
 footer{background:var(--field);color:#f3efe6;padding:32px max(5vw,16px)}
 .skip{position:absolute;left:16px;top:-64px;z-index:9;background:var(--leaf);color:#10301f;padding:12px 16px;border-radius:8px;font-weight:500}
 .skip:focus{top:8px}
-.fine{font-size:13px;color:#93a897;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.fine{font-size:13px;color:#93a897;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px}
+.fine a{color:#dfe6dc;display:inline-flex;align-items:center;min-height:44px}
+.fine a:hover{color:#fff}
 
 @media (max-width:960px){
  .hero,.two,.cb,.iot{grid-template-columns:minmax(0,1fr)}
@@ -161,21 +193,45 @@ footer{background:var(--field);color:#f3efe6;padding:32px max(5vw,16px)}
 @media (max-width:600px){
  .idx a{grid-template-columns:minmax(0,1fr)}.idx .n{grid-row:auto;padding-top:0}
  .kf{grid-template-columns:repeat(2,minmax(0,1fr))}
-.kit>div,.dl div{grid-template-columns:minmax(0,1fr);gap:4px}
+ .kit>div,.dl div{grid-template-columns:minmax(0,1fr);gap:4px}
  .res ul{columns:1}
  .ms{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* cetak: hitam di atas putih, tanpa navigasi */
+@media print{
+ :root{color-scheme:light!important}
+ @page{margin:14mm}
+ body{background:#fff;font-size:10.5pt}
+ nav,.skip,.cta,.lang{display:none!important}
+ header,footer{background:none!important;color:#1f1b16!important}
+ header *,footer *{color:inherit!important}
+ .kick,.idx .n{color:#2f6b34!important}
+ .idx,.idx li{border-color:#1f1b1633!important}
+ .band{padding-block:20px}
+ .hero>*{animation:none}
+ .case,.iot{border-color:#1f1b1633}
+ .node.hub{background:none;color:inherit;border-color:#1f1b16}
+ .node.hub small{color:#5e554a}
+ a{color:inherit}
+ .kf,.dl div,.figs figure,.app,.plan,.ok,.ms,.more>div,.doc,li{break-inside:avoid}
+ h2,h3,h4{break-after:avoid}
+ .figs img{max-height:320px}
+}
 </style>
 </head>
 <body>
-<a class="skip" href="#profil">Lewati ke konten</a>
+<a class="skip" href="#profil" data-en="Skip to content">Lewati ke konten</a>
 
-<nav aria-label="Navigasi utama">
+<nav aria-label="Navigasi utama" data-en-label="Main navigation">
  <div class="wrap">
   <b>M. Aziz Al Assad</b>
   <div class="scroll">
-   <a href="#profil">Profil</a><a href="#sistem">SASMA-GM &amp; SSO</a><a href="#aplikasi">Aplikasi web</a><a href="#iot">IoT</a>
+   <a href="#profil" data-en="Profile">Profil</a><a href="#sistem">SASMA-GM &amp; SSO</a><a href="#aplikasi" data-en="Web apps">Aplikasi web</a><a href="#iot">IoT</a>
+  </div>
+  <div class="lang" role="group" aria-label="Bahasa" data-en-label="Language">
+   <button type="button" data-l="id" lang="id" aria-label="Bahasa Indonesia">ID</button><button type="button" data-l="en" lang="en" aria-label="English">EN</button>
   </div>
  </div>
 </nav>
@@ -183,20 +239,20 @@ footer{background:var(--field);color:#f3efe6;padding:32px max(5vw,16px)}
 <header class="band">
  <div class="hero">
   <div>
-   <p class="kick">Portofolio · System Analyst Officer</p>
+   <p class="kick" data-en="Portfolio · System Analyst Officer">Portofolio · System Analyst Officer</p>
    <h1>M. Aziz Al Assad, S.T., Gr.</h1>
-   <p class="sub">Guru informatika di SMA Gunung Madu selama 6 tahun, yang juga merancang, membangun, dan menjalankan sistem yang dipakai sekolahnya</p>
-   <p class="p">Saya memetakan proses yang berjalan, merumuskan aturan dan hak aksesnya, lalu mengawal sistem sampai benar-benar dipakai oleh guru, panitia, dan murid.</p>
+   <p class="sub" data-en="Informatics teacher at SMA Gunung Madu for 6 years, who also designs, builds and runs the systems the school uses">Guru informatika di SMA Gunung Madu selama 6 tahun, yang juga merancang, membangun, dan menjalankan sistem yang dipakai sekolahnya</p>
+   <p class="p" data-en="I map how work actually runs, define the rules and access rights, then see each system through until teachers, committees and students really use it.">Saya memetakan proses yang berjalan, merumuskan aturan dan hak aksesnya, lalu mengawal sistem sampai benar-benar dipakai oleh guru, panitia, dan murid.</p>
    <div class="cta">
-    <a class="btn p1" href="#sistem">Lihat studi kasus</a>
+    <a class="btn p1" href="#sistem" data-en="View case studies">Lihat studi kasus</a>
    </div>
   </div>
 
-  <ol class="idx" aria-label="Ringkasan karya">
-   <li><a href="#sistem"><span class="n">SASMA-GM</span><span class="d">Sistem akademik sekolah</span><span class="w">dipakai harian sejak 3 Des 2026</span></a></li>
-   <li><a href="#sistem"><span class="n">SSO</span><span class="d">Seleksi olimpiade sains sekolah</span><span class="w">berjalan 15–17 Nov 2026</span></a></li>
-   <li><a href="#aplikasi"><span class="n">Web</span><span class="d">11 aplikasi untuk mengajar dan kegiatan sekolah</span><span class="w">8 di antaranya mengumpulkan data</span></a></li>
-   <li><a href="#iot"><span class="n">IoT</span><span class="d">PJU adaptif dan pencatat suhu ruangan</span><span class="w">Grand Finalist EEA IoT Innovation Challenge 2026</span></a></li>
+  <ol class="idx" aria-label="Ringkasan karya" data-en-label="Summary of work">
+   <li><a href="#sistem"><span class="n">SASMA-GM</span><span class="d" data-en="School academic system">Sistem akademik sekolah</span><span class="w" data-en="in daily use since 3 Dec 2026">dipakai harian sejak 3 Des 2026</span></a></li>
+   <li><a href="#sistem"><span class="n">SSO</span><span class="d" data-en="School science olympiad selection">Seleksi olimpiade sains sekolah</span><span class="w" data-en="ran 15–17 Nov 2026">berjalan 15–17 Nov 2026</span></a></li>
+   <li><a href="#aplikasi"><span class="n">Web</span><span class="d" data-en="11 apps for teaching and school activities">11 aplikasi untuk mengajar dan kegiatan sekolah</span><span class="w" data-en="8 of them collect data">8 di antaranya mengumpulkan data</span></a></li>
+   <li><a href="#iot"><span class="n">IoT</span><span class="d" data-en="Adaptive street lighting and a room temperature logger">PJU adaptif dan pencatat suhu ruangan</span><span class="w" data-en="Grand Finalist, EEA IoT Innovation Challenge 2026">Grand Finalist EEA IoT Innovation Challenge 2026</span></a></li>
   </ol>
  </div>
 </header>
@@ -204,9 +260,13 @@ footer{background:var(--field);color:#f3efe6;padding:32px max(5vw,16px)}
 <section class="band" id="profil">
  <div class="wrap two">
   <div>
-   <h2>Latar teknik informatika, bekerja dari dalam ruang kelas</h2>
-   <p class="lead">Lulusan S1 Teknik Informatika Universitas Lampung (2020). Selama 6 tahun saya bekerja sebagai guru di SMA Gunung Madu, dan sebagai IT enthusiast saya juga menangani sistem yang dipakai sekolah.</p>
-   <p class="lead">Saya mengerjakannya dari ujung ke ujung: menggali kebutuhan guru, wali kelas, dan panitia, merancang aturan bisnis dan hak akses, membangun aplikasinya, memasang server, lalu mendampingi penggunanya. Saya menulis kode dengan bantuan AI coding assistant dan memastikan hasilnya lewat tes otomatis.</p>
+   <h2 data-en="An informatics engineering background, working from inside the classroom">Latar teknik informatika, bekerja dari dalam ruang kelas</h2>
+   <p class="lead" data-en="Bachelor of Informatics Engineering, Universitas Lampung (2020). For 6 years I have worked as a teacher at SMA Gunung Madu, and as an IT enthusiast I also look after the systems the school uses.">Lulusan S1 Teknik Informatika Universitas Lampung (2020). Selama 6 tahun saya bekerja sebagai guru di SMA Gunung Madu, dan sebagai IT enthusiast saya juga menangani sistem yang dipakai sekolah.</p>
+   <p class="lead" data-en="I work end to end: gathering needs from teachers, homeroom teachers and committees, designing business rules and access rights, building the application, setting up the server, then supporting its users. I write code with an AI coding assistant and verify the result with automated tests.">Saya mengerjakannya dari ujung ke ujung: menggali kebutuhan guru, wali kelas, dan panitia, merancang aturan bisnis dan hak akses, membangun aplikasinya, memasang server, lalu mendampingi penggunanya. Saya menulis kode dengan bantuan AI coding assistant dan memastikan hasilnya lewat tes otomatis.</p>
+   <div class="bridge">
+    <h4 data-en="What I bring to a plantation">Yang saya bawa ke perkebunan</h4>
+    <p data-en="Schools and plantations share a pattern: many units with different interests working from the same data. In SASMA-GM I brought grades, timetables and reports into one database with role-based access and an audit log, the same principles an ERP rests on. In the street-lighting project I built remote monitoring over LoRa that keeps working without internet, which suits wide estate areas. What I do not know yet, sugarcane plantation processes and the company's ERP modules, I will learn from the people who use them, the same way I learned what teachers and committees needed.">Sekolah dan perkebunan punya pola yang sama: banyak bagian dengan kepentingan berbeda bekerja dari data yang sama. Di SASMA-GM saya menyatukan nilai, jadwal, dan rapor dalam satu basis data dengan hak akses per peran dan log audit, prinsip yang juga menjadi dasar ERP. Di proyek PJU saya membangun pemantauan jarak jauh lewat LoRa yang tetap bekerja tanpa internet, cocok untuk area kebun yang luas. Yang belum saya kuasai, yaitu proses bisnis perkebunan tebu dan modul ERP yang dipakai perusahaan, akan saya pelajari langsung dari penggunanya, seperti cara saya mempelajari kebutuhan guru dan panitia.</p>
+   </div>
   </div>
   <div class="kit" id="kit"></div>
  </div>
@@ -214,32 +274,30 @@ footer{background:var(--field);color:#f3efe6;padding:32px max(5vw,16px)}
 
 <section class="band" id="sistem">
  <div class="wrap">
-  <h2>Dua sistem yang saya rancang dan jalankan sendiri</h2>
-  <p class="lead">Ditulis seperti dokumen analisis: masalah yang ada, keputusan rancangan beserta alasannya, lalu hasil yang bisa diperiksa.</p>
+  <h2 data-en="Two systems I designed and run myself">Dua sistem yang saya rancang dan jalankan sendiri</h2>
+  <p class="lead" data-en="Written like an analysis document: the problem, the design decisions and their reasons, then results you can check.">Ditulis seperti dokumen analisis: masalah yang ada, keputusan rancangan beserta alasannya, lalu hasil yang bisa diperiksa.</p>
   <div id="cases"></div>
  </div>
 </section>
 
-
 <section class="band" id="aplikasi">
  <div class="wrap">
-  <h2>Aplikasi web untuk mengajar dan kegiatan sekolah</h2>
-  <p class="lead">Saya membedakannya menurut alur data: aplikasi yang mengirim data ke Google Apps Script lalu tersimpan di Google Sheets, dan aplikasi yang berjalan sepenuhnya di browser. Repositorinya privat; demo bisa saya tunjukkan saat wawancara.</p>
+  <h2 data-en="Web apps for teaching and school activities">Aplikasi web untuk mengajar dan kegiatan sekolah</h2>
+  <p class="lead" data-en="I group them by data flow: apps that send data to Google Apps Script to be stored in Google Sheets, and apps that run entirely in the browser. The repositories are private; I can demo them at the interview.">Saya membedakannya menurut alur data: aplikasi yang mengirim data ke Google Apps Script lalu tersimpan di Google Sheets, dan aplikasi yang berjalan sepenuhnya di browser. Repositorinya privat; demo bisa saya tunjukkan saat wawancara.</p>
   <div class="apps" id="apps"></div>
  </div>
 </section>
 
 <section class="band" id="iot">
  <div class="wrap">
-  <h2>Proyek IoT</h2>
-  <p class="lead">Perangkat yang dirakit, diprogram, dan diuji, sendiri maupun bersama murid, lengkap dengan jalur datanya dari sensor sampai laporan.</p>
+  <h2 data-en="IoT projects">Proyek IoT</h2>
+  <p class="lead" data-en="Devices assembled, programmed and tested, on my own and with students, with their data path from sensor to report.">Perangkat yang dirakit, diprogram, dan diuji, sendiri maupun bersama murid, lengkap dengan jalur datanya dari sensor sampai laporan.</p>
   <div id="iotlist"></div>
  </div>
 </section>
 
-
 <footer>
- <div class="wrap fine"><span>© 2026 M. Aziz Al Assad</span><span>HTML, CSS, dan JavaScript</span></div>
+ <div class="wrap fine"><span>© 2026 M. Aziz Al Assad</span><a href="https://www.linkedin.com/in/azizalassad/" rel="me">LinkedIn · linkedin.com/in/azizalassad</a><span data-en="HTML, CSS and JavaScript">HTML, CSS, dan JavaScript</span></div>
 </footer>
 
 <script>
@@ -247,7 +305,7 @@ footer{background:var(--field);color:#f3efe6;padding:32px max(5vw,16px)}
 /* ================= DATA ================= */
 
 const toolkit = [
- ["Analisis & perancangan", ["Analisis kebutuhan","Aturan bisnis","Peran & hak akses","Perancangan algoritma","Diagram alur","Dokumentasi teknis"]],
+ ["Analisis & perancangan", ["Analisis kebutuhan","Aturan bisnis","Peran & hak akses","Perancangan algoritma","UML & diagram alur","Dokumentasi teknis"]],
  ["Database", ["SQLite","PostgreSQL (Supabase)","Row Level Security","Migrasi data Excel","Google Sheets"]],
  ["Pengembangan web", ["React 19","TypeScript","Next.js","Node.js + Express","Tailwind CSS","Google Apps Script","PWA"]],
  ["Kualitas & infrastruktur", ["Vitest","Tes kontrak API","VPS Linux (systemd, HTTPS)","Cadangan otomatis","Git & GitHub"]],
@@ -255,6 +313,7 @@ const toolkit = [
  ["AI", ["AI coding assistant","Gemini API"]]
 ];
 
+/* uml: [berkas, ada versi -en?, lebar, tinggi, keterangan] */
 const systems = [
  {name:"SASMA-GM", tag:"Sistem Akademik SMA Gunung Madu",
   full:"Aplikasi web yang mengelola seluruh proses akademik sekolah dalam satu basis data: nilai harian, formatif, sumatif, dan ujian; rapor sekolah dan rapor nasional Kurikulum Merdeka; data siswa, silabus, dan Bank Komentar; presensi dan catatan BK; jadwal pelajaran dan ujian; ranking paralel, seleksi Eligible kelas XII, dan grafik perkembangan siswa.",
@@ -272,7 +331,10 @@ const systems = [
   result:["Dipakai harian oleh 26 akun staf untuk 312 siswa aktif","8.813 nilai dari 6 semester sebelumnya pindah dari Excel ke satu sistem","59 silabus beserta Bank Komentar dikelola terpusat","Rapor nasional seluruh siswa tersusun tanpa mail merge manual; komentar kosong terdeteksi sebelum dicetak","Setiap perubahan nilai tercatat dan dapat ditelusuri per siswa","Pembaruan dipasang tanpa kehilangan data, dibuktikan dengan cadangan dan pencocokan isi database sebelum dan sesudah"],
   dia:"sasma",
   roles:["Admin","Guru","Wali kelas","BK","Waka Kurikulum","Siswa"],
-  outs:["Rapor sekolah","Rapor nasional","Grafik PSTC","Seleksi Eligible","API website sekolah"]},
+  outs:["Rapor sekolah","Rapor nasional","Grafik PSTC","Seleksi Eligible","API website sekolah"],
+  uml:[["d/sasma-usecase.png",1,941,940,"Use case: tugas utama tiap peran. Admin dapat membuka semua menu; Waka Kurikulum adalah guru dengan jabatan tambahan"],
+   ["d/sasma-erd.png",0,1758,1136,"ERD tabel inti di SQLite. Relasinya dijaga di tingkat aplikasi; tabel sesi dan login tidak ditampilkan"]],
+  doc:["docs/sasma-gm-dokumen-operasional.pdf","Dokumen operasional SASMA-GM","PDF · 4 halaman · bahasa Indonesia","Panduan singkat guru, prosedur pemindahan server ke VPS, cadangan dan pemulihan, serta tabel penanganan masalah"]},
 
  {name:"SSO", tag:"School Science Olympiad",
   full:"Aplikasi web penyelenggara seleksi Olimpiade Sains Nasional tingkat sekolah: impor peserta, bank soal, jadwal gelombang ujian, pengawasan sesi, penilaian, sampai penetapan dan pengumuman 5 besar tiap mata pelajaran. Murid mengerjakan lewat browser HP (PWA); panitia dan guru memakai dasbor di aplikasi yang sama.",
@@ -291,7 +353,9 @@ const systems = [
   dia:"sso",
   tie:["skor","durasi tercepat","waktu kirim","id"],
   ms:[["18 Agu","spesifikasi dikunci"],["30 Sep","v1 lengkap"],["15–17 Nov","seleksi berjalan"],["17 Nov","hasil final"]],
-  pipe:[["Impor peserta & bank soal","239 soal, rumus LaTeX"],["Ujian di HP murid","PWA, sesi diawasi"],["Server menilai","timer & skor di server",1],["Seleksi 5 besar","rekonsiliasi lolos ganda"],["Audit 10 sifat & dokumen","472 halaman"]]}
+  pipe:[["Impor peserta & bank soal","239 soal, rumus LaTeX"],["Ujian di HP murid","PWA, sesi diawasi"],["Server menilai","timer & skor di server",1],["Seleksi 5 besar","rekonsiliasi lolos ganda"],["Audit 10 sifat & dokumen","472 halaman"]],
+  uml:[["d/sso-sequence.png",1,1328,1430,"Sequence diagram satu sesi ujian, dari check-in oleh pengawas sampai jawaban dinilai"],
+   ["d/sso-activity.png",1,670,1696,"Activity diagram seleksi 5 besar dan rekonsiliasi lolos ganda"]]}
 ];
 
 
@@ -342,29 +406,159 @@ const plans = [
  ["Chatratala","Sistem pemantauan cuaca berbasis IoT. Masih dalam tahap perencanaan."]
 ];
 
+/* Terjemahan Inggris, dikunci oleh teks Indonesianya. Teks yang tidak ada di sini tampil apa adanya (nama, istilah teknis, angka). */
+const EN = {
+ "Analisis & perancangan":"Analysis & design","Analisis kebutuhan":"Requirements analysis","Aturan bisnis":"Business rules","Peran & hak akses":"Roles & access rights","Perancangan algoritma":"Algorithm design","UML & diagram alur":"UML & flow diagrams","Dokumentasi teknis":"Technical documentation",
+ "Migrasi data Excel":"Excel data migration","Pengembangan web":"Web development","Kualitas & infrastruktur":"Quality & infrastructure","Tes kontrak API":"API contract tests","Cadangan otomatis":"Automated backups","Notifikasi Telegram":"Telegram notifications","Web server di perangkat":"On-device web server",
+
+ "Sistem Akademik SMA Gunung Madu":"SMA Gunung Madu Academic System",
+ "Aplikasi web yang mengelola seluruh proses akademik sekolah dalam satu basis data: nilai harian, formatif, sumatif, dan ujian; rapor sekolah dan rapor nasional Kurikulum Merdeka; data siswa, silabus, dan Bank Komentar; presensi dan catatan BK; jadwal pelajaran dan ujian; ranking paralel, seleksi Eligible kelas XII, dan grafik perkembangan siswa.":"A web application that runs the school's whole academic process on one database: daily, formative, summative and exam grades; school reports and national Kurikulum Merdeka reports; student data, syllabi and the comment bank; attendance and counselling notes; lesson and exam timetables; parallel ranking, Grade XII Eligible selection, and student progress charts.",
+ "Peran":"Role","perancang, pengembang tunggal, dan administrator sistem":"designer, sole developer and system administrator","Riwayat":"History","Git sejak Okt 2026 · produksi sejak 3 Des 2026":"Git since Oct 2026 · in production since 3 Dec 2026",
+ "8.813":"8,813","4.848":"4,848","4.181":"4,181",
+ "siswa aktif dilayani setiap hari":"active students served every day","akun staf, 22 di antaranya guru":"staff accounts, 22 of them teachers","nilai dari 6 semester dimigrasi":"grades from 6 semesters migrated","baris rapor nasional tersusun otomatis":"national report rows built automatically","tes kontrak API":"API contract tests",
+ "Nilai dan rapor tersebar di banyak berkas Excel dan Word: ledger, National Report, master report per mapel, dan template mail merge":"Grades and reports were spread across many Excel and Word files: the ledger, the National Report, per-subject master reports and mail-merge templates",
+ "Data sering tidak sinkron: sel tergabung tak terbaca, nilai kosong, angka berbeda antarberkas":"Data often fell out of sync: unreadable merged cells, blank grades, different numbers across files",
+ "Tidak ada jejak siapa mengubah nilai apa dan kapan; guru bisa saling menimpa berkas":"There was no record of who changed which grade and when; teachers could overwrite each other's files",
+ "Data pribadi siswa tersebar tanpa kontrol akses":"Students' personal data was scattered with no access control",
+ "Wali kelas sulit memantau perkembangan siswa lintas semester":"Homeroom teachers struggled to follow students' progress across semesters",
+ "Rumus nilai seragam":"One grading formula","Bobot formatif, sumatif, UTS, dan UAS sama di semua layar; kotak kosong dihitung 0 sesuai kebijakan sekolah.":"Formative, summative, midterm and final weights are the same on every screen; empty cells count as 0 per school policy.",
+ "Hak akses per peran":"Role-based access","Setiap peran hanya mengubah mapel atau bagian miliknya. Simpanan digabung per kolom agar guru yang mengisi bersamaan tidak saling menimpa.":"Each role can only change its own subjects or sections. Saves are merged per column so teachers entering grades at the same time do not overwrite each other.",
+ "Rapor nasional otomatis":"Automatic national reports","Komentar capaian disusun dari TP bernilai tertinggi dan terendah berdasarkan Bank Komentar, dengan tata letak template resmi sekolah.":"Achievement comments are built from the highest- and lowest-scoring learning objectives using the comment bank, in the school's official template layout.",
+ "Arsip per semester":"Per-semester archive","Nilai semester lalu diimpor dari Excel untuk grafik perkembangan (PSTC) dan seleksi Eligible.":"Past semesters' grades are imported from Excel for progress charts (PSTC) and Eligible selection.",
+ "Keamanan data":"Data security","Log audit setiap perubahan (siapa, kapan, nilai lama → baru), log login, cadangan harian yang ditarik ke PC sekolah, dan prosedur pemasangan dengan verifikasi keutuhan data.":"An audit log of every change (who, when, old value → new), a login log, daily backups pulled to a school PC, and an install procedure that verifies data integrity.",
+ "Infrastruktur & integrasi":"Infrastructure & integration","Migrasi dari jaringan lokal sekolah ke VPS ber-HTTPS, serta API baca-saja untuk website sekolah tanpa membuka data pribadi siswa, mengacu pada UU PDP No. 27/2022.":"Migration from the school LAN to an HTTPS VPS, and a read-only API for the school website that exposes no student personal data, following Indonesia's Personal Data Protection Law No. 27/2022.",
+ "Dipakai harian oleh 26 akun staf untuk 312 siswa aktif":"In daily use by 26 staff accounts for 312 active students",
+ "8.813 nilai dari 6 semester sebelumnya pindah dari Excel ke satu sistem":"8,813 grades from 6 previous semesters moved from Excel into one system",
+ "59 silabus beserta Bank Komentar dikelola terpusat":"59 syllabi and their comment bank managed centrally",
+ "Rapor nasional seluruh siswa tersusun tanpa mail merge manual; komentar kosong terdeteksi sebelum dicetak":"National reports for every student built without manual mail merge; empty comments are caught before printing",
+ "Setiap perubahan nilai tercatat dan dapat ditelusuri per siswa":"Every grade change is recorded and traceable per student",
+ "Pembaruan dipasang tanpa kehilangan data, dibuktikan dengan cadangan dan pencocokan isi database sebelum dan sesudah":"Updates are installed without data loss, proven by backups and by matching database contents before and after",
+ "Guru":"Teacher","Wali kelas":"Homeroom teacher","BK":"Counsellor","Siswa":"Student",
+ "Rapor sekolah":"School report","Rapor nasional":"National report","Grafik PSTC":"PSTC charts","Seleksi Eligible":"Eligible selection","API website sekolah":"School website API",
+ "Use case: tugas utama tiap peran. Admin dapat membuka semua menu; Waka Kurikulum adalah guru dengan jabatan tambahan":"Use case: each role's main tasks. Admin can open every menu; Waka Kurikulum (deputy head for curriculum) is a teacher with an extra role",
+ "ERD tabel inti di SQLite. Relasinya dijaga di tingkat aplikasi; tabel sesi dan login tidak ditampilkan":"ERD of the core SQLite tables. Relations are enforced in the application layer; session and login tables are not shown",
+ "Dokumen operasional SASMA-GM":"SASMA-GM operations document","PDF · 4 halaman · bahasa Indonesia":"PDF · 4 pages · in Indonesian",
+ "Panduan singkat guru, prosedur pemindahan server ke VPS, cadangan dan pemulihan, serta tabel penanganan masalah":"A short guide for teachers, the procedure for moving the server to a VPS, backup and restore, and a troubleshooting table",
+
+ "Aplikasi web penyelenggara seleksi Olimpiade Sains Nasional tingkat sekolah: impor peserta, bank soal, jadwal gelombang ujian, pengawasan sesi, penilaian, sampai penetapan dan pengumuman 5 besar tiap mata pelajaran. Murid mengerjakan lewat browser HP (PWA); panitia dan guru memakai dasbor di aplikasi yang sama.":"A web application for running the school-level selection for the National Science Olympiad: importing participants, the question bank, exam wave schedules, session proctoring and grading, through to deciding and announcing the top 5 in each subject. Students take exams in their phone browser (PWA); the committee and teachers use dashboards in the same application.",
+ "perancang sistem, pengembang, dan operator seleksi":"system designer, developer and selection operator","Periode":"Period","18 Agu – 17 Nov 2026":"18 Aug – 17 Nov 2026","Ukuran":"Size","15 tabel · 12 migrasi · ±18.200 baris TypeScript":"15 tables · 12 migrations · ±18,200 lines of TypeScript","LaTeX di server":"Server-side LaTeX",
+ "jawaban dinilai dari 143 sesi ujian":"answers graded from 143 exam sessions","murid, 10 guru, 9 mapel":"students, 10 teachers, 9 subjects","temuan pada audit 10 sifat":"findings in the 10-property audit","keputusan manual, semua beralasan":"manual decisions, each with a reason","halaman dokumen hasil otomatis":"pages of results documents generated",
+ "Soal dicetak, lembar jawab dikoreksi tangan, nilai direkap di spreadsheet; rekap dan peringkat memakan berhari-hari dan rawan salah hitung":"Questions were printed, answer sheets marked by hand and scores tallied in a spreadsheet; tallying and ranking took days and was prone to miscounts",
+ "Murid yang masuk 5 besar di dua mapel sekaligus dipilah manual tanpa aturan baku":"Students in the top 5 of two subjects at once were sorted out by hand with no fixed rule",
+ "Tidak ada jejak yang bisa ditunjukkan saat hasil disanggah; keputusan bersandar pada ingatan panitia":"There was no trail to show when a result was disputed; decisions relied on the committee's memory",
+ "Kunci jawaban beredar dalam bentuk berkas cetak":"Answer keys circulated as printed files",
+ "Seleksi 5 besar deterministik":"Deterministic top-5 selection","Seri dipecah berurutan (lihat rantai di samping); seri persis di batas peringkat lima diluluskan semua. Larangan lolos ganda diselesaikan dengan rekonsiliasi iteratif: murid dikunci di mapel pilihan pertama, dilepas dari yang lain, lalu mapel itu dihitung ulang sampai tak ada yang lolos di dua tempat.":"Ties are broken in a fixed order (see the chain alongside); exact ties at fifth place all pass. The rule against passing in two subjects is resolved by iterative reconciliation: the student is locked to their first-choice subject and released from the other, and that subject is recalculated until no one passes in two places.",
+ "Keamanan berlapis":"Layered security","Kunci jawaban tidak pernah keluar dari server. Aplikasi murid hanya membaca soal lewat API server yang menyaring kolom kunci. Timer dan skor dihitung di server; jam HP hanya untuk tampilan.":"Answer keys never leave the server. The student app reads questions only through a server API that strips the key columns. Timers and scores are computed on the server; the phone clock is for display only.",
+ "Batas jujur anti-kecurangan":"Honest anti-cheating limits","Pindah tab, keluar layar penuh, salin-tempel, dan perangkat kedua terdeteksi; tangkapan layar dan HP kedua di meja tidak. Batas ini dikomunikasikan ke panitia, dan diskualifikasi tidak diputuskan dari log otomatis saja.":"Tab switches, leaving fullscreen, copy-paste and second devices are detected; screenshots and a second phone on the desk are not. These limits were explained to the committee, and no disqualification is decided from automatic logs alone.",
+ "Keputusan manual terekam":"Recorded manual decisions","Panitia boleh menyimpang dari hasil otomatis, tetapi alasannya wajib ditulis, minimal 10 karakter, dipaksa constraint database. Tiap kalkulasi disimpan sebagai run tersendiri agar dua versi bisa dibandingkan saat ada sanggahan.":"The committee may depart from the automatic result, but must write a reason of at least 10 characters, enforced by a database constraint. Each calculation is saved as its own run so two versions can be compared when a result is disputed.",
+ "Audit otomatis 10 sifat":"Automatic 10-property audit","Hasil tersimpan diperiksa terhadap data mentah: skor cocok dengan jawaban, tak ada yang lolos di dua mapel, tak ada peserta di atas ambang yang gagal tanpa alasan, akun uji coba tidak ikut peringkat.":"Stored results are checked against raw data: scores match answers, no one passes in two subjects, no one above the cut-off fails without a reason, and test accounts are left out of the rankings.",
+ "Dokumen transparansi 3 lapis":"Three-layer transparency documents","Versi papan berisi urutan nama, pengumuman lengkap dengan metode penilaian, dan rekap nilai seluruh peserta, ditambah lembar per murid berisi tiap soal, jawaban, dan skornya.":"A notice-board version listing names in order, a full announcement with the grading method, and a score summary of all participants, plus a sheet per student showing each question, their answer and its score.",
+ "239 soal (218 pilihan ganda, 21 esai) diujikan dalam 32 ujian selama 3 hari":"239 questions (218 multiple choice, 21 essays) used in 32 exams over 3 days",
+ "77 dari 79 murid tuntas dinilai; 40 murid lolos ke pembinaan":"77 of 79 students fully graded; 40 students went on to coaching",
+ "Rekap dan peringkat yang dulu berhari-hari kini selesai dalam hitungan detik sekali jalan":"Tallying and ranking that used to take days now finishes in seconds in a single run",
+ "1.495 entri audit dan 192 event pengawasan tercatat; tiap nama di papan pengumuman bisa dijelaskan asal-usulnya":"1,495 audit entries and 192 proctoring events recorded; every name on the notice board can be traced to its origin",
+ "472 halaman terbit otomatis dari data: 2 papan, 5 pengumuman, 6 rekap nilai, 459 lembar per murid":"472 pages generated from data: 2 notice boards, 5 announcements, 6 score summaries, 459 per-student sheets",
+ "Kunci jawaban tidak pernah terkirim ke perangkat murid dan tidak pernah masuk repositori kode":"Answer keys were never sent to student devices and never entered the code repository",
+ "198 pemeriksaan otomatis menjaga aturan seleksi":"198 automated checks guard the selection rules",
+ "skor":"score","durasi tercepat":"fastest duration","waktu kirim":"submit time",
+ "18 Agu":"18 Aug","spesifikasi dikunci":"spec locked","v1 lengkap":"v1 complete","seleksi berjalan":"selection held","hasil final":"final results",
+ "Impor peserta & bank soal":"Import participants & question bank","239 soal, rumus LaTeX":"239 questions, LaTeX formulas","Ujian di HP murid":"Exams on students' phones","PWA, sesi diawasi":"PWA, proctored sessions","Server menilai":"Server grades","timer & skor di server":"timer & score on the server","Seleksi 5 besar":"Top-5 selection","rekonsiliasi lolos ganda":"double-pass reconciliation","Audit 10 sifat & dokumen":"10-property audit & documents","472 halaman":"472 pages",
+ "Sequence diagram satu sesi ujian, dari check-in oleh pengawas sampai jawaban dinilai":"Sequence diagram of one exam session, from proctor check-in to grading",
+ "Activity diagram seleksi 5 besar dan rekonsiliasi lolos ganda":"Activity diagram of the top-5 selection and double-pass reconciliation",
+
+ "Modul ajar":"Teaching module","Ujian":"Exam","Game edukasi":"Educational game","Alat bantu":"Tool","Acara sekolah":"School event",
+ "Modul ajar dan ujian Python kelas X: materi, editor Python, dan ujian ber-auto-grading dalam satu tautan; tersedia juga aplikasi Android":"Python teaching module and exam for Grade X: lessons, a Python editor and an auto-graded exam in one link; also available as an Android app",
+ "Modul HTML & CSS dengan live coding, latihan berumpan balik instan, serta ujian ber-auto-grading dan anti-cheat":"HTML & CSS module with live coding, exercises with instant feedback, and an auto-graded exam with anti-cheating",
+ "Seri materi Python":"Python lesson series","Materi dan latihan Python tentang list, perulangan for, dan OOP, ditutup dengan ujian Python berlogin siswa":"Python lessons and exercises on lists, for loops and OOP, ending with a Python exam students log in to",
+ "Kelas OOP C++":"C++ OOP class","Platform OOP C++ 35 pertemuan dengan ujian live coding; kode dikompilasi dan dijalankan sungguhan":"A 35-meeting C++ OOP platform with a live-coding exam; code is actually compiled and run",
+ "Ujian akhir SQL berbentuk game detektif 23 level":"Final SQL exam as a 23-level detective game",
+ "Misi latihan SQL bertema agen intelijen":"SQL practice missions with a spy-agency theme",
+ "Manajemen proyek siswa dengan kerangka Agile/Scrum":"Student project management with the Agile/Scrum framework",
+ "Info biaya, jadwal pembayaran, dan klaim ukuran jaket peserta field trip ke Semarang, Yogyakarta, dan Bandung":"Costs, payment schedule and jacket-size claims for the field trip to Semarang, Yogyakarta and Bandung",
+ "Modul Kecerdasan Artifisial untuk persiapan OSN/IOAI, dari dasar machine learning sampai transformer, dengan latihan Python di browser":"Artificial intelligence module for OSN/IOAI preparation, from machine learning basics to transformers, with Python exercises in the browser",
+ "Penyusun Rencana Pembelajaran Mendalam Kurikulum Merdeka 2026 dengan bantuan AI":"Builds Deep Learning Lesson Plans (RPM) for Kurikulum Merdeka 2026 with AI assistance",
+ "Mengubah soal guru menjadi 11 jenis permainan untuk Papan Interaktif Digital; tanpa akun dan tanpa server":"Turns a teacher's questions into 11 kinds of games for the Interactive Digital Board; no account and no server",
+ "halaman":"page","soal tersimpan di tautan":"questions stored in the link",
+
+ "PJU adaptif dengan diagnosis kesehatan lampu dua sumbu":"Adaptive street lighting with two-axis lamp health diagnosis",
+ "Lampu penerangan jalan umum menyala penuh sepanjang malam walaupun jalan sepi, sehingga listrik terbuang. Kerusakan lampu baru diketahui setelah ada laporan warga, dan lampu yang meredup karena penutupnya kotor hampir tidak pernah dilaporkan karena masih menyala.":"Street lights stay at full brightness all night even when the road is empty, wasting electricity. Broken lamps are only noticed after residents report them, and lamps dimmed by a dirty cover are almost never reported because they still light up.",
+ "Setiap tiang membaca cahaya sekitar untuk menentukan siang atau malam, lalu menyalakan lampu 30% saat sepi dan 100% saat sensor gerak mendeteksi orang atau kendaraan lewat. Kesehatan lampu diperiksa dari dua sisi, arus listrik yang mengalir dan cahaya yang dipantulkan jalan, sehingga sistem bisa membedakan lampu padam dari lampu yang listriknya normal tetapi cahayanya turun. Status tiap tiang dikirim lewat LoRa ke unit kantor, yang menampilkannya di layar dan dashboard serta mengirim notifikasi Telegram bila ada kerusakan.":"Each pole reads ambient light to tell day from night, then runs the lamp at 30% when the road is quiet and 100% when the motion sensor detects a person or vehicle. Lamp health is checked from two sides, the current flowing and the light reflected off the road, so the system can tell a dead lamp from one whose power is normal but whose light has dropped. Each pole's status is sent over LoRa to the office unit, which shows it on a screen and a dashboard and sends a Telegram notification when something fails.",
+ "guru pembimbing tim 3 murid SMA Gunung Madu: mengarahkan rancangan dan keputusan teknis, ikut merakit dan menguji perangkat termasuk perkabelan tiang, kalibrasi dan pemecahan masalah, serta menyiapkan firmware, gambar rangkaian, dan panduan dengan bantuan asisten AI (Claude)":"supervising teacher of a team of 3 SMA Gunung Madu students: guided the design and technical decisions, helped assemble and test the devices including pole wiring, calibration and troubleshooting, and prepared the firmware, circuit drawings and guides with the help of an AI assistant (Claude)",
+ "Lomba":"Competition","tingkat nasional, kategori umum, diselenggarakan Himpunan Mahasiswa Teknik Elektro (HIMATRO) Universitas Lampung; Grand Final 28 September 2026 di Bandar Lampung":"national level, open category, organised by the Electrical Engineering Student Association (HIMATRO) of Universitas Lampung; Grand Final on 28 September 2026 in Bandar Lampung",
+ "Tiang (2 unit)":"Pole (2 units)","NodeMCU ESP8266, BH1750, PIR HC-SR501, INA219, MOSFET IRLZ44N, LED 12 V, LoRa SX1278 Ra-02, LM2596, adaptor 12 V, kapasitor 1000 µF, tiang pipa PVC 5/8 inci":"NodeMCU ESP8266, BH1750, PIR HC-SR501, INA219, IRLZ44N MOSFET, 12 V LED, LoRa SX1278 Ra-02, LM2596, 12 V adaptor, 1000 µF capacitor, 5/8-inch PVC pipe pole",
+ "Kantor (1 unit)":"Office (1 unit)","ESP32 DevKit V1, LoRa SX1278, OLED 0,96 inci, adaptor 5 V dengan power bank cadangan":"ESP32 DevKit V1, LoRa SX1278, 0.96-inch OLED, 5 V adaptor with a backup power bank",
+ "Perkiraan hemat":"Estimated saving","sekitar 70% saat jalan sepi, berdasarkan rancangan, belum hasil pengukuran":"about 70% when the road is quiet, based on the design, not yet measured",
+ "Anggaran":"Budget","Rp 693.200 dari batas Rp 850.000":"Rp 693,200 of a Rp 850,000 limit","prototipe dalam bentuk maket":"prototype as a scale model",
+ "peringkat 4 di babak penyisihan":"4th place in the preliminary round",
+ "I2C dan digital":"I2C and digital","nilai kalibrasi di memori tiang":"calibration values stored on the pole","setiap ±3–3,5 detik":"every ±3–3.5 seconds","ESP32 kantor":"Office ESP32","setelan hotspot & Telegram di memori":"hotspot & Telegram settings stored",
+ "Layar OLED":"OLED screen","di kantor":"at the office","Dashboard web":"Web dashboard","WiFi kantor":"office WiFi","hotspot telepon":"phone hotspot",
+ "Arus":"Current","di bawah 25%, 25–70%, di atas 130% dari normal":"below 25%, 25–70%, above 130% of normal","Cahaya":"Light","di bawah 70% dari acuan":"below 70% of reference",
+ "Padam":"Off","Arus menurun":"Current dropping","Arus berlebih":"Overcurrent","Cahaya turun":"Light dropping","Terputus (15 detik tanpa kabar)":"Disconnected (no report for 15 seconds)",
+ "Fitur utama":"Main features","Pengujian":"Testing","Kendala dan pelajaran":"Problems and lessons",
+ "Peredupan adaptif: padam siang hari, 30% saat sepi, 100% saat ada yang lewat, kembali redup 12 detik kemudian":"Adaptive dimming: off in daytime, 30% when quiet, 100% when someone passes, back to dim 12 seconds later",
+ "Notifikasi Telegram otomatis dengan jeda antipesan beruntun 15 detik":"Automatic Telegram notifications with a 15-second anti-flood gap",
+ "Dashboard web: peta ruas jalan, status setiap tiang, serta perkiraan energi, biaya, dan emisi yang dihemat (tarif PJU P-3 Rp 1.699,53/kWh, faktor emisi 0,854 kg CO₂/kWh)":"Web dashboard: a road map, each pole's status, and estimated energy, cost and emissions saved (PJU P-3 tariff Rp 1,699.53/kWh, emission factor 0.854 kg CO₂/kWh)",
+ "Pemeriksaan diri tujuh hal setiap tiang menyala, dan halaman diagnosa web di setiap tiang":"A seven-point self-check every time a pole starts, and a web diagnostics page on each pole",
+ "Kalibrasi dari laptop, halaman tiang, atau dashboard kantor; setelan hotspot dan Telegram diubah dari dashboard tanpa memprogram ulang":"Calibration from a laptop, the pole page or the office dashboard; hotspot and Telegram settings are changed from the dashboard without reprogramming",
+ "Tetap bekerja tanpa internet; hanya Telegram yang berhenti":"Keeps working without internet; only Telegram stops",
+ "Uji per komponen, semua lulus: 3 modul LoRa (uji pasangan kirim-terima), 2 BH1750, 2 PIR, lampu LED, 3 LM2596 (disetel 5,00–5,03 V), serta MOSFET dan INA219 (arus sebanding dengan kecerahan)":"Component tests, all passed: 3 LoRa modules (paired send-receive tests), 2 BH1750, 2 PIR, the LED lamp, 3 LM2596 (set to 5.00–5.03 V), plus the MOSFET and INA219 (current proportional to brightness)",
+ "Uji fungsi di maket: dashboard menampilkan status Padam dan Cahaya turun, dengan arus lampu terukur 35,5 mA dan 48,4 mA serta sinyal −55 dBm dan −52 dBm":"Functional test on the model: the dashboard showed the Off and Light dropping statuses, with lamp currents of 35.5 mA and 48.4 mA and signals of −55 dBm and −52 dBm",
+ "Sebagian besar masalah berasal dari sambungan fisik: solderan BH1750 yang tidak menempel dan dua modul LoRa yang gagal karena solderan jalur MISO. Pengujian bertahap per komponen lebih cepat menemukan penyebab":"Most problems came from physical connections: a BH1750 solder joint that did not hold and two LoRa modules that failed on their MISO solder joints. Testing component by component found the causes faster",
+ "Kecepatan SPI bawaan 8 MHz terlalu tinggi untuk sambungan yang dipakai dan diturunkan ke 1 MHz":"The default 8 MHz SPI speed was too high for the wiring used and was lowered to 1 MHz",
+ "INA219 harus dipasang seri dengan ground bersama; pemasangan paralel membuat arus terbaca nol":"The INA219 must be wired in series with a common ground; wiring it in parallel made the current read zero",
+ "Dashboard tampil putih karena halaman terlalu besar untuk dikirim ESP32; diatasi dengan kompresi dari 68 KB menjadi 7,7 KB":"The dashboard loaded blank because the page was too large for the ESP32 to send; fixed by compressing it from 68 KB to 7.7 KB",
+ "Status keliru muncul bila kalibrasi belum dilakukan atau dilakukan dalam kondisi terang; kalibrasi harus dalam kondisi yang sama dengan pemakaian, dan pantulan aspal gelap yang kecil membuat diagnosis cahaya peka gangguan":"Wrong statuses appeared when calibration was skipped or done in bright conditions; calibration must match operating conditions, and the small reflection off dark asphalt makes light diagnosis sensitive to noise",
+ "Perintah kalibrasi dari kantor kadang tidak sampai karena hanya dikirim sekali; diatasi dengan pengiriman berulang":"Calibration commands from the office sometimes did not arrive because they were sent only once; fixed by sending them repeatedly",
+ "Pencatat suhu dan kelembapan ruangan":"Room temperature and humidity logger",
+ "Kondisi suhu dan kelembapan sebuah ruangan perlu dicatat setiap hari agar bisa dikorelasikan dengan data lain.":"A room's temperature and humidity needed to be logged every day so they could be correlated with other data.",
+ "Perangkat":"Device","ESP32 dan sensor DHT22":"ESP32 and DHT22 sensor","Penanda hari":"Day marker","tombol reset di ESP32, ditekan manual setiap hari":"the ESP32 reset button, pressed by hand every day","Penyimpanan":"Storage","memori internal ESP32":"ESP32 internal memory","Keluaran":"Outputs","ekspor ke Excel dan halaman web real-time":"Excel export and a real-time web page","semua fitur berhasil":"all features working",
+ "6 bulan":"6 months","diuji berjalan terus-menerus tanpa henti":"tested running continuously without stopping",
+ "suhu & kelembapan":"temperature & humidity","tombol reset = penanda hari":"reset button = day marker","Memori internal":"Internal memory","log harian":"daily log",
+ "Ekspor Excel":"Excel export","rekap harian":"daily summary","Halaman web":"Web page","kondisi real-time":"real-time conditions",
+ "Sistem pemantauan cuaca berbasis IoT. Masih dalam tahap perencanaan.":"An IoT-based weather monitoring system. Still at the planning stage."
+};
+
 
 /* ================= RENDER ================= */
 
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang = "id";
+try { lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang") || "id"; } catch {}
+if (lang !== "en") lang = "id";
+
+const L = (id, en) => lang === "en" ? en : id;
+const t = s => lang === "en" && EN[s] != null ? EN[s] : s;
+const esc = s => String(t(String(s))).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tags = a => `<div class="tags">${a.map(x => `<span class="tag">${esc(x)}</span>`).join("")}</div>`;
 const chain = a => a.map(esc).join('<i>→</i>');
 const node = ([a, b, hub]) => `<div class="node${hub ? " hub" : ""}">${esc(a)}<small>${esc(b)}</small></div>`;
 const down = '<div class="arr">↓</div>';
+const li = a => a.map(x => `<li>${esc(x)}</li>`).join("");
 const $ = id => document.getElementById(id);
 
-
-$("kit").innerHTML = toolkit.map(([g, i]) => `<div><h4>${esc(g)}</h4>${tags(i)}</div>`).join("");
-
 const dia = s => s.dia === "sso"
- ? `<h4>Alur seleksi</h4>${s.pipe.map(node).join(down)}
-    <h4>Urutan pemecah seri</h4><p class="flow">${chain(s.tie)}</p>
-    <h4>Linimasa 2026</h4><div class="ms">${s.ms.map(([d, t]) => `<div><b>${esc(d)}</b>${esc(t)}</div>`).join("")}</div>`
- : `<h4>Peran pengguna</h4>${tags(s.roles)}${down}
+ ? `<h4>${L("Alur seleksi","Selection flow")}</h4>${s.pipe.map(node).join(down)}
+    <h4>${L("Urutan pemecah seri","Tie-break order")}</h4><p class="flow">${chain(s.tie)}</p>
+    <h4>${L("Linimasa 2026","2026 timeline")}</h4><div class="ms">${s.ms.map(([d, x]) => `<div><b>${esc(d)}</b>${esc(x)}</div>`).join("")}</div>`
+ : `<h4>${L("Peran pengguna","User roles")}</h4>${tags(s.roles)}${down}
     ${node(["SASMA-GM","React · Express · SQLite · HTTPS",1])}
-    <div class="arr">↓ setiap perubahan masuk log audit</div>
-    <h4>Keluaran</h4>${tags(s.outs)}`;
+    <div class="arr">${L("↓ setiap perubahan masuk log audit","↓ every change goes to the audit log")}</div>
+    <h4>${L("Keluaran","Outputs")}</h4>${tags(s.outs)}`;
 
-$("cases").innerHTML = systems.map(s => `
+const fig = ([f, en, w, h, cap]) => {
+ const src = lang === "en" && en ? f.replace(".png", "-en.png") : f;
+ return `<figure><a href="${src}" target="_blank" rel="noopener" aria-label="${esc(cap)}, ${L("buka ukuran penuh","open full size")}"><img src="${src}" width="${w}" height="${h}" loading="lazy" alt="${esc(cap)}"></a><figcaption>${esc(cap)}<span>${L("buka ukuran penuh ↗","open full size ↗")}</span></figcaption></figure>`;
+};
+
+function render() {
+ document.documentElement.lang = lang;
+ document.title = L("Portofolio M. Aziz Al Assad", "Portfolio of M. Aziz Al Assad");
+ document.querySelectorAll("[data-en]").forEach(el => { el.dataset.id ??= el.innerHTML; el.innerHTML = lang === "en" ? el.dataset.en : el.dataset.id; });
+ document.querySelectorAll("[data-en-label]").forEach(el => { el.dataset.idLabel ??= el.getAttribute("aria-label"); el.setAttribute("aria-label", lang === "en" ? el.dataset.enLabel : el.dataset.idLabel); });
+ document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
+
+ $("kit").innerHTML = toolkit.map(([g, i]) => `<div><h4>${esc(g)}</h4>${tags(i)}</div>`).join("");
+
+ $("cases").innerHTML = systems.map(s => `
  <article class="case">
   <div class="ch">
    <p class="flow">${esc(s.tag)}</p>
@@ -376,21 +570,22 @@ $("cases").innerHTML = systems.map(s => `
   <div class="kf">${s.figs.map(([b, l]) => `<div><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join("")}</div>
   <div class="cb">
    <div>
-    <h4>Masalah sebelumnya</h4><ul>${s.problem.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-    <h4>Analisis dan rancangan</h4>
+    <h4>${L("Masalah sebelumnya","The problem before")}</h4><ul>${li(s.problem)}</ul>
+    <h4>${L("Analisis dan rancangan","Analysis and design")}</h4>
     <div class="dl">${s.design.map(([h, p]) => `<div><b>${esc(h)}</b><p>${esc(p)}</p></div>`).join("")}</div>
    </div>
    <div class="dia">${dia(s)}</div>
   </div>
-  <div class="res"><h4>Hasil</h4><ul>${s.result.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+  <div class="res"><h4>${L("Hasil","Results")}</h4><ul>${li(s.result)}</ul></div>
+  <div class="uml"><h4>${L("Diagram UML","UML diagrams")}</h4><div class="figs">${s.uml.map(fig).join("")}</div>
+   ${s.doc ? `<div class="doc"><h4>${L("Contoh dokumentasi","Documentation sample")}</h4><p style="grid-column:auto"><a href="${s.doc[0]}" target="_blank" rel="noopener">${esc(s.doc[1])}</a> <span class="flow">${esc(s.doc[2])}</span></p><p>${esc(s.doc[3])}</p></div>` : ""}</div>
  </article>`).join("");
 
+ const grp = (x, list) => `<div class="grp"><h3>${esc(x)}<span>${list.length} ${L("aplikasi","apps")}</span></h3>${list.map(([n, k, d, c, f]) => `
+ <div class="app"><div><b>${esc(n)}</b><small>${esc(k)}</small></div><p>${esc(d)}</p><p class="flow">${chain(f || (c ? ["halaman","Apps Script","Google Sheets"] : [L("berjalan di browser","runs in the browser")]))}</p></div>`).join("")}</div>`;
+ $("apps").innerHTML = grp(L("Mengumpulkan data","Collects data"), apps.filter(a => a[3])) + grp(L("Tanpa pengumpulan data","No data collection"), apps.filter(a => !a[3]));
 
-const grp = (t, list) => `<div class="grp"><h3>${esc(t)}<span>${list.length} aplikasi</span></h3>${list.map(([n, k, d, c, f]) => `
- <div class="app"><div><b>${esc(n)}</b><small>${esc(k)}</small></div><p>${esc(d)}</p><p class="flow">${chain(f || (c ? ["halaman","Apps Script","Google Sheets"] : ["berjalan di browser"]))}</p></div>`).join("")}</div>`;
-$("apps").innerHTML = grp("Mengumpulkan data", apps.filter(a => a[3])) + grp("Tanpa pengumpulan data", apps.filter(a => !a[3]));
-
-$("iotlist").innerHTML = iot.map(p => `
+ $("iotlist").innerHTML = iot.map(p => `
  <article class="iot">
   <div>
    <p class="y">${esc(p.y)}</p>
@@ -400,13 +595,23 @@ $("iotlist").innerHTML = iot.map(p => `
    <dl class="spec">${p.spec.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
    <div class="ok"><b>${esc(p.ok[0])}</b><span>${esc(p.ok[1])}</span></div>
   </div>
-  <div class="dia"><h4>Jalur data</h4>${p.path.map(node).join(down)}${down}<div class="fork">${p.outs.map(node).join("")}</div>
-   ${p.diag ? `<h4>Diagnosis dua sumbu</h4><dl class="spec ax">${p.diag.axes.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${tags(p.diag.st)}` : ""}</div>
-  ${p.more ? `<div class="more">${p.more.map(([h, l]) => `<div><h4>${esc(h)}</h4><ul>${l.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>` : ""}
+  <div class="dia"><h4>${L("Jalur data","Data path")}</h4>${p.path.map(node).join(down)}${down}<div class="fork">${p.outs.map(node).join("")}</div>
+   ${p.diag ? `<h4>${L("Diagnosis dua sumbu","Two-axis diagnosis")}</h4><dl class="spec ax">${p.diag.axes.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${tags(p.diag.st)}` : ""}</div>
+  ${p.more ? `<div class="more">${p.more.map(([h, l]) => `<div><h4>${esc(h)}</h4><ul>${li(l)}</ul></div>`).join("")}</div>` : ""}
  </article>`).join("") + plans.map(([n, d]) => `
- <article class="plan"><p class="y">Rencana</p><h3>${esc(n)}</h3><p>${esc(d)}</p></article>`).join("");
+ <article class="plan"><p class="y">${L("Rencana","Plan")}</p><h3>${esc(n)}</h3><p>${esc(d)}</p></article>`).join("");
+}
 
+document.querySelector(".lang").addEventListener("click", e => {
+ const b = e.target.closest("button[data-l]");
+ if (!b || b.dataset.l === lang) return;
+ lang = b.dataset.l;
+ try { localStorage.setItem("lang", lang); } catch {}
+ try { const u = new URL(location.href); lang === "en" ? u.searchParams.set("lang", "en") : u.searchParams.delete("lang"); history.replaceState(null, "", u); } catch {}
+ render();
+});
 
+render();
 }
 </script>
 </body>
