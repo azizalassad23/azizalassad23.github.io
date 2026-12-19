@@ -403,7 +403,7 @@ const iot = [
 
 /* proyek yang masih rencana: tampil sebagai kartu ringkas */
 const plans = [
- ["Chatratala","Sistem pemantauan cuaca berbasis IoT. Masih dalam tahap perencanaan."]
+ ["Chatratala","Sistem pemantauan cuaca berbasis IoT, diajukan sebagai rencana di lomba inovasi PT GMP tahun 2024. Masih dalam tahap perencanaan.",2024]
 ];
 
 /* Terjemahan Inggris, dikunci oleh teks Indonesianya. Teks yang tidak ada di sini tampil apa adanya (nama, istilah teknis, angka). */
@@ -515,7 +515,7 @@ const EN = {
  "6 bulan":"6 months","diuji berjalan terus-menerus tanpa henti":"tested running continuously without stopping",
  "suhu & kelembapan":"temperature & humidity","tombol reset = penanda hari":"reset button = day marker","Memori internal":"Internal memory","log harian":"daily log",
  "Ekspor Excel":"Excel export","rekap harian":"daily summary","Halaman web":"Web page","kondisi real-time":"real-time conditions",
- "Sistem pemantauan cuaca berbasis IoT. Masih dalam tahap perencanaan.":"An IoT-based weather monitoring system. Still at the planning stage."
+ "Sistem pemantauan cuaca berbasis IoT, diajukan sebagai rencana di lomba inovasi PT GMP tahun 2024. Masih dalam tahap perencanaan.":"An IoT-based weather monitoring system, submitted as a plan to the PT GMP innovation competition in 2024. Still at the planning stage."
 };
 
 
@@ -598,8 +598,8 @@ function render() {
   <div class="dia"><h4>${L("Jalur data","Data path")}</h4>${p.path.map(node).join(down)}${down}<div class="fork">${p.outs.map(node).join("")}</div>
    ${p.diag ? `<h4>${L("Diagnosis dua sumbu","Two-axis diagnosis")}</h4><dl class="spec ax">${p.diag.axes.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${tags(p.diag.st)}` : ""}</div>
   ${p.more ? `<div class="more">${p.more.map(([h, l]) => `<div><h4>${esc(h)}</h4><ul>${li(l)}</ul></div>`).join("")}</div>` : ""}
- </article>`).join("") + plans.map(([n, d]) => `
- <article class="plan"><p class="y">${L("Rencana","Plan")}</p><h3>${esc(n)}</h3><p>${esc(d)}</p></article>`).join("");
+ </article>`).join("") + plans.map(([n, d, y]) => `
+ <article class="plan"><p class="y">${L("Rencana","Plan")}${y ? " · " + y : ""}</p><h3>${esc(n)}</h3><p>${esc(d)}</p></article>`).join("");
 }
 
 document.querySelector(".lang").addEventListener("click", e => {
