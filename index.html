@@ -25,7 +25,7 @@
 --ink:light-dark(#12201a,#eef1ea);--ink2:light-dark(#3c4a43,#b8c3bc);--mute:light-dark(#5c6962,#8f9b94);
 --acc:light-dark(#22702f,#a9dc6c);
 --cane:#0d3a2a;--cane2:#14503a;--leaf:#bfe873;--leafInk:#10261a;--amber:#f5a524;--night:#0a1d16;
---ease:cubic-bezier(.22,1,.36,1);--pad:max(5vw,20px)}
+--ease:cubic-bezier(.23,1,.32,1);--pad:max(5vw,20px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
@@ -42,7 +42,6 @@ li{margin-bottom:8px}
 .wrap{max-width:1280px;margin-inline:auto}
 .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55;max-width:58ch;margin-top:24px;color:var(--ink2)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;text-decoration:none;font-size:17px;transition:background-color .2s var(--ease),transform .15s var(--ease)}
-.btn:hover{transform:translateY(-2px)}
 .btn:active{transform:scale(.97)}
 .chain{color:var(--mute);font-size:14px}
 .chain i{font-style:normal;padding-inline:6px;color:var(--acc)}
@@ -54,6 +53,7 @@ nav b{font-weight:600;color:#f3f1e8;white-space:nowrap}
 nav .scroll{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 nav .scroll a{flex:none;color:#cfdccf;text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px;transition:background-color .2s var(--ease),color .2s var(--ease)}
 nav .scroll a:hover{background:#ffffff14;color:#fff}
+nav .scroll a.on{background:#ffffff1f;color:#fff}
 .lang{display:flex;flex:none;gap:2px;background:#ffffff12;border-radius:999px;padding:3px}
 .lang button{background:none;border:0;cursor:pointer;font:600 13px "IBM Plex Sans",sans-serif;color:#cfdccf;min-width:44px;min-height:40px;border-radius:999px;transition:background-color .2s var(--ease)}
 .lang button:hover{color:#fff}
@@ -72,7 +72,6 @@ header{background:var(--cane);color:#f3f1e8;padding:clamp(56px,8vw,120px) var(--
 .cta a.t{color:#d7e3d7;font-weight:500}
 .stats{display:grid;gap:10px}
 .stats a{display:block;text-decoration:none;color:inherit;border-radius:20px;transition:transform .25s var(--ease),background-color .25s var(--ease)}
-.stats a:hover{transform:translateY(-4px)}
 .stats .big{background:var(--leaf);color:var(--leafInk);padding:28px 32px 30px}
 .stats .big b{display:block;font-size:clamp(84px,10vw,148px);font-weight:500;letter-spacing:-.05em;line-height:.9}
 .stats .big span{display:block;font-size:19px;font-weight:500;margin-top:12px;max-width:20ch}
@@ -88,7 +87,6 @@ header{background:var(--cane);color:#f3f1e8;padding:clamp(56px,8vw,120px) var(--
 .way{margin-top:clamp(64px,8vw,112px)}
 .way ol{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .way li{margin:0;background:var(--surf);border-radius:20px;padding:24px 22px 26px;transition:transform .25s var(--ease)}
-.way li:hover{transform:translateY(-4px)}
 .way li:nth-child(odd){background:var(--surf2)}
 .way li:last-child{background:var(--cane);color:#f3f1e8}
 .way li b{display:block;font-size:clamp(24px,2.2vw,30px);font-weight:500;letter-spacing:-.02em;margin-bottom:10px}
@@ -177,7 +175,6 @@ details[open] summary::after{transform:rotate(45deg)}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
 .figs figure{margin:0}
 .figs a{display:block;text-align:center;background:#fdfcf8;border-radius:16px;padding:14px;transition:transform .25s var(--ease)}
-.figs a:hover{transform:translateY(-3px)}
 .figs img{display:inline-block;vertical-align:top;width:auto;max-width:100%;height:auto;max-height:440px}
 .figs figcaption{font-size:15px;color:var(--ink2);margin-top:10px}
 .figs figcaption span{color:var(--acc);margin-left:8px;white-space:nowrap;font-weight:500}
@@ -185,7 +182,6 @@ details[open] summary::after{transform:rotate(45deg)}
 .doc a{color:var(--leaf);font-weight:600;font-size:18px}
 .doc p{color:#c9d8cc;font-size:15px}
 .doc .pill{grid-row:span 2;align-self:center;background:var(--leaf);color:var(--leafInk);text-decoration:none;border-radius:999px;padding:12px 20px;font-size:15px;font-weight:600;white-space:nowrap;transition:transform .2s var(--ease)}
-.doc .pill:hover{transform:translateY(-2px)}
 
 /* aplikasi */
 .apps-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
@@ -194,7 +190,6 @@ details[open] summary::after{transform:rotate(45deg)}
 .grp>h3 span{font-size:16px;font-weight:500;letter-spacing:0;color:var(--mute)}
 .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .tile{grid-column:span 2;background:var(--surf);border-radius:22px;padding:24px 24px 22px;display:flex;flex-direction:column;gap:10px;transition:transform .25s var(--ease),background-color .25s var(--ease)}
-.tile:hover{transform:translateY(-4px)}
 .tile.w{grid-column:span 3}
 .tile.w:first-child{background:var(--cane);color:#f3f1e8}
 .tile.w:first-child p{color:#d7e3d7}
@@ -266,9 +261,31 @@ footer .motto{font-size:clamp(19px,1.8vw,24px);color:var(--leaf);margin-top:20px
 /* gerak: masuk saat terlihat, isi tetap tampil tanpa skrip */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
-.hero>*{animation:rise .8s var(--ease) both}
-.hero>*+*{animation-delay:.12s}
-@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+/* pembuka: judul naik per kata dari balik garis, lalu kalimat, tombol, dan kartu angka */
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.hero h1 .w>span{display:inline-block;animation:word .9s var(--ease) backwards;animation-delay:calc(var(--i) * 55ms + 80ms)}
+.hero .sub,.hero .cta,.stats>a{animation:rise .8s var(--ease) backwards}
+.hero .sub{animation-delay:.42s}
+.hero .cta{animation-delay:.5s}
+.stats>a{animation-delay:calc(var(--i) * 70ms + 560ms)}
+.still .hero *{animation:none!important}
+@keyframes word{from{transform:translateY(105%)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes fade{from{opacity:0}}
+details[open] .inside{animation:open .3s var(--ease)}
+@keyframes open{from{opacity:0;transform:translateY(-8px)}}
+/* lampu jalan: redup saat sepi, menyala saat ada yang lewat */
+.lamp-h{color:#7d8a80;transition:color .6s var(--ease)}
+.iot.lit .lamp-h{color:#fff4d8}
+.lamp{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:15px;font-weight:500;color:#9fb5a7;transition:color .6s var(--ease)}
+.lamp i{flex:none;width:10px;height:10px;border-radius:50%;background:#4a3d20;transition:background-color .6s var(--ease)}
+.iot.lit .lamp{color:var(--amber)}
+.iot.lit .lamp i{background:var(--amber)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .btn:hover,.doc .pill:hover{transform:translateY(-2px)}
+ .stats a:hover,.way li:hover,.tile:hover{transform:translateY(-4px)}
+ .figs a:hover{transform:translateY(-3px)}
+}
 
 @media (max-width:1060px){
  .way ol{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -295,7 +312,14 @@ footer .motto{font-size:clamp(19px,1.8vw,24px);color:var(--leaf);margin-top:20px
  .doc .pill{grid-row:auto;justify-self:start}
  .stats .sm{grid-template-columns:minmax(0,1fr)}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+/* gerak dikurangi: tanpa perpindahan, hanya pudar singkat */
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .js .rv{transform:none;transition:opacity .4s ease}
+ .hero h1 .w>span{animation:none}
+ .hero .sub,.hero .cta,.stats>a,details[open] .inside{animation-name:fade}
+ .btn:active{transform:none}
+}
 
 /* cetak: hitam di atas putih, semua rincian terbuka */
 @media print{
@@ -307,7 +331,7 @@ footer .motto{font-size:clamp(19px,1.8vw,24px);color:var(--leaf);margin-top:20px
  header *,footer *,.qual *,.iot-band *,.doc *,.stats *{color:inherit!important}
  .band,header,footer{padding-block:18px}
  .js .rv{opacity:1!important;transform:none!important}
- .hero>*{animation:none}
+ .hero *,details .inside{animation:none!important}
  a{color:inherit}
  .kf div,.ba>div,.tile,.way li,.qual dl div,.figs figure,li{break-inside:avoid}
  h2,h3,h4{break-after:avoid}
@@ -372,7 +396,7 @@ footer .motto{font-size:clamp(19px,1.8vw,24px);color:var(--leaf);margin-top:20px
 
   <div class="bridge">
    <h3 data-en="A school and a cane estate have more in common than you’d think">Sekolah dan kebun tebu ternyata mirip</h3>
-   <p data-en="Both have many units with different interests working from the same data. In SASMA-GM I brought grades, timetables and report cards into one database with role-based access and an audit log, the same foundation an ERP stands on. In the street-lighting project, monitoring over LoRa keeps working without internet, which suits a wide estate. Sugarcane business processes and the company’s ERP modules I don’t know yet; I’ll learn them straight from the people who use them, exactly the way I learned from teachers and committees.">Keduanya punya banyak bagian dengan kepentingan berbeda yang bekerja dari data yang sama. Di SASMA-GM saya menyatukan nilai, jadwal, dan rapor dalam satu basis data dengan hak akses per peran dan log audit, fondasi yang juga dipakai ERP. Di proyek lampu jalan, pemantauan lewat LoRa tetap jalan tanpa internet, cocok untuk kebun yang luas. Proses bisnis tebu dan modul ERP perusahaan memang belum saya kuasai; akan saya pelajari langsung dari penggunanya, persis seperti saya belajar dari guru dan panitia.</p>
+   <p data-en="Both have many units with different interests working from the same data. In SASMA-GM I brought grades, timetables and report cards into one database with role-based access and an audit log, the same foundation an ERP stands on. In the street-lighting project, monitoring over LoRa keeps working without internet, which suits a wide estate. Sugarcane business processes and the company’s ERP modules I don’t know yet; I’ll learn them straight from the people who use them, exactly the way I learned from my years as a teacher.">Keduanya punya banyak bagian dengan kepentingan berbeda yang bekerja dari data yang sama. Di SASMA-GM saya menyatukan nilai, jadwal, dan rapor dalam satu basis data dengan hak akses per peran dan log audit, fondasi yang juga dipakai ERP. Di proyek lampu jalan, pemantauan lewat LoRa tetap jalan tanpa internet, cocok untuk kebun yang luas. Proses bisnis tebu dan modul ERP perusahaan memang belum saya kuasai; akan saya pelajari langsung dari penggunanya, persis seperti saya belajar dari pengalaman saya menjadi guru.</p>
   </div>
  </div>
 </section>
@@ -419,7 +443,7 @@ footer .motto{font-size:clamp(19px,1.8vw,24px);color:var(--leaf);margin-top:20px
 <footer>
  <div class="wrap">
   <p class="name">M. Aziz Al Assad</p>
-  <p class="motto" data-en="Listen, map, design, build, see it through.">Dengar, petakan, rancang, bangun, kawal.</p>
+  <p class="motto" data-en="Tedious? Systemize it.">Repot? Jadikan sistem.</p>
   <div class="fine"><span>© 2026 M. Aziz Al Assad, S.T., Gr.</span><a href="https://www.linkedin.com/in/azizalassad/" rel="me">LinkedIn · linkedin.com/in/azizalassad ↗</a></div>
  </div>
 </footer>
@@ -589,12 +613,14 @@ const dia = s => s.id === "sso"
     <div class="arr">${L("↓ setiap perubahan masuk log audit","↓ every change goes to the audit log")}</div>
     <h5>${L("Keluaran","Outputs")}</h5>${tags(s.outs)}`;
 
-function render() {
+function render(instant) {
  document.documentElement.lang = lang;
  document.title = L("Portofolio M. Aziz Al Assad", "Portfolio of M. Aziz Al Assad");
  document.querySelectorAll("[data-en]").forEach(el => { el.dataset.id ??= el.innerHTML; el.innerHTML = lang === "en" ? el.dataset.en : el.dataset.id; });
  document.querySelectorAll("[data-en-label]").forEach(el => { el.dataset.idLabel ??= el.getAttribute("aria-label"); el.setAttribute("aria-label", lang === "en" ? el.dataset.enLabel : el.dataset.idLabel); });
  document.querySelectorAll(".lang button").forEach(x => x.setAttribute("aria-pressed", x.dataset.l === lang));
+ const h1 = document.querySelector("h1");
+ h1.innerHTML = h1.textContent.split(" ").map((w, i) => `<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(" ");
 
  $("way").innerHTML = way.map(([h, p]) => `<li><b>${esc(h)}</b><span>${esc(p)}</span></li>`).join("");
  $("kit").innerHTML = toolkit.map(([g, i]) => `<dt>${esc(g)}</dt><dd>${esc(i)}</dd>`).join("");
@@ -638,7 +664,7 @@ function render() {
  $("iotlist").innerHTML = `
  <article class="iot">
   <div class="iot-top">
-   <div><p class="y">${esc(p.y)}</p><h3>${esc(p.head)}</h3></div>
+   <div><p class="y">${esc(p.y)}</p><h3 class="lamp-h">${esc(p.head)}</h3><p class="lamp"><i></i><span></span></p></div>
    <p class="who">${raw(p.who)}</p>
   </div>
   <div class="iot-mid">
@@ -665,21 +691,75 @@ function render() {
    ${x.ok ? `<div class="ok"><b>${esc(x.ok[0])}</b><span>${esc(x.ok[1])}</span></div>` : ""}
    ${x.chain ? `<p class="chain">${chain(x.chain)}</p>` : ""}</article>`).join("")}</div>`;
 
- reveal();
+ setLamp();
+ reveal(instant);
 }
 
-/* gerak masuk: tiap bagian muncul berurutan saat terlihat */
-const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"}) : null;
-function reveal() {
+/* angka dihitung naik sekali saat pertama terlihat; teks akhirnya tetap yang asli */
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+function countUp(b, wait) {
+ const s = b && b.textContent.trim();
+ if (!s || still.matches || !/^\d{1,3}([.,]\d{3})*$/.test(s) || s === "0") return;
+ const sep = (s.match(/[.,]/) || [""])[0], n = +s.replace(/[.,]/g, "");
+ const fmt = v => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+ b.textContent = "0";
+ setTimeout(() => {
+  const t0 = performance.now();
+  const step = now => {
+   const p = Math.min((now - t0) / 1400, 1);
+   b.textContent = p < 1 ? fmt(Math.round(n * (1 - Math.pow(2, -10 * p)))) : s;
+   if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+ }, wait);
+}
+
+/* gerak masuk: tiap bagian muncul berurutan saat terlihat, lalu kembali ke gaya aslinya */
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+ if (!e.isIntersecting) return;
+ const el = e.target;
+ io.unobserve(el);
+ el.classList.add("in");
+ if (el.matches(".kf div")) countUp(el.querySelector("b"), parseInt(el.style.transitionDelay) || 0);
+ const done = ev => { if (ev.target !== el) return; el.removeEventListener("transitionend", done); el.classList.remove("rv", "in"); el.style.transitionDelay = ""; };
+ el.addEventListener("transitionend", done);
+}), {rootMargin:"0px 0px -8% 0px"}) : null;
+function reveal(instant) {
  if (!io) return;
  const sel = "main h2, main .lead, .way li, .kit dl, .bridge, .qual dl div, .case-top, .kf div, .ba>div, details, .tile, .iot-top, .iot-mid>div, .small-iot article, footer .name, footer .motto";
  const groups = new Map();
  document.querySelectorAll(sel).forEach(el => {
-  if (el.classList.contains("rv")) return;
-  const k = el.parentElement; const n = groups.get(k) || 0; groups.set(k, n + 1);
+  if (el.dataset.seen) return;
+  el.dataset.seen = 1;
+  if (instant && el.getBoundingClientRect().top < innerHeight) return;   /* ganti bahasa: yang sedang terlihat tidak diulang */
+  const k = el.parentElement, n = groups.get(k) || 0; groups.set(k, n + 1);
   el.classList.add("rv"); el.style.transitionDelay = Math.min(n, 6) * 80 + "ms";
   io.observe(el);
  });
+}
+
+/* lampu PJU: 30% saat sepi, 100% saat ada yang lewat, redup lagi 12 detik kemudian, seperti alat aslinya */
+let left = 0, tick = null;
+function setLamp() {
+ const a = document.querySelector(".iot");
+ if (!a) return;
+ a.classList.toggle("lit", left > 0);
+ a.querySelector(".lamp span").textContent = left > 0
+  ? L(`Lampu 100% · ada yang lewat · redup lagi dalam ${left} detik`, `Lamp at 100% · someone’s passing · dims in ${left} s`)
+  : L("Lampu 30% · jalan sepi", "Lamp at 30% · the road is quiet");
+}
+function passBy(e) {
+ if (!e.target.closest || !e.target.closest(".iot") || left === 12) return;
+ left = 12; setLamp();
+ tick ??= setInterval(() => { left--; setLamp(); if (left <= 0) { clearInterval(tick); tick = null; } }, 1000);
+}
+["pointermove", "pointerdown", "focusin"].forEach(t => $("iotlist").addEventListener(t, passBy));
+
+/* menu: tandai bagian yang sedang dibaca */
+if (io) {
+ const links = [...document.querySelectorAll("nav .scroll a")];
+ const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id)); }), {rootMargin:"-45% 0px -50% 0px"});
+ links.forEach(a => so.observe($(a.hash.slice(1))));
 }
 
 document.querySelector(".lang").addEventListener("click", e => {
@@ -688,11 +768,12 @@ document.querySelector(".lang").addEventListener("click", e => {
  lang = x.dataset.l;
  try { localStorage.setItem("lang", lang); } catch {}
  try { const u = new URL(location.href); lang === "en" ? u.searchParams.set("lang", "en") : u.searchParams.delete("lang"); history.replaceState(null, "", u); } catch {}
- render();
- document.querySelectorAll(".rv:not(.in)").forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight) el.classList.add("in"); });
+ document.documentElement.classList.add("still");
+ render(true);
 });
 
 if (!io) document.documentElement.classList.remove("js");
+document.querySelectorAll(".stats>a").forEach((a, i) => { a.style.setProperty("--i", i); countUp(a.querySelector("b"), 560 + i * 70); });
 addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));
 render();
 }
