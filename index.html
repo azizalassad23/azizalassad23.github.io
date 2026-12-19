@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portofolio M. Aziz Al Assad</title>
-<meta name="claude:search" content="Portofolio M. Aziz Al Assad untuk posisi System Analyst Officer, dalam bahasa Indonesia dan Inggris lewat tombol ID/EN. Narasinya bergaya obrolan dengan judul pendek yang menjual, seperti Bikin rapor kok repot untuk sistem akademik SASMA-GM dan Juri boleh lupa, data tidak untuk aplikasi seleksi olimpiade SSO. Ada daftar syarat lowongan yang dicocokkan dengan bukti kerja, cara kerja dengar-petakan-rancang-bangun-kawal, studi kasus lengkap dengan perbandingan dulu dan sekarang, diagram UML, contoh dokumen operasional PDF, 11 aplikasi web kelas, dan proyek IoT lampu jalan adaptif. Tampilan hijau tebu tua, latar terang, dan blok hijau daun yang cerah dengan aksen kuning gula aren.">
+<meta name="claude:search" content="Portofolio M. Aziz Al Assad untuk posisi System Analyst Officer, dalam bahasa Indonesia dan Inggris lewat tombol ID/EN. Narasinya bergaya obrolan dengan judul pendek yang menjual, seperti Bikin rapor kok repot untuk sistem akademik SASMA-GM dan Juri boleh lupa, data tidak untuk aplikasi seleksi olimpiade SSO. Ada daftar syarat lowongan yang dicocokkan dengan bukti kerja, cara kerja dengar-petakan-rancang-bangun-kawal, studi kasus lengkap dengan perbandingan dulu dan sekarang, tangkapan layar admin SASMA-GM dan SSO, diagram UML, contoh dokumen operasional PDF, 11 aplikasi web kelas, dan proyek IoT lampu jalan adaptif. Tampilan hijau tebu tua, latar terang, dan blok hijau daun yang cerah dengan aksen kuning gula aren.">
 <meta name="description" content="M. Aziz Al Assad, S.T., Gr.: guru informatika yang menganalisis, merancang, dan menjalankan sistem sekolah. Studi kasus SASMA-GM dan SSO, aplikasi web, serta proyek IoT.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://azizalassad23.github.io/">
@@ -183,6 +183,19 @@ details[open] summary::after{transform:rotate(45deg)}
 .doc p{color:#c9d8cc;font-size:15px}
 .doc .pill{grid-row:span 2;align-self:center;background:var(--leaf);color:var(--leafInk);text-decoration:none;border-radius:999px;padding:12px 20px;font-size:15px;font-weight:600;white-space:nowrap;transition:transform .2s var(--ease)}
 
+/* tangkapan layar sistem */
+.shots{margin:10px 0 0;background:var(--surf2);border-radius:24px;padding:clamp(12px,1.6vw,20px)}
+.shot-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:14px}
+.shot-tabs button{font:500 15px "IBM Plex Sans",sans-serif;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--surf);color:var(--ink2);cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease),transform .16s var(--ease)}
+.shot-tabs button:hover{color:var(--ink)}
+.shot-tabs button[aria-pressed=true]{background:var(--cane);color:#f3f1e8}
+.shot-tabs button:active{transform:scale(.97)}
+.stage{display:grid;align-items:start}
+.stage>a{grid-area:1/1;display:block;border-radius:14px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility 0s linear .25s}
+.stage>a.on{opacity:1;visibility:visible;transition:opacity .25s var(--ease)}
+.stage img{display:block;width:100%;height:auto}
+.shots figcaption{font-size:16px;color:var(--ink2);margin:14px 4px 0;line-height:1.45;max-width:70ch}
+
 /* aplikasi */
 .apps-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
 .grp{margin-top:clamp(48px,6vw,80px)}
@@ -336,6 +349,7 @@ details[open] .inside{animation:open .3s var(--ease)}
  .kf div,.ba>div,.tile,.way li,.qual dl div,.figs figure,li{break-inside:avoid}
  h2,h3,h4{break-after:avoid}
  .figs img{max-height:320px}
+ .stage{display:block}.stage>a{opacity:1!important;visibility:visible!important;margin-bottom:8px}.shot-tabs{display:none}
 }
 </style>
 </head>
@@ -492,7 +506,9 @@ const systems = [
  {id:"sasma", name:"SASMA-GM",
   head:b("Bikin rapor kok repot?","Why is a report card such a chore?"),
   who:b("<b>SASMA-GM</b>, sistem akademik yang membuat nilai, rapor, dan data siswa SMA Gunung Madu cukup diurus di satu tempat.","<b>SASMA-GM</b>, the academic system that lets SMA Gunung Madu handle grades, report cards and student data in one place."),
-  meta:b("Peran saya: perancang, pengembang tunggal, sekaligus admin sistem · dipakai sejak 3 Des 2026","My role: designer, sole developer and system administrator · in use since 3 Dec 2026"),
+  meta:b("Peran saya: perancang, pengembang tunggal, sekaligus admin sistem · dikembangkan sejak Feb 2026, dipakai harian sejak 3 Des 2026","My role: designer, sole developer and system administrator · in development since Feb 2026, in daily use since 3 Dec 2026"),
+  shots:[["s/sasma-dash.webp",1568,712,b("Dashboard admin","Admin dashboard"),b("Rata-rata nilai per mapel dan per kelas semester berjalan, langsung dari satu basis data.","Average grades per subject and per class for the current semester, straight from one database.")],
+   ["s/sasma-komentar.webp",1568,712,b("Bank Komentar","Comment bank"),b("Deskripsi capaian dua bahasa per TP; rapor memilih kalimatnya sendiri dari nilai siswa.","Two-language achievement descriptions per objective; the report picks its own sentence from the student’s grade.")]],
   figs:[["312",b("siswa aktif dilayani setiap hari","active students served every day")],["26",b("akun staf, 22 di antaranya guru","staff accounts, 22 of them teachers")],[b("8.813","8,813"),b("nilai dari 6 semester pindah dari Excel","grades from 6 semesters moved out of Excel")],[b("4.848","4,848"),b("baris rapor nasional jadi sendiri","national report rows that build themselves")],["429",b("tes otomatis menjaga aturannya","automated tests guarding the rules")]],
   then:[b("Nilai tercecer di banyak berkas Excel dan Word","Grades scattered across many Excel and Word files"),b("Angka beda antarberkas, sel gabungan bikin pusing","Numbers that disagree between files, merged cells everywhere"),b("Guru saling menimpa berkas, tanpa jejak siapa mengubah apa","Teachers overwriting each other’s files, with no trace of who changed what"),b("Data pribadi siswa beredar tanpa kunci","Students’ personal data passed around unlocked"),b("Wali kelas menebak-nebak perkembangan siswa antarsemester","Homeroom teachers guessing at progress across semesters")],
   now:[b("Satu basis data, satu rumus nilai di semua layar","One database, one grading formula on every screen"),b("Setiap peran hanya bisa menyentuh bagiannya sendiri","Each role can only touch its own part"),b("Rapor nasional tersusun sendiri; komentar kosong ketahuan sebelum dicetak","National reports assemble themselves; empty comments are caught before printing"),b("Setiap perubahan nilai tercatat: siapa, kapan, dari berapa ke berapa","Every grade change is logged: who, when, from what to what"),b("Cadangan harian disimpan di dua tempat","Daily backups kept in two places")],
@@ -515,6 +531,8 @@ const systems = [
   head:b("Juri boleh lupa, data tidak","Judges forget. Data doesn’t."),
   who:b("<b>SSO</b> (School Science Olympiad), aplikasi seleksi olimpiade sains sekolah: ujian di HP, nilai dihitung server, dan setiap nama yang lolos bisa dipertanggungjawabkan.","<b>SSO</b> (School Science Olympiad), the school’s science olympiad selection app: exams on phones, scores computed by the server, and every name that passes can be accounted for."),
   meta:b("Peran saya: perancang sistem, pengembang, dan operator seleksi · 18 Agu – 17 Nov 2026","My role: system designer, developer and selection operator · 18 Aug – 17 Nov 2026"),
+  shots:[["s/sso-kesiapan.webp",1519,700,b("Kesiapan","Readiness"),b("Satu layar yang menjawab apakah seleksi siap dijalankan: peserta, mapel, dan bank soal.","One screen that answers whether the selection is ready to run: participants, subjects and question bank.")],
+   ["s/sso-hasil.webp",1519,700,b("Hasil & Peringkat","Results & rankings"),b("Setiap kalkulasi tersimpan terpisah, jadi dua versi bisa dibandingkan saat ada sanggahan.","Every calculation is saved separately, so two versions can be compared when a result is disputed.")]],
   figs:[[b("4.181","4,181"),b("jawaban dinilai dari 143 sesi ujian","answers graded from 143 exam sessions")],["79",b("murid, 10 guru, 9 mapel","students, 10 teachers, 9 subjects")],[b("detik","seconds"),b("untuk rekap dan peringkat yang dulu berhari-hari","to tally and rank, once a job of days")],["0",b("temuan pada audit 10 sifat","findings in the 10-property audit")],["472",b("halaman dokumen hasil terbit otomatis","pages of results documents generated")]],
   then:[b("Soal dicetak, dikoreksi tangan, direkap di spreadsheet berhari-hari","Questions printed, marked by hand, tallied in a spreadsheet for days"),b("Murid yang lolos di dua mapel dipilah tanpa aturan baku","Students passing two subjects sorted out with no fixed rule"),b("Saat hasil disanggah, yang ada cuma ingatan panitia","When a result was disputed, all anyone had was the committee’s memory"),b("Kunci jawaban beredar dalam bentuk cetakan","Answer keys circulating on paper")],
   now:[b("Ujian di HP; rekap dan peringkat beres dalam hitungan detik","Exams on phones; tallies and rankings done in seconds"),b("Aturan lolos ganda berjalan otomatis dan sama untuk semua","The double-pass rule runs automatically and the same for everyone"),b("Setiap keputusan manual wajib beralasan dan tercatat","Every manual decision needs a written reason and is logged"),b("Kunci jawaban tidak pernah menyentuh HP murid","Answer keys never touch a student’s phone")],
@@ -533,6 +551,10 @@ const systems = [
   uml:[["d/sso-sequence.png",1,1328,1430,b("Sequence diagram satu sesi ujian, dari check-in oleh pengawas sampai jawaban dinilai","Sequence diagram of one exam session, from proctor check-in to grading")],
    ["d/sso-activity.png",1,670,1696,b("Activity diagram seleksi 5 besar dan rekonsiliasi lolos ganda","Activity diagram of the top-5 selection and double-pass reconciliation")]]}
 ];
+
+/* bulan repositori dibuat, menurut GitHub */
+const since = {"PyClass":"Agu 2026|Aug 2026","WebTM":"Agu 2026|Aug 2026","Seri materi Python":"Jan 2026","Kelas OOP C++":"Jul 2026","SQL Cyber Detective":"Jan 2026","SQL Intelligence Agency":"Jan 2026","CyberScrum Tracker":"Mar 2026","Field Trip 2026":"Apr 2026","Modul OSN KKA":"Jul 2026","Generator RPM":"Sep 2026","GamiKelas":"Des 2026|Dec 2026"};
+const sinceOf = n => { const v = (since[typeof n === "object" ? n.id : n] || "").split("|"); return lang === "en" ? v[1] || v[0] : v[0]; };
 
 /* [nama, kategori, deskripsi, mengirim data ke Apps Script?, alur khusus] */
 const apps = [
@@ -634,6 +656,11 @@ function render(instant) {
    <div><p class="who">${raw(s.who)}</p><p class="meta">${esc(s.meta)}</p></div>
   </div>
   <div class="kf">${s.figs.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>
+  <figure class="shots" data-k="${s.id}">
+   <div class="shot-tabs" role="group" aria-label="${L("Pilih layar","Choose a screen")}">${s.shots.map(([, , , lab], i) => `<button type="button" data-i="${i}" aria-pressed="${i === (shotOn[s.id] || 0)}">${esc(lab)}</button>`).join("")}</div>
+   <div class="stage">${s.shots.map(([src, w, h, lab, cap], i) => `<a href="${src}" target="_blank" rel="noopener"${i === (shotOn[s.id] || 0) ? ' class="on"' : ' tabindex="-1"'}><img src="${src}" width="${w}" height="${h}" loading="lazy" alt="${esc(lab)}: ${esc(cap)}"></a>`).join("")}</div>
+   <figcaption>${esc(s.shots[shotOn[s.id] || 0][4])}</figcaption>
+  </figure>
   <div class="ba">
    <div class="then"><h4>${L("Dulu","Before")}</h4><ul>${li(s.then)}</ul></div>
    <div class="now"><h4>${L("Sekarang","Now")}</h4><ul>${li(s.now)}</ul></div>
@@ -657,7 +684,7 @@ function render(instant) {
  </article>`).join("");
 
  const grp = (h, list) => `<div class="grp"><h3>${h}<span>${list.length} ${L("aplikasi","apps")}</span></h3><div class="tiles">${list.map(([n, k, d, c, f], i) => `
-  <div class="tile${list.length > 3 && i < 2 ? " w" : ""}"><span class="k">${esc(k)}</span><b>${esc(n)}</b><p>${esc(d)}</p><p class="chain">${chain(f || (c ? [L("halaman","page"),"Apps Script","Google Sheets"] : [L("berjalan di browser","runs in the browser")]))}</p></div>`).join("")}</div></div>`;
+  <div class="tile${list.length > 3 && i < 2 ? " w" : ""}"><span class="k">${esc(k)} · ${sinceOf(n)}</span><b>${esc(n)}</b><p>${esc(d)}</p><p class="chain">${chain(f || (c ? [L("halaman","page"),"Apps Script","Google Sheets"] : [L("berjalan di browser","runs in the browser")]))}</p></div>`).join("")}</div></div>`;
  $("apps").innerHTML = grp(L("Yang mengumpulkan data","The ones that collect data"), apps.filter(a => a[3])) + grp(L("Yang cukup di browser","The ones that live in the browser"), apps.filter(a => !a[3]));
 
  const p = pju;
@@ -726,7 +753,7 @@ const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.
 }), {rootMargin:"0px 0px -8% 0px"}) : null;
 function reveal(instant) {
  if (!io) return;
- const sel = "main h2, main .lead, .way li, .kit dl, .bridge, .qual dl div, .case-top, .kf div, .ba>div, details, .tile, .iot-top, .iot-mid>div, .small-iot article, footer .name, footer .motto";
+ const sel = "main h2, main .lead, .way li, .kit dl, .bridge, .qual dl div, .case-top, .kf div, .shots, .ba>div, details, .tile, .iot-top, .iot-mid>div, .small-iot article, footer .name, footer .motto";
  const groups = new Map();
  document.querySelectorAll(sel).forEach(el => {
   if (el.dataset.seen) return;
@@ -754,6 +781,18 @@ function passBy(e) {
  tick ??= setInterval(() => { left--; setLamp(); if (left <= 0) { clearInterval(tick); tick = null; } }, 1000);
 }
 ["pointermove", "pointerdown", "focusin"].forEach(t => $("iotlist").addEventListener(t, passBy));
+
+/* tangkapan layar: tombol berganti layar dengan pudar singkat */
+const shotOn = {};
+$("cases").addEventListener("click", e => {
+ const x = e.target.closest(".shot-tabs button");
+ if (!x) return;
+ const fig = x.closest(".shots"), i = +x.dataset.i, s = systems.find(v => v.id === fig.dataset.k);
+ shotOn[s.id] = i;
+ fig.querySelectorAll(".shot-tabs button").forEach((v, j) => v.setAttribute("aria-pressed", j === i));
+ fig.querySelectorAll(".stage>a").forEach((a, j) => { a.classList.toggle("on", j === i); a.tabIndex = j === i ? 0 : -1; });
+ fig.querySelector("figcaption").textContent = t(s.shots[i][4]);
+});
 
 /* menu: tandai bagian yang sedang dibaca */
 if (io) {
