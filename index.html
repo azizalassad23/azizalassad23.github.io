@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portofolio M. Aziz Al Assad</title>
+<meta name="claude:search" content="Portofolio M. Aziz Al Assad untuk posisi System Analyst Officer. Berisi studi kasus sistem akademik SASMA-GM dan aplikasi seleksi olimpiade SSO, 11 aplikasi web yang dipisah antara pengumpul data lewat Apps Script dan yang berjalan di browser, proyek IoT PJU adaptif berbasis LoRa dan pencatat suhu ESP32, serta rencana proyek berikutnya, dan rencana proyek berikutnya. Tampilan kertas hangat dan hijau tua dengan indeks karya bergaya tipografi, seperti dokumen analisis sistem.">
+<meta name="description" content="Portofolio M. Aziz Al Assad, S.T., Gr.: studi kasus SASMA-GM dan SSO serta proyek IoT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f4ee,#161513);--card:light-dark(#fdfbf7,#1c1a18);--raised:light-dark(#efe9df,#262421);
+--ink:light-dark(#1f1b16,#efe9de);--ink2:light-dark(#5e554a,#aaa398);--mute:light-dark(#72695d,#8f897f);
+--line:light-dark(#1f1b1614,#efe9de17);
+--acc:light-dark(#2f6b34,#9cc97a);
+--field:#123a2a;--field2:#194a35;--leaf:#a9d46c;
+--mono:"IBM Plex Mono",ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+a{color:var(--acc);text-underline-offset:3px;transition:color .15s var(--ease)}
+section+section{padding-top:0}
+h1,h2,h3,h4{margin:0;font-weight:500;line-height:1.1}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.02em;max-width:24ch}
+h3{font-size:clamp(24px,3vw,32px);letter-spacing:-.01em}
+h4{font-size:14px;font-weight:600;color:var(--ink2)}
+p,ul{margin:0}
+ul{padding-left:20px}
+li{margin-bottom:8px}li::marker{color:var(--mute)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.band{padding-block:clamp(64px,8vw,112px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{color:var(--ink2);font-size:18px;line-height:1.6;max-width:62ch;margin-top:16px}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{background:var(--raised);border-radius:4px;padding:2px 8px;font-size:13px;color:var(--ink2)}
+.flow{font-family:var(--mono);font-size:13px;color:var(--ink2)}
+.flow i{font-style:normal;color:var(--mute);padding-inline:4px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:8px;font-weight:500;text-decoration:none;font-size:16px;transition:background-color .15s var(--ease),transform .12s var(--ease)}
+.btn:active{transform:scale(.98)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--field);border-bottom:1px solid #ffffff14}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:8px max(5vw,16px);max-width:none}
+nav b{font-weight:600;font-size:16px;color:#f3efe6;white-space:nowrap}
+nav .scroll{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .scroll a{flex:none;color:#cfd8cf;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+nav .scroll a:hover{background:#ffffff10;color:#fff}
+
+/* hero */
+header{background:var(--field);color:#f3efe6}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,64px);align-items:center;max-width:1240px;margin-inline:auto}
+.kick{font-family:var(--mono);font-size:13px;color:var(--leaf);margin-bottom:20px}
+.hero h1{font-size:clamp(40px,5.6vw,64px);letter-spacing:-.03em;line-height:1.04}
+.sub{font-size:20px;line-height:1.5;color:#dfe6dc;margin-top:20px;max-width:36rem}
+.hero .p{color:#b9c7bb;margin-top:16px;max-width:36rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn.p1{background:var(--leaf);color:#10301f}
+.btn.p1:hover{background:#bce07f}
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid #ffffff24}
+.idx li{margin:0;border-bottom:1px solid #ffffff24}
+.idx a{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 20px;padding:24px 8px;color:#f3efe6;text-decoration:none;border-radius:8px;transition:background-color .2s var(--ease)}
+.idx a:hover{background:#ffffff0a}
+.idx .n{font-family:var(--mono);font-size:14px;color:var(--leaf);grid-row:span 2;padding-top:6px}
+.idx .d{font-size:clamp(20px,2.2vw,26px);line-height:1.25}
+.idx .w{font-size:14px;color:#a9c0ad}
+.hero>*{animation:rise .6s var(--ease) both}
+.hero>*+*{animation-delay:.08s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+html{scroll-behavior:smooth}
+
+/* profil */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,6vw,80px);align-items:start}
+.two .lead+.lead{margin-top:12px}
+.kit>div{display:grid;grid-template-columns:12em minmax(0,1fr);gap:12px;padding-block:16px;border-bottom:1px solid var(--line)}
+.kit>div:first-child{padding-top:4px}
+.kit h4{padding-top:2px}
+
+/* case */
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:32px;overflow:hidden}
+.ch{padding:clamp(24px,4vw,40px);display:grid;gap:12px}
+.ch .flow{color:var(--acc)}
+.ch .full{font-size:18px;color:var(--ink2);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:14px;color:var(--ink2)}
+.meta b{font-weight:500;color:var(--ink)}
+.kf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.kf div{padding:20px clamp(16px,2.4vw,28px);background:var(--card)}
+.kf b{display:block;font-size:clamp(26px,2.6vw,32px);font-weight:500;line-height:1}
+.kf div:first-child b{color:var(--acc)}
+.kf span{display:block;font-size:13px;color:var(--ink2);margin-top:8px;line-height:1.4}
+.cb{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);padding:clamp(24px,4vw,40px)}
+.case h4{margin:0 0 12px}
+.cb ul+h4{margin-top:32px}
+.cb ul{color:var(--ink2);font-size:15px}
+.dl{display:grid;gap:16px}
+.dl div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:16px}
+.dl b{font-weight:600;font-size:15px}
+.dl p{font-size:15px;color:var(--ink2)}
+.dia{background:var(--raised);border-radius:12px;padding:20px;display:grid;gap:8px;align-content:start}
+.dia h4{margin:8px 0 4px}
+.dia h4:first-child{margin-top:0}
+.node{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:15px;font-weight:500}
+.node small{display:block;font-family:var(--mono);font-size:12px;font-weight:400;color:var(--mute)}
+.node.hub{background:var(--field);color:#f3efe6;border-color:var(--field)}
+.node.hub small{color:#a9c0ad}
+.arr{font-family:var(--mono);color:var(--mute);font-size:13px;padding-left:12px;line-height:1}
+.ms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:4px}
+.ms div{border-top:2px solid var(--line);padding:8px 8px 0 0;font-size:13px;color:var(--ink2);line-height:1.35}
+.ms div b{display:block;font-family:var(--mono);font-weight:500;color:var(--ink);font-size:13px}
+.ms div:last-child{border-color:var(--acc)}
+.res{padding:0 clamp(24px,4vw,40px) clamp(24px,4vw,40px)}
+.res ul{columns:2;column-gap:48px;color:var(--ink2);font-size:15px}
+.res li{break-inside:avoid}
+
+/* aplikasi */
+.apps{display:grid;gap:48px;margin-top:40px}
+.grp h3{font-size:20px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.grp h3 span{font-family:var(--mono);font-size:13px;color:var(--mute);font-weight:400}
+.app{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) minmax(0,16em);gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.app b{font-weight:600;display:block}
+.app small{font-size:13px;color:var(--mute)}
+.app p{color:var(--ink2);font-size:15px}
+@media (max-width:760px){.app{grid-template-columns:minmax(0,1fr)}}
+
+/* iot */
+.iot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(24px,4vw,40px);margin-top:32px}
+.iot .y{font-family:var(--mono);font-size:13px;color:var(--acc)}
+.iot h3{margin-top:8px}
+.iot .pb{color:var(--ink2);margin:12px 0 20px;max-width:56ch}
+.spec{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px 16px;font-size:15px;margin-bottom:20px}
+.spec dt{color:var(--mute)}
+.spec dd{margin:0}
+.ok{display:flex;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding-top:16px}
+.ok b{font-size:32px;font-weight:500;line-height:1;color:var(--acc);white-space:nowrap}
+.ok span{color:var(--ink2);font-size:15px}
+.fork{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:8px}
+.spec.ax{grid-template-columns:4.5em minmax(0,1fr);font-size:14px;margin:0 0 8px}
+.iot .pb+.pb{margin-top:-8px}
+.more{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,40px);border-top:1px solid var(--line);padding-top:24px}
+.more h4{margin-bottom:12px}
+.more ul{color:var(--ink2);font-size:14px}
+@media (max-width:960px){.more{grid-template-columns:minmax(0,1fr)}}
+.plan{border:1px dashed var(--line);border-radius:16px;padding:24px clamp(24px,4vw,40px);margin-top:16px;display:grid;grid-template-columns:7em minmax(0,12em) minmax(0,1fr);gap:8px 24px;align-items:baseline}
+.plan .y{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.plan h3{font-size:20px}
+.plan p:last-child{color:var(--ink2)}
+@media (max-width:600px){.plan{grid-template-columns:minmax(0,1fr)}}
+
+/* footer */
+footer{background:var(--field);color:#f3efe6;padding:32px max(5vw,16px)}
+.skip{position:absolute;left:16px;top:-64px;z-index:9;background:var(--leaf);color:#10301f;padding:12px 16px;border-radius:8px;font-weight:500}
+.skip:focus{top:8px}
+.fine{font-size:13px;color:#93a897;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+@media (max-width:960px){
+ .hero,.two,.cb,.iot{grid-template-columns:minmax(0,1fr)}
+ .kf{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:600px){
+ .idx a{grid-template-columns:minmax(0,1fr)}.idx .n{grid-row:auto;padding-top:0}
+ .kf{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kit>div,.dl div{grid-template-columns:minmax(0,1fr);gap:4px}
+ .res ul{columns:1}
+ .ms{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#profil">Lewati ke konten</a>
+
+<nav aria-label="Navigasi utama">
+ <div class="wrap">
+  <b>M. Aziz Al Assad</b>
+  <div class="scroll">
+   <a href="#profil">Profil</a><a href="#sistem">SASMA-GM &amp; SSO</a><a href="#aplikasi">Aplikasi web</a><a href="#iot">IoT</a>
+  </div>
+ </div>
+</nav>
+
+<header class="band">
+ <div class="hero">
+  <div>
+   <p class="kick">Portofolio · System Analyst Officer</p>
+   <h1>M. Aziz Al Assad, S.T., Gr.</h1>
+   <p class="sub">Guru informatika di SMA Gunung Madu selama 6 tahun, yang juga merancang, membangun, dan menjalankan sistem yang dipakai sekolahnya</p>
+   <p class="p">Saya memetakan proses yang berjalan, merumuskan aturan dan hak aksesnya, lalu mengawal sistem sampai benar-benar dipakai oleh guru, panitia, dan murid.</p>
+   <div class="cta">
+    <a class="btn p1" href="#sistem">Lihat studi kasus</a>
+   </div>
+  </div>
+
+  <ol class="idx" aria-label="Ringkasan karya">
+   <li><a href="#sistem"><span class="n">SASMA-GM</span><span class="d">Sistem akademik sekolah</span><span class="w">dipakai harian sejak 3 Des 2026</span></a></li>
+   <li><a href="#sistem"><span class="n">SSO</span><span class="d">Seleksi olimpiade sains sekolah</span><span class="w">berjalan 15–17 Nov 2026</span></a></li>
+   <li><a href="#aplikasi"><span class="n">Web</span><span class="d">11 aplikasi untuk mengajar dan kegiatan sekolah</span><span class="w">8 di antaranya mengumpulkan data</span></a></li>
+   <li><a href="#iot"><span class="n">IoT</span><span class="d">PJU adaptif dan pencatat suhu ruangan</span><span class="w">Grand Finalist EEA IoT Innovation Challenge 2026</span></a></li>
+  </ol>
+ </div>
+</header>
+
+<section class="band" id="profil">
+ <div class="wrap two">
+  <div>
+   <h2>Latar teknik informatika, bekerja dari dalam ruang kelas</h2>
+   <p class="lead">Lulusan S1 Teknik Informatika Universitas Lampung (2020). Selama 6 tahun saya bekerja sebagai guru di SMA Gunung Madu, dan sebagai IT enthusiast saya juga menangani sistem yang dipakai sekolah.</p>
+   <p class="lead">Saya mengerjakannya dari ujung ke ujung: menggali kebutuhan guru, wali kelas, dan panitia, merancang aturan bisnis dan hak akses, membangun aplikasinya, memasang server, lalu mendampingi penggunanya. Saya menulis kode dengan bantuan AI coding assistant dan memastikan hasilnya lewat tes otomatis.</p>
+  </div>
+  <div class="kit" id="kit"></div>
+ </div>
+</section>
+
+<section class="band" id="sistem">
+ <div class="wrap">
+  <h2>Dua sistem yang saya rancang dan jalankan sendiri</h2>
+  <p class="lead">Ditulis seperti dokumen analisis: masalah yang ada, keputusan rancangan beserta alasannya, lalu hasil yang bisa diperiksa.</p>
+  <div id="cases"></div>
+ </div>
+</section>
+
+
+<section class="band" id="aplikasi">
+ <div class="wrap">
+  <h2>Aplikasi web untuk mengajar dan kegiatan sekolah</h2>
+  <p class="lead">Saya membedakannya menurut alur data: aplikasi yang mengirim data ke Google Apps Script lalu tersimpan di Google Sheets, dan aplikasi yang berjalan sepenuhnya di browser. Repositorinya privat; demo bisa saya tunjukkan saat wawancara.</p>
+  <div class="apps" id="apps"></div>
+ </div>
+</section>
+
+<section class="band" id="iot">
+ <div class="wrap">
+  <h2>Proyek IoT</h2>
+  <p class="lead">Perangkat yang dirakit, diprogram, dan diuji, sendiri maupun bersama murid, lengkap dengan jalur datanya dari sensor sampai laporan.</p>
+  <div id="iotlist"></div>
+ </div>
+</section>
+
+
+<footer>
+ <div class="wrap fine"><span>© 2026 M. Aziz Al Assad</span><span>HTML, CSS, dan JavaScript</span></div>
+</footer>
+
+<script>
+{
+/* ================= DATA ================= */
+
+const toolkit = [
+ ["Analisis & perancangan", ["Analisis kebutuhan","Aturan bisnis","Peran & hak akses","Perancangan algoritma","Diagram alur","Dokumentasi teknis"]],
+ ["Database", ["SQLite","PostgreSQL (Supabase)","Row Level Security","Migrasi data Excel","Google Sheets"]],
+ ["Pengembangan web", ["React 19","TypeScript","Next.js","Node.js + Express","Tailwind CSS","Google Apps Script","PWA"]],
+ ["Kualitas & infrastruktur", ["Vitest","Tes kontrak API","VPS Linux (systemd, HTTPS)","Cadangan otomatis","Git & GitHub"]],
+ ["IoT", ["ESP32","NodeMCU ESP8266","LoRa SX1278","BH1750","INA219","PIR","DHT22","Notifikasi Telegram","Web server di perangkat"]],
+ ["AI", ["AI coding assistant","Gemini API"]]
+];
+
+const systems = [
+ {name:"SASMA-GM", tag:"Sistem Akademik SMA Gunung Madu",
+  full:"Aplikasi web yang mengelola seluruh proses akademik sekolah dalam satu basis data: nilai harian, formatif, sumatif, dan ujian; rapor sekolah dan rapor nasional Kurikulum Merdeka; data siswa, silabus, dan Bank Komentar; presensi dan catatan BK; jadwal pelajaran dan ujian; ranking paralel, seleksi Eligible kelas XII, dan grafik perkembangan siswa.",
+  meta:[["Peran","perancang, pengembang tunggal, dan administrator sistem"],["Riwayat","Git sejak Okt 2026 · produksi sejak 3 Des 2026"]],
+  stack:["React 19","TypeScript","Vite","Tailwind CSS","Recharts","SheetJS","Node.js + Express","SQLite (better-sqlite3)","Vitest","VPS Linux"],
+  figs:[["312","siswa aktif dilayani setiap hari"],["26","akun staf, 22 di antaranya guru"],["8.813","nilai dari 6 semester dimigrasi"],["4.848","baris rapor nasional tersusun otomatis"],["429","tes kontrak API"]],
+  problem:["Nilai dan rapor tersebar di banyak berkas Excel dan Word: ledger, National Report, master report per mapel, dan template mail merge","Data sering tidak sinkron: sel tergabung tak terbaca, nilai kosong, angka berbeda antarberkas","Tidak ada jejak siapa mengubah nilai apa dan kapan; guru bisa saling menimpa berkas","Data pribadi siswa tersebar tanpa kontrol akses","Wali kelas sulit memantau perkembangan siswa lintas semester"],
+  design:[
+   ["Rumus nilai seragam","Bobot formatif, sumatif, UTS, dan UAS sama di semua layar; kotak kosong dihitung 0 sesuai kebijakan sekolah."],
+   ["Hak akses per peran","Setiap peran hanya mengubah mapel atau bagian miliknya. Simpanan digabung per kolom agar guru yang mengisi bersamaan tidak saling menimpa."],
+   ["Rapor nasional otomatis","Komentar capaian disusun dari TP bernilai tertinggi dan terendah berdasarkan Bank Komentar, dengan tata letak template resmi sekolah."],
+   ["Arsip per semester","Nilai semester lalu diimpor dari Excel untuk grafik perkembangan (PSTC) dan seleksi Eligible."],
+   ["Keamanan data","Log audit setiap perubahan (siapa, kapan, nilai lama → baru), log login, cadangan harian yang ditarik ke PC sekolah, dan prosedur pemasangan dengan verifikasi keutuhan data."],
+   ["Infrastruktur & integrasi","Migrasi dari jaringan lokal sekolah ke VPS ber-HTTPS, serta API baca-saja untuk website sekolah tanpa membuka data pribadi siswa, mengacu pada UU PDP No. 27/2022."]],
+  result:["Dipakai harian oleh 26 akun staf untuk 312 siswa aktif","8.813 nilai dari 6 semester sebelumnya pindah dari Excel ke satu sistem","59 silabus beserta Bank Komentar dikelola terpusat","Rapor nasional seluruh siswa tersusun tanpa mail merge manual; komentar kosong terdeteksi sebelum dicetak","Setiap perubahan nilai tercatat dan dapat ditelusuri per siswa","Pembaruan dipasang tanpa kehilangan data, dibuktikan dengan cadangan dan pencocokan isi database sebelum dan sesudah"],
+  dia:"sasma",
+  roles:["Admin","Guru","Wali kelas","BK","Waka Kurikulum","Siswa"],
+  outs:["Rapor sekolah","Rapor nasional","Grafik PSTC","Seleksi Eligible","API website sekolah"]},
+
+ {name:"SSO", tag:"School Science Olympiad",
+  full:"Aplikasi web penyelenggara seleksi Olimpiade Sains Nasional tingkat sekolah: impor peserta, bank soal, jadwal gelombang ujian, pengawasan sesi, penilaian, sampai penetapan dan pengumuman 5 besar tiap mata pelajaran. Murid mengerjakan lewat browser HP (PWA); panitia dan guru memakai dasbor di aplikasi yang sama.",
+  meta:[["Peran","perancang sistem, pengembang, dan operator seleksi"],["Periode","18 Agu – 17 Nov 2026"],["Ukuran","15 tabel · 12 migrasi · ±18.200 baris TypeScript"]],
+  stack:["Next.js 16","React 19","TypeScript","Tailwind v4","Supabase: PostgreSQL, Auth, Realtime, RLS","PWA","reportlab & PyMuPDF","LaTeX di server"],
+  figs:[["4.181","jawaban dinilai dari 143 sesi ujian"],["79","murid, 10 guru, 9 mapel"],["0","temuan pada audit 10 sifat"],["17","keputusan manual, semua beralasan"],["472","halaman dokumen hasil otomatis"]],
+  problem:["Soal dicetak, lembar jawab dikoreksi tangan, nilai direkap di spreadsheet; rekap dan peringkat memakan berhari-hari dan rawan salah hitung","Murid yang masuk 5 besar di dua mapel sekaligus dipilah manual tanpa aturan baku","Tidak ada jejak yang bisa ditunjukkan saat hasil disanggah; keputusan bersandar pada ingatan panitia","Kunci jawaban beredar dalam bentuk berkas cetak"],
+  design:[
+   ["Seleksi 5 besar deterministik","Seri dipecah berurutan (lihat rantai di samping); seri persis di batas peringkat lima diluluskan semua. Larangan lolos ganda diselesaikan dengan rekonsiliasi iteratif: murid dikunci di mapel pilihan pertama, dilepas dari yang lain, lalu mapel itu dihitung ulang sampai tak ada yang lolos di dua tempat."],
+   ["Keamanan berlapis","Kunci jawaban tidak pernah keluar dari server. Aplikasi murid hanya membaca soal lewat API server yang menyaring kolom kunci. Timer dan skor dihitung di server; jam HP hanya untuk tampilan."],
+   ["Batas jujur anti-kecurangan","Pindah tab, keluar layar penuh, salin-tempel, dan perangkat kedua terdeteksi; tangkapan layar dan HP kedua di meja tidak. Batas ini dikomunikasikan ke panitia, dan diskualifikasi tidak diputuskan dari log otomatis saja."],
+   ["Keputusan manual terekam","Panitia boleh menyimpang dari hasil otomatis, tetapi alasannya wajib ditulis, minimal 10 karakter, dipaksa constraint database. Tiap kalkulasi disimpan sebagai run tersendiri agar dua versi bisa dibandingkan saat ada sanggahan."],
+   ["Audit otomatis 10 sifat","Hasil tersimpan diperiksa terhadap data mentah: skor cocok dengan jawaban, tak ada yang lolos di dua mapel, tak ada peserta di atas ambang yang gagal tanpa alasan, akun uji coba tidak ikut peringkat."],
+   ["Dokumen transparansi 3 lapis","Versi papan berisi urutan nama, pengumuman lengkap dengan metode penilaian, dan rekap nilai seluruh peserta, ditambah lembar per murid berisi tiap soal, jawaban, dan skornya."]],
+  result:["239 soal (218 pilihan ganda, 21 esai) diujikan dalam 32 ujian selama 3 hari","77 dari 79 murid tuntas dinilai; 40 murid lolos ke pembinaan","Rekap dan peringkat yang dulu berhari-hari kini selesai dalam hitungan detik sekali jalan","1.495 entri audit dan 192 event pengawasan tercatat; tiap nama di papan pengumuman bisa dijelaskan asal-usulnya","472 halaman terbit otomatis dari data: 2 papan, 5 pengumuman, 6 rekap nilai, 459 lembar per murid","Kunci jawaban tidak pernah terkirim ke perangkat murid dan tidak pernah masuk repositori kode","198 pemeriksaan otomatis menjaga aturan seleksi"],
+  dia:"sso",
+  tie:["skor","durasi tercepat","waktu kirim","id"],
+  ms:[["18 Agu","spesifikasi dikunci"],["30 Sep","v1 lengkap"],["15–17 Nov","seleksi berjalan"],["17 Nov","hasil final"]],
+  pipe:[["Impor peserta & bank soal","239 soal, rumus LaTeX"],["Ujian di HP murid","PWA, sesi diawasi"],["Server menilai","timer & skor di server",1],["Seleksi 5 besar","rekonsiliasi lolos ganda"],["Audit 10 sifat & dokumen","472 halaman"]]}
+];
+
+
+/* [nama, kategori, deskripsi, mengirim data ke Apps Script?, alur khusus] */
+const apps = [
+ ["PyClass","Modul ajar","Modul ajar dan ujian Python kelas X: materi, editor Python, dan ujian ber-auto-grading dalam satu tautan; tersedia juga aplikasi Android",1],
+ ["WebTM","Modul ajar","Modul HTML & CSS dengan live coding, latihan berumpan balik instan, serta ujian ber-auto-grading dan anti-cheat",1],
+ ["Seri materi Python","Modul ajar","Materi dan latihan Python tentang list, perulangan for, dan OOP, ditutup dengan ujian Python berlogin siswa",1],
+ ["Kelas OOP C++","Modul ajar","Platform OOP C++ 35 pertemuan dengan ujian live coding; kode dikompilasi dan dijalankan sungguhan",1],
+ ["SQL Cyber Detective","Ujian","Ujian akhir SQL berbentuk game detektif 23 level",1],
+ ["SQL Intelligence Agency","Game edukasi","Misi latihan SQL bertema agen intelijen",1],
+ ["CyberScrum Tracker","Alat bantu","Manajemen proyek siswa dengan kerangka Agile/Scrum",1],
+ ["Field Trip 2026","Acara sekolah","Info biaya, jadwal pembayaran, dan klaim ukuran jaket peserta field trip ke Semarang, Yogyakarta, dan Bandung",1],
+ ["Modul OSN KKA","Modul ajar","Modul Kecerdasan Artifisial untuk persiapan OSN/IOAI, dari dasar machine learning sampai transformer, dengan latihan Python di browser",0],
+ ["Generator RPM","Alat bantu","Penyusun Rencana Pembelajaran Mendalam Kurikulum Merdeka 2026 dengan bantuan AI",0,["halaman","Gemini API"]],
+ ["GamiKelas","Game edukasi","Mengubah soal guru menjadi 11 jenis permainan untuk Papan Interaktif Digital; tanpa akun dan tanpa server",0,["soal tersimpan di tautan","browser"]]
+];
+
+const iot = [
+ {y:"2026 · EEA IoT Innovation Challenge", n:"PJU adaptif dengan diagnosis kesehatan lampu dua sumbu",
+  p:"Lampu penerangan jalan umum menyala penuh sepanjang malam walaupun jalan sepi, sehingga listrik terbuang. Kerusakan lampu baru diketahui setelah ada laporan warga, dan lampu yang meredup karena penutupnya kotor hampir tidak pernah dilaporkan karena masih menyala.",
+  how:"Setiap tiang membaca cahaya sekitar untuk menentukan siang atau malam, lalu menyalakan lampu 30% saat sepi dan 100% saat sensor gerak mendeteksi orang atau kendaraan lewat. Kesehatan lampu diperiksa dari dua sisi, arus listrik yang mengalir dan cahaya yang dipantulkan jalan, sehingga sistem bisa membedakan lampu padam dari lampu yang listriknya normal tetapi cahayanya turun. Status tiap tiang dikirim lewat LoRa ke unit kantor, yang menampilkannya di layar dan dashboard serta mengirim notifikasi Telegram bila ada kerusakan.",
+  spec:[["Peran","guru pembimbing tim 3 murid SMA Gunung Madu: mengarahkan rancangan dan keputusan teknis, ikut merakit dan menguji perangkat termasuk perkabelan tiang, kalibrasi dan pemecahan masalah, serta menyiapkan firmware, gambar rangkaian, dan panduan dengan bantuan asisten AI (Claude)"],
+   ["Lomba","tingkat nasional, kategori umum, diselenggarakan Himpunan Mahasiswa Teknik Elektro (HIMATRO) Universitas Lampung; Grand Final 28 September 2026 di Bandar Lampung"],
+   ["Tiang (2 unit)","NodeMCU ESP8266, BH1750, PIR HC-SR501, INA219, MOSFET IRLZ44N, LED 12 V, LoRa SX1278 Ra-02, LM2596, adaptor 12 V, kapasitor 1000 µF, tiang pipa PVC 5/8 inci"],
+   ["Kantor (1 unit)","ESP32 DevKit V1, LoRa SX1278, OLED 0,96 inci, adaptor 5 V dengan power bank cadangan"],
+   ["Perkiraan hemat","sekitar 70% saat jalan sepi, berdasarkan rancangan, belum hasil pengukuran"],
+   ["Anggaran","Rp 693.200 dari batas Rp 850.000"],
+   ["Status","prototipe dalam bentuk maket"]],
+  ok:["Grand Finalist","peringkat 4 di babak penyisihan"],
+  path:[["BH1750 · INA219 · PIR","I2C dan digital"],["NodeMCU ESP8266","nilai kalibrasi di memori tiang",1],["LoRa 433 MHz","setiap ±3–3,5 detik"],["ESP32 kantor","setelan hotspot & Telegram di memori"]],
+  outs:[["Layar OLED","di kantor"],["Dashboard web","WiFi kantor"],["Telegram","hotspot telepon"]],
+  diag:{axes:[["Arus","di bawah 25%, 25–70%, di atas 130% dari normal"],["Cahaya","di bawah 70% dari acuan"]], st:["Normal","Padam","Arus menurun","Arus berlebih","Cahaya turun","Terputus (15 detik tanpa kabar)"]},
+  more:[
+   ["Fitur utama",["Peredupan adaptif: padam siang hari, 30% saat sepi, 100% saat ada yang lewat, kembali redup 12 detik kemudian","Notifikasi Telegram otomatis dengan jeda antipesan beruntun 15 detik","Dashboard web: peta ruas jalan, status setiap tiang, serta perkiraan energi, biaya, dan emisi yang dihemat (tarif PJU P-3 Rp 1.699,53/kWh, faktor emisi 0,854 kg CO₂/kWh)","Pemeriksaan diri tujuh hal setiap tiang menyala, dan halaman diagnosa web di setiap tiang","Kalibrasi dari laptop, halaman tiang, atau dashboard kantor; setelan hotspot dan Telegram diubah dari dashboard tanpa memprogram ulang","Tetap bekerja tanpa internet; hanya Telegram yang berhenti"]],
+   ["Pengujian",["Uji per komponen, semua lulus: 3 modul LoRa (uji pasangan kirim-terima), 2 BH1750, 2 PIR, lampu LED, 3 LM2596 (disetel 5,00–5,03 V), serta MOSFET dan INA219 (arus sebanding dengan kecerahan)","Uji fungsi di maket: dashboard menampilkan status Padam dan Cahaya turun, dengan arus lampu terukur 35,5 mA dan 48,4 mA serta sinyal −55 dBm dan −52 dBm"]],
+   ["Kendala dan pelajaran",["Sebagian besar masalah berasal dari sambungan fisik: solderan BH1750 yang tidak menempel dan dua modul LoRa yang gagal karena solderan jalur MISO. Pengujian bertahap per komponen lebih cepat menemukan penyebab","Kecepatan SPI bawaan 8 MHz terlalu tinggi untuk sambungan yang dipakai dan diturunkan ke 1 MHz","INA219 harus dipasang seri dengan ground bersama; pemasangan paralel membuat arus terbaca nol","Dashboard tampil putih karena halaman terlalu besar untuk dikirim ESP32; diatasi dengan kompresi dari 68 KB menjadi 7,7 KB","Status keliru muncul bila kalibrasi belum dilakukan atau dilakukan dalam kondisi terang; kalibrasi harus dalam kondisi yang sama dengan pemakaian, dan pantulan aspal gelap yang kecil membuat diagnosis cahaya peka gangguan","Perintah kalibrasi dari kantor kadang tidak sampai karena hanya dikirim sekali; diatasi dengan pengiriman berulang"]]]},
+ {y:2025, n:"Pencatat suhu dan kelembapan ruangan",
+  p:"Kondisi suhu dan kelembapan sebuah ruangan perlu dicatat setiap hari agar bisa dikorelasikan dengan data lain.",
+  spec:[["Perangkat","ESP32 dan sensor DHT22"],["Penanda hari","tombol reset di ESP32, ditekan manual setiap hari"],["Penyimpanan","memori internal ESP32"],["Keluaran","ekspor ke Excel dan halaman web real-time"],["Status","semua fitur berhasil"]],
+  ok:["6 bulan","diuji berjalan terus-menerus tanpa henti"],
+  path:[["DHT22","suhu & kelembapan"],["ESP32","tombol reset = penanda hari",1],["Memori internal","log harian"]],
+  outs:[["Ekspor Excel","rekap harian"],["Halaman web","kondisi real-time"]]}
+];
+
+/* proyek yang masih rencana: tampil sebagai kartu ringkas */
+const plans = [
+ ["Chatratala","Sistem pemantauan cuaca berbasis IoT. Masih dalam tahap perencanaan."]
+];
+
+
+/* ================= RENDER ================= */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tags = a => `<div class="tags">${a.map(x => `<span class="tag">${esc(x)}</span>`).join("")}</div>`;
+const chain = a => a.map(esc).join('<i>→</i>');
+const node = ([a, b, hub]) => `<div class="node${hub ? " hub" : ""}">${esc(a)}<small>${esc(b)}</small></div>`;
+const down = '<div class="arr">↓</div>';
+const $ = id => document.getElementById(id);
+
+
+$("kit").innerHTML = toolkit.map(([g, i]) => `<div><h4>${esc(g)}</h4>${tags(i)}</div>`).join("");
+
+const dia = s => s.dia === "sso"
+ ? `<h4>Alur seleksi</h4>${s.pipe.map(node).join(down)}
+    <h4>Urutan pemecah seri</h4><p class="flow">${chain(s.tie)}</p>
+    <h4>Linimasa 2026</h4><div class="ms">${s.ms.map(([d, t]) => `<div><b>${esc(d)}</b>${esc(t)}</div>`).join("")}</div>`
+ : `<h4>Peran pengguna</h4>${tags(s.roles)}${down}
+    ${node(["SASMA-GM","React · Express · SQLite · HTTPS",1])}
+    <div class="arr">↓ setiap perubahan masuk log audit</div>
+    <h4>Keluaran</h4>${tags(s.outs)}`;
+
+$("cases").innerHTML = systems.map(s => `
+ <article class="case">
+  <div class="ch">
+   <p class="flow">${esc(s.tag)}</p>
+   <h3>${esc(s.name)}</h3>
+   <p class="full">${esc(s.full)}</p>
+   <div class="meta">${s.meta.map(([k, v]) => `<span>${esc(k)} <b>${esc(v)}</b></span>`).join("")}</div>
+   ${tags(s.stack)}
+  </div>
+  <div class="kf">${s.figs.map(([b, l]) => `<div><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join("")}</div>
+  <div class="cb">
+   <div>
+    <h4>Masalah sebelumnya</h4><ul>${s.problem.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    <h4>Analisis dan rancangan</h4>
+    <div class="dl">${s.design.map(([h, p]) => `<div><b>${esc(h)}</b><p>${esc(p)}</p></div>`).join("")}</div>
+   </div>
+   <div class="dia">${dia(s)}</div>
+  </div>
+  <div class="res"><h4>Hasil</h4><ul>${s.result.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+ </article>`).join("");
+
+
+const grp = (t, list) => `<div class="grp"><h3>${esc(t)}<span>${list.length} aplikasi</span></h3>${list.map(([n, k, d, c, f]) => `
+ <div class="app"><div><b>${esc(n)}</b><small>${esc(k)}</small></div><p>${esc(d)}</p><p class="flow">${chain(f || (c ? ["halaman","Apps Script","Google Sheets"] : ["berjalan di browser"]))}</p></div>`).join("")}</div>`;
+$("apps").innerHTML = grp("Mengumpulkan data", apps.filter(a => a[3])) + grp("Tanpa pengumpulan data", apps.filter(a => !a[3]));
+
+$("iotlist").innerHTML = iot.map(p => `
+ <article class="iot">
+  <div>
+   <p class="y">${esc(p.y)}</p>
+   <h3>${esc(p.n)}</h3>
+   <p class="pb">${esc(p.p)}</p>
+   ${p.how ? `<p class="pb">${esc(p.how)}</p>` : ""}
+   <dl class="spec">${p.spec.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+   <div class="ok"><b>${esc(p.ok[0])}</b><span>${esc(p.ok[1])}</span></div>
+  </div>
+  <div class="dia"><h4>Jalur data</h4>${p.path.map(node).join(down)}${down}<div class="fork">${p.outs.map(node).join("")}</div>
+   ${p.diag ? `<h4>Diagnosis dua sumbu</h4><dl class="spec ax">${p.diag.axes.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${tags(p.diag.st)}` : ""}</div>
+  ${p.more ? `<div class="more">${p.more.map(([h, l]) => `<div><h4>${esc(h)}</h4><ul>${l.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>` : ""}
+ </article>`).join("") + plans.map(([n, d]) => `
+ <article class="plan"><p class="y">Rencana</p><h3>${esc(n)}</h3><p>${esc(d)}</p></article>`).join("");
+
+
+}
+</script>
+</body>
+</html>
