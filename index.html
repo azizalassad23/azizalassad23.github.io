@@ -60,54 +60,109 @@ nav .scroll a.on{background:#ffffff1f;color:#fff}
 .lang button[aria-pressed=true]{background:var(--leaf);color:var(--leafInk)}
 @media (max-width:640px){nav .wrap{gap:10px}nav b{display:none}nav .scroll{margin-left:0}.lang{margin-left:auto}}
 
-/* hero */
-header{background:var(--cane);color:#f3f1e8;padding:clamp(56px,8vw,120px) var(--pad) clamp(64px,8vw,120px)}
-.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:end}
-.hero h1{font-size:clamp(40px,5.8vw,88px);letter-spacing:-.04em;line-height:1;max-width:14ch}
-.hero .sub{font-size:clamp(19px,1.7vw,23px);line-height:1.5;color:#d7e3d7;margin-top:32px;max-width:34rem}
+/* pembuka: judul besar, lalu layar SASMA-GM yang naik dari bawah dengan kartu angka di sekelilingnya */
+header{background:var(--cane);color:#f3f1e8;padding:clamp(56px,8vw,112px) var(--pad) 0;position:relative;z-index:1;display:flow-root}
+.hero h1{font-size:clamp(44px,8vw,128px);letter-spacing:-.045em;line-height:.96;max-width:15ch}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-top:clamp(28px,3vw,44px)}
+.hero .sub{font-size:clamp(19px,1.7vw,23px);line-height:1.5;color:#d7e3d7;max-width:36rem;margin:0}
 .hero .sub b{color:#fff;font-weight:600}
-.cta{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:40px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:20px}
 .btn.p1{background:var(--leaf);color:var(--leafInk)}
 .btn.p1:hover{background:#d0f08f}
 .cta a.t{color:#d7e3d7;font-weight:500}
-.stats{display:grid;gap:10px}
-.stats a{display:block;text-decoration:none;color:inherit;border-radius:20px;transition:transform .25s var(--ease),background-color .25s var(--ease)}
-.stats .big{background:var(--leaf);color:var(--leafInk);padding:28px 32px 30px}
-.stats .big b{display:block;font-size:clamp(84px,10vw,148px);font-weight:500;letter-spacing:-.05em;line-height:.9}
-.stats .big span{display:block;font-size:19px;font-weight:500;margin-top:12px;max-width:20ch}
-.stats .sm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;align-items:baseline;background:var(--cane2);padding:18px 24px}
-.stats .sm:hover{background:#1a5d44}
-.stats .sm b{font-size:clamp(28px,2.6vw,36px);font-weight:500;letter-spacing:-.03em;color:var(--amber);line-height:1}
-.stats .sm span{color:#d7e3d7;font-size:16px;line-height:1.35}
+.scene{position:relative;margin-top:clamp(48px,6vw,88px);margin-bottom:calc(-1 * clamp(96px,14vw,220px));padding-inline:clamp(0px,4vw,64px)}
+.fan{position:relative;isolation:isolate;aspect-ratio:100/41;transform-origin:50% 0}
+.sc{position:absolute;left:18%;bottom:0;width:64%;background:#082a1e;border-radius:20px;padding:clamp(4px,.6vw,10px);box-shadow:0 32px 64px -32px #000b;transition:transform .9s cubic-bezier(.77,0,.175,1)}
+.sc::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#04140e;opacity:0;pointer-events:none;transition:opacity .9s cubic-bezier(.77,0,.175,1)}
+.sc[data-slot="0"]{z-index:4}
+.sc[data-slot="1"]{z-index:3;transform:translate(-38%,-4%) rotate(-5deg) scale(.8)}
+.sc[data-slot="2"]{z-index:1;transform:translate(0,-40%) scale(.7)}
+.sc[data-slot="3"]{z-index:3;transform:translate(38%,-4%) rotate(5deg) scale(.8)}
+.sc[data-slot="1"]::after,.sc[data-slot="3"]::after{opacity:.3}
+.sc[data-slot="2"]::after{opacity:.5}
+.sc:not([data-slot="0"]){cursor:pointer}
+.spin{display:block;margin:clamp(20px,2.4vw,32px) auto 0;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:var(--cane2);color:#f3f1e8;font:500 15px "IBM Plex Sans",sans-serif;cursor:pointer;transition:background-color .2s var(--ease),transform .16s var(--ease)}
+.spin:hover{background:#1b6247}
+.spin:active{transform:scale(.97)}
+.sc img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:0 0;border-radius:13px}
+.px{position:absolute;z-index:2}
+.p1{left:-1%;top:0;--d:-90px}
+.p2{right:0;top:-5%;--d:-160px}
+.p3{left:4%;bottom:-6%;--d:-50px}
+.p4{right:-1%;bottom:2%;--d:-120px}
+.chip{display:block;text-decoration:none;color:inherit;border-radius:22px;padding:18px 22px 20px;max-width:15rem;box-shadow:0 22px 48px -24px #0009;transition:transform .25s var(--ease),background-color .25s var(--ease)}
+.chip b{display:block;font-weight:500;letter-spacing:-.04em;line-height:.95;font-size:clamp(34px,3.4vw,52px)}
+.chip span{display:block;font-size:15px;line-height:1.35;margin-top:8px;font-weight:500}
+.c1{background:var(--leaf);color:var(--leafInk);max-width:17rem}
+.c1 b{font-size:clamp(64px,7.4vw,116px)}
+.c2{background:var(--amber);color:#241604}
+.c3{background:var(--cane2);color:#f3f1e8}
+.c3 b{color:var(--leaf)}
+.c4{background:#f6f4ea;color:var(--leafInk)}
+.c4 b{color:var(--cane)}
+#profil{padding-top:calc(clamp(96px,14vw,220px) + clamp(88px,11vw,168px))}
+
+/* judul bagian naik per kata dari balik garis */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.w>span{display:inline-block}
+.js h2.rv{opacity:1;transform:none;transition:none}
+.js h2.rv .w>span{transform:translateY(105%);transition:transform .85s var(--ease);transition-delay:calc(var(--i) * 45ms)}
+.js h2.rv.in .w>span{transform:none}
+
+/* kalimat profil menyala kata demi kata mengikuti scroll */
+.say{font-size:clamp(21px,2.1vw,28px);line-height:1.45;color:var(--ink)}
+.js .say .sw{opacity:.2;transition:opacity .35s ease}
+.js .say .sw.on{opacity:1}
 
 /* profil */
 .prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
 .prof .lead:first-of-type{margin-top:0}
 .prof .lead+.lead{margin-top:16px}
-.way{margin-top:clamp(64px,8vw,112px)}
-.way ol{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.way li{margin:0;background:var(--surf);border-radius:20px;padding:24px 22px 26px;transition:transform .25s var(--ease)}
-.way li:nth-child(odd){background:var(--surf2)}
-.way li:last-child{background:var(--cane);color:#f3f1e8}
-.way li b{display:block;font-size:clamp(24px,2.2vw,30px);font-weight:500;letter-spacing:-.02em;margin-bottom:10px}
-.way li:last-child b{color:var(--leaf)}
-.way li span{font-size:16px;color:var(--ink2);line-height:1.45;display:block}
-.way li:last-child span{color:#d7e3d7}
-.kit{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(24px,4vw,64px)}
-.kit dl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:14px 24px}
-.kit dt{font-weight:600}
-.kit dd{margin:0;color:var(--ink2)}
-.bridge{margin-top:clamp(56px,7vw,96px);background:var(--surf);border-radius:28px;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,64px);align-items:start}
-.bridge h3{font-size:clamp(28px,3.2vw,44px)}
-.bridge p{color:var(--ink2);font-size:18px}
+.way{margin-top:clamp(72px,9vw,128px)}
+.way ol{list-style:none;padding:0;margin:clamp(28px,4vw,48px) 0 0}
+.way li{position:sticky;top:calc(84px + var(--i,0) * 22px);margin:0 0 24px;min-height:clamp(240px,34vh,340px);border-radius:28px;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;background:var(--surf)}
+.way li b{display:block;font-size:clamp(48px,7.4vw,116px);font-weight:500;letter-spacing:-.045em;line-height:.9}
+.way li span{display:block;font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--ink2);max-width:34ch}
+.way li:nth-child(2){background:var(--leaf);color:var(--leafInk)}
+.way li:nth-child(2) span{color:#26402f}
+.way li:nth-child(3){background:var(--cane);color:#f3f1e8}
+.way li:nth-child(3) b{color:var(--leaf)}
+.way li:nth-child(3) span{color:#d7e3d7}
+.way li:nth-child(4){background:var(--amber);color:#241604}
+.way li:nth-child(4) span{color:#3d2a08}
+.way li:nth-child(5){background:var(--night);color:#eef1ea}
+.way li:nth-child(5) b{color:var(--amber)}
+.way li:nth-child(5) span{color:#cfdccf}
+.kit{margin-top:clamp(72px,9vw,128px)}
+.kit h3{font-size:clamp(28px,3.2vw,44px);margin-bottom:clamp(24px,3vw,36px)}
+.kit dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+.kit dl div{background:var(--surf);border-radius:24px;padding:26px 26px 28px}
+.kit dl div:first-child{background:var(--cane);color:#f3f1e8}
+.kit dt{font-weight:600;font-size:clamp(19px,1.6vw,22px);margin-bottom:16px}
+.kit dd{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.kit .tag{background:var(--surf2);color:var(--ink);font-size:15px;padding:5px 12px}
+.kit dl div:first-child .tag{background:#ffffff1a;color:#e3eadf}
+.bridge{margin-top:10px;background:var(--amber);color:#241604;border-radius:28px;padding:clamp(32px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,72px);align-items:start}
+.bridge h3{font-size:clamp(32px,4.2vw,60px);letter-spacing:-.035em;line-height:1}
+.bridge p{color:#3d2a08;font-size:clamp(18px,1.5vw,20px);line-height:1.55}
 
 /* kualifikasi */
 .qual{background:var(--leaf);color:var(--leafInk)}
 .qual .lead{color:#26402f}
-.qual-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(32px,5vw,80px);align-items:start}
-.qual dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.qual dl div{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:4px;background:#ffffff70;border-radius:16px;padding:18px 22px;transition:background-color .2s var(--ease)}
-.qual dl div:hover{background:#ffffffa8}
+.qual-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(32px,5vw,80px);align-items:start}
+.qual-side{position:sticky;top:calc(var(--nav,60px) + 40px)}
+.tally{margin-top:clamp(32px,4vw,56px);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.tally b{font-size:clamp(96px,12vw,188px);font-weight:500;letter-spacing:-.05em;line-height:.85;color:var(--leafInk)}
+.tally small{font-size:.4em;letter-spacing:-.02em;color:#26402f}
+.tally>span{font-size:18px;font-weight:500;color:#26402f}
+.qual dl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0}
+.qual dl div{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:6px 28px;align-items:start;background:#ffffff8c;border-radius:18px;padding:22px 26px 22px 78px;transition:background-color .35s var(--ease)}
+.qual dl div::before{content:"✓";position:absolute;left:24px;top:18px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--cane);color:var(--leaf);font-weight:600;font-size:17px;transition:transform .35s var(--ease),background-color .35s var(--ease),color .35s var(--ease)}
+@media screen{
+ .js .qual dl div:not(.ok){background:#ffffff38}
+ .js .qual dl div:not(.ok)::before{background:#10261a1a;color:transparent;transform:scale(.82)}
+}
+.qual dl div:hover{background:#ffffffb8}
 .qual dt{font-weight:600;line-height:1.35}
 .qual dd{margin:0;color:#26402f;line-height:1.5}
 .qual dd a{color:var(--leafInk);font-weight:600}
@@ -116,18 +171,21 @@ header{background:var(--cane);color:#f3f1e8;padding:clamp(56px,8vw,120px) var(--
 .sys-intro{margin-bottom:clamp(48px,6vw,80px)}
 .case{margin-top:clamp(72px,9vw,128px)}
 .case:first-of-type{margin-top:0}
-.case-top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
-.case h3{font-size:clamp(40px,6vw,88px);letter-spacing:-.04em;line-height:.98;max-width:12ch}
+.case-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.55fr);gap:clamp(32px,4vw,64px);align-items:start}
+.case-side{position:sticky;top:calc(var(--nav,60px) + 32px)}
+.case-side .who{margin-top:22px}
+.case h3{font-size:clamp(40px,4.4vw,68px);letter-spacing:-.04em;line-height:.98;max-width:12ch}
 .case .who{font-size:clamp(18px,1.6vw,21px);color:var(--ink2);line-height:1.5}
 .case .who b{color:var(--ink);font-weight:600}
 .case .meta{margin-top:14px;font-size:15px;color:var(--mute)}
-.kf{display:grid;grid-template-columns:1.6fr repeat(4,minmax(0,1fr));gap:10px;margin-top:clamp(32px,4vw,56px)}
+.kf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kf.kf-lead{grid-template-columns:minmax(0,1fr);margin-top:28px}
 .kf div{background:var(--surf);border-radius:20px;padding:22px 22px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:150px}
-.kf div:first-child{background:var(--cane);color:#f3f1e8}
+.kf-lead div{background:var(--cane);color:#f3f1e8}
 .kf b{font-size:clamp(30px,3.2vw,46px);font-weight:500;letter-spacing:-.035em;line-height:1}
-.kf div:first-child b{font-size:clamp(56px,6.4vw,96px);color:var(--leaf)}
+.kf-lead div b{font-size:clamp(56px,6.4vw,96px);color:var(--leaf)}
 .kf span{font-size:15px;color:var(--ink2);line-height:1.4}
-.kf div:first-child span{color:#d7e3d7;font-size:17px}
+.kf-lead div span{color:#d7e3d7;font-size:17px}
 .ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
 .ba>div{border-radius:24px;padding:clamp(24px,3vw,40px)}
 .ba .then{background:var(--surf2)}
@@ -141,6 +199,10 @@ header{background:var(--cane);color:#f3f1e8;padding:clamp(56px,8vw,120px) var(--
 .ba li::before{position:absolute;left:0;top:0;font-weight:600}
 .ba .then li::before{content:"×";color:var(--mute)}
 .ba .now li::before{content:"✓";color:var(--acc)}
+.ba .then li span{background:linear-gradient(currentColor,currentColor) no-repeat 0 62%/0 2px;transition:background-size .7s var(--ease);transition-delay:calc(var(--i,0) * 140ms + 350ms)}
+.ba .then.in li span,.ba .then:not(.rv) li span{background-size:100% 2px}
+.js .ba .now li{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i,0) * 90ms + 500ms)}
+.js .ba .now.in li,.js .ba .now:not(.rv) li{opacity:1;transform:none}
 details{margin-top:10px;background:var(--surf);border-radius:24px}
 summary{cursor:pointer;list-style:none;padding:22px clamp(24px,3vw,40px);font-weight:600;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-radius:24px;transition:background-color .2s var(--ease)}
 summary::-webkit-details-marker{display:none}
@@ -201,20 +263,32 @@ details[open] summary::after{transform:rotate(45deg)}
 .grp{margin-top:clamp(48px,6vw,80px)}
 .grp>h3{font-size:clamp(24px,2.4vw,32px);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:20px}
 .grp>h3 span{font-size:16px;font-weight:500;letter-spacing:0;color:var(--mute)}
-.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.tile{grid-column:span 2;background:var(--surf);border-radius:22px;padding:24px 24px 22px;display:flex;flex-direction:column;gap:10px;transition:transform .25s var(--ease),background-color .25s var(--ease)}
-.tile.w{grid-column:span 3}
-.tile.w:first-child{background:var(--cane);color:#f3f1e8}
-.tile.w:first-child p{color:#d7e3d7}
-.tile.w:first-child .k{background:#ffffff1a;color:var(--leaf)}
-.tile.w:first-child .chain{color:#b9cdbf}
-.tile.w:first-child .chain i{color:var(--leaf)}
+#apps{margin-top:clamp(48px,6vw,80px)}
+.track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:10px;max-width:1280px;margin-inline:auto}
+.tile{background:var(--surf);border-radius:22px;padding:24px 24px 22px;display:flex;flex-direction:column;gap:10px;transition:transform .25s var(--ease),background-color .25s var(--ease)}
+.tile.w{grid-column:span 2}
+.tile img{display:block;width:100%;height:150px;object-fit:cover;object-position:0 0;border-radius:12px;margin-bottom:4px;background:var(--surf2)}
+.gh{border-radius:22px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;background:var(--cane);color:#f3f1e8}
+.gh.g2{background:var(--amber);color:#241604}
+.gh b{font-size:clamp(88px,9vw,148px);font-weight:500;letter-spacing:-.05em;line-height:.85;color:var(--leaf)}
+.gh.g2 b{color:#241604}
+.gh b small{font-size:20px;letter-spacing:0;margin-left:10px}
+.gh h3{font-size:clamp(26px,2.4vw,34px);line-height:1.1}
+.rail.slide{margin-inline:calc(-1 * var(--pad))}
+.rail.slide .pin{position:sticky;top:0;height:100vh;padding-top:var(--nav,60px);overflow:hidden;display:flex;align-items:center}
+.rail.slide .track{display:flex;width:max-content;max-width:none;gap:12px;padding-inline:max(var(--pad),calc((100vw - 1280px) / 2))}
+.rail.slide .tile,.rail.slide .gh{flex:none;width:clamp(300px,25vw,370px);height:min(420px,56vh)}
+.rail.slide .tile.w,.rail.slide .gh{width:clamp(380px,33vw,500px)}
+.rail.slide .tile b{font-size:clamp(26px,2.2vw,34px)}
 .tile b{font-size:clamp(21px,1.9vw,26px);font-weight:500;letter-spacing:-.02em;line-height:1.15}
 .tile .k{align-self:flex-start;background:var(--surf2);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:500;color:var(--ink2)}
 .tile p{color:var(--ink2);font-size:16px;line-height:1.45;flex:1}
 
 /* iot: malam di jalan */
-.iot-band{background:var(--night);color:#eef1ea}
+.iot-band{background:var(--night);color:#eef1ea;transition:background-color .8s var(--ease)}
+.iot-band.lit{background:#2a2611}
+.iot-band .lead{transition:color .8s var(--ease)}
+.iot-band.lit .lead{color:#e6dcbc}
 .iot-band .lead{color:#b9cdbf}
 .iot-band h2{max-width:16ch}
 .iot{margin-top:clamp(48px,6vw,80px)}
@@ -223,13 +297,13 @@ details[open] summary::after{transform:rotate(45deg)}
 .iot .y{color:var(--amber);font-weight:600;font-size:16px;margin-bottom:16px}
 .iot .who{font-size:clamp(18px,1.6vw,21px);color:#cfdccf;line-height:1.5}
 .iot .who b{color:#fff;font-weight:600}
-.iot-mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:clamp(28px,4vw,48px)}
+.iot-mid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:clamp(28px,4vw,48px)}
 .iot-mid>div{background:#ffffff0d;border-radius:24px;padding:clamp(24px,3vw,36px)}
 .iot-mid h4{color:var(--amber);margin-bottom:12px}
 .iot-mid p{color:#cfdccf}
-.award{background:var(--amber)!important;color:#241604}
-.award b{display:block;font-size:clamp(36px,4vw,56px);font-weight:500;letter-spacing:-.035em;line-height:1}
-.award span{display:block;margin-top:10px;font-size:17px;font-weight:500}
+.award{grid-column:1/-1;background:var(--amber)!important;color:#241604;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 48px}
+.award b{display:block;font-size:clamp(52px,9vw,148px);letter-spacing:-.05em!important;line-height:.9!important;font-weight:500;letter-spacing:-.035em;line-height:1}
+.award span{display:block;max-width:22ch;font-size:clamp(18px,1.6vw,22px);font-weight:500;line-height:1.35}
 .iot details{background:#ffffff0d}
 .iot summary:hover{background:#ffffff0a}
 .iot summary::after{color:var(--amber)}
@@ -264,7 +338,7 @@ details[open] summary::after{transform:rotate(45deg)}
 
 /* footer */
 footer{background:var(--cane);color:#f3f1e8;padding:clamp(72px,9vw,128px) var(--pad) 32px}
-footer .name{font-size:clamp(48px,9vw,140px);font-weight:500;letter-spacing:-.045em;line-height:.95}
+footer .name{font-size:min(10vw,168px);white-space:nowrap;font-weight:500;letter-spacing:-.045em;line-height:.95}
 footer .motto{font-size:clamp(19px,1.8vw,24px);color:var(--leaf);margin-top:20px}
 .fine{margin-top:clamp(48px,6vw,80px);font-size:14px;color:#a9c0b0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px}
 .fine a{color:#f3f1e8;font-weight:500;display:inline-flex;align-items:center;min-height:44px}
@@ -277,10 +351,14 @@ footer .motto{font-size:clamp(19px,1.8vw,24px);color:var(--leaf);margin-top:20px
 /* pembuka: judul naik per kata dari balik garis, lalu kalimat, tombol, dan kartu angka */
 .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
 .hero h1 .w>span{display:inline-block;animation:word .9s var(--ease) backwards;animation-delay:calc(var(--i) * 55ms + 80ms)}
-.hero .sub,.hero .cta,.stats>a{animation:rise .8s var(--ease) backwards}
+.hero .sub,.hero .cta,.stats .chip,.fw{animation:rise .8s var(--ease) backwards}
+.fw{animation-duration:1.1s;animation-delay:.36s}
+/* tumpukan layar mengipas ke luar dari balik layar depan */
+.sc{animation:spread 1.1s var(--ease) .6s backwards}
+@keyframes spread{from{transform:none}}
 .hero .sub{animation-delay:.42s}
 .hero .cta{animation-delay:.5s}
-.stats>a{animation-delay:calc(var(--i) * 70ms + 560ms)}
+.stats .chip{animation-delay:calc(var(--i) * 90ms + 640ms)}
 .still .hero *{animation:none!important}
 @keyframes word{from{transform:translateY(105%)}}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}}
@@ -296,41 +374,75 @@ details[open] .inside{animation:open .3s var(--ease)}
 .iot.lit .lamp i{background:var(--amber)}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
  .btn:hover,.doc .pill:hover{transform:translateY(-2px)}
- .stats a:hover,.way li:hover,.tile:hover{transform:translateY(-4px)}
+ .chip:hover,.tile:hover{transform:translateY(-4px)}
  .figs a:hover{transform:translateY(-3px)}
 }
 
+/* gerak yang mengikuti scroll: hanya di browser yang mendukung, dan bila gerak tidak dikurangi */
+@supports (animation-timeline: scroll()){
+ @media (prefers-reduced-motion:no-preference){
+  nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--leaf);transform-origin:0 50%;animation:grow linear both;animation-timeline:scroll(root)}
+  .shots{animation:lift linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+ }
+ @media (prefers-reduced-motion:no-preference) and (min-width:901px){
+  .fan{animation:flat linear both;animation-timeline:scroll(root);animation-range:0 75vh}
+  .px{animation:drift linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+ }
+}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes flat{from{transform:perspective(1600px) rotateX(24deg) scale(.9)}}
+@keyframes drift{to{transform:translateY(var(--d))}}
+@keyframes lift{from{transform:perspective(1400px) rotateX(9deg) scale(.95)}}
+
 @media (max-width:1060px){
- .way ol{grid-template-columns:repeat(3,minmax(0,1fr))}
  .kf{grid-template-columns:repeat(2,minmax(0,1fr))}
- .kf div:first-child{grid-column:1/-1}
- .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .track{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kit dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .iot-mid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .iot-mid>div:last-child{grid-column:1/-1}
  .tile,.tile.w{grid-column:span 1}
  .more{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:900px){
- .hero,.prof,.kit,.bridge,.qual-grid,.case-top,.dz,.apps-head,.iot-top,.iot-mid,.small-iot{grid-template-columns:minmax(0,1fr)}
- .hero{align-items:start}
+ .hero-row,.prof,.kit,.bridge,.qual-grid,.case-grid,.dz,.apps-head,.iot-top,.iot-mid,.small-iot{grid-template-columns:minmax(0,1fr)}
+ .cta{justify-content:flex-start}
+ .qual-side,.case-side{position:static}
+ .kf{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #apps{margin-inline:calc(-1 * var(--pad))}
+ .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--pad) 6px;scroll-padding-inline:var(--pad)}
+ .tile,.gh{flex:none;width:min(80vw,360px);scroll-snap-align:start}
+ .scene{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;margin-bottom:-72px}
+ .fw{grid-column:1/-1;margin-bottom:2px}
+ .px{position:static}
+ .chip{max-width:none;height:100%}
+ .c1 b{font-size:clamp(52px,12vw,80px)}
+ #profil{padding-top:calc(72px + clamp(88px,11vw,168px))}
+ .way li{grid-template-columns:minmax(0,1fr);top:calc(72px + var(--i,0) * 14px);min-height:220px}
  .qual dl{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
  body{font-size:16px}
- .way ol{grid-template-columns:minmax(0,1fr)}
- .kit dl,.spec{grid-template-columns:minmax(0,1fr);gap:2px}
- .kit dd,.spec dd{margin-bottom:12px}
+ .spec{grid-template-columns:minmax(0,1fr);gap:2px}
+ .spec dd{margin-bottom:12px}
+ .kit dl,.iot-mid{grid-template-columns:minmax(0,1fr)}
+ .qual dl div{grid-template-columns:minmax(0,1fr);padding-left:70px}
+ .qual dl div::before{left:20px}
  .ba,.figs,.dl{grid-template-columns:minmax(0,1fr)}
  .res{columns:1}
- .tiles{grid-template-columns:minmax(0,1fr)}
  .doc{grid-template-columns:minmax(0,1fr)}
  .doc .pill{grid-row:auto;justify-self:start}
- .stats .sm{grid-template-columns:minmax(0,1fr)}
 }
 /* gerak dikurangi: tanpa perpindahan, hanya pudar singkat */
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  .js .rv{transform:none;transition:opacity .4s ease}
  .hero h1 .w>span{animation:none}
- .hero .sub,.hero .cta,.stats>a,details[open] .inside{animation-name:fade}
+ .hero .sub,.hero .cta,.stats .chip,.fw,details[open] .inside{animation-name:fade}
+ .sc,.sc::after{animation:none;transition:none}
+ .js h2.rv .w>span{transform:none;transition:none}
+ .ba .then li span{transition:none;background-size:100% 2px}
+ .js .ba .now li{opacity:1;transform:none;transition:none}
+ .js .say .sw{opacity:1}
  .btn:active{transform:none}
 }
 
@@ -340,11 +452,14 @@ details[open] .inside{animation:open .3s var(--ease)}
  @page{margin:14mm}
  body{background:#fff;font-size:10.5pt}
  nav,.skip,.cta,.lang,summary::after{display:none!important}
- header,footer,.qual,.iot-band,.kf div:first-child,.way li:last-child,.tile.w:first-child,.doc,.award,.stats .big,.stats .sm{background:none!important;color:#12201a!important}
+ header,footer,.qual,.iot-band,.kf-lead div,.way li,.gh,.bridge,.kit dl div,.doc,.award,.chip{background:none!important;color:#12201a!important}
  header *,footer *,.qual *,.iot-band *,.doc *,.stats *{color:inherit!important}
  .band,header,footer{padding-block:18px}
  .js .rv{opacity:1!important;transform:none!important}
- .hero *,details .inside{animation:none!important}
+ .hero *,.scene *,details .inside{animation:none!important;transform:none!important}
+ .w>span{transform:none!important}
+ .qual-side,.case-side{position:static}.rail{height:auto!important}.rail .pin{position:static!important;height:auto!important;padding:0!important;display:block!important}.track{display:grid!important;width:auto!important;transform:none!important;padding:0!important}.rail .tile,.rail .gh{width:auto!important;height:auto!important}.say .sw{opacity:1!important}.px{position:static}.way li{position:static}
+ #profil{padding-top:18px}.scene{margin:12px 0}.fan{aspect-ratio:auto}.sc{position:static!important;width:100%!important}.sc:not([data-slot="0"]),.spin{display:none!important}
  a{color:inherit}
  .kf div,.ba>div,.tile,.way li,.qual dl div,.figs figure,li{break-inside:avoid}
  h2,h3,h4{break-after:avoid}
@@ -370,20 +485,26 @@ details[open] .inside{animation:open .3s var(--ease)}
 
 <header>
  <div class="wrap hero">
-  <div>
-   <h1 data-en="Something tedious? I’ll build it a system.">Ada yang repot? Saya bikinkan sistemnya.</h1>
+  <h1 data-en="Something tedious? I’ll build it a system.">Ada yang repot? Saya bikinkan sistemnya.</h1>
+  <div class="hero-row">
    <p class="sub" data-en="I’m <b>M. Aziz Al Assad, S.T., Gr.</b>, an informatics teacher who analyses, designs and runs the systems SMA Gunung Madu now relies on, from grades and report cards to olympiad selection.">Saya <b>M. Aziz Al Assad, S.T., Gr.</b>, guru informatika yang menganalisis, merancang, dan menjalankan sistem yang kini diandalkan SMA Gunung Madu, dari nilai dan rapor sampai seleksi olimpiade.</p>
    <div class="cta">
     <a class="btn p1" href="#sistem" data-en="See the proof ↓">Lihat buktinya ↓</a>
     <a class="t" href="#kualifikasi" data-en="Check it against the job ad">Cocokkan dengan lowongan</a>
    </div>
   </div>
-  <div class="stats" role="group" aria-label="Ringkasan karya" data-en-label="Summary of work">
-   <a class="big" href="#sasma"><b>312</b><span data-en="students served by SASMA-GM every day">siswa dilayani SASMA-GM setiap hari</span></a>
-   <a class="sm" href="#sso"><b data-en="4,181">4.181</b><span data-en="exam answers graded by the server in SSO">jawaban ujian SSO dinilai oleh server</span></a>
-   <a class="sm" href="#aplikasi"><b>11</b><span data-en="web apps born from real classroom needs">aplikasi web lahir dari kebutuhan kelas</span></a>
-   <a class="sm" href="#iot"><b data-en="Finalist">Finalis</b><span data-en="Grand Finalist, national EEA IoT Innovation Challenge 2026">Grand Finalist EEA IoT Innovation Challenge 2026 tingkat nasional</span></a>
-  </div>
+ </div>
+ <div class="wrap scene stats" role="group" aria-label="Ringkasan karya" data-en-label="Summary of work">
+  <div class="fw"><div class="fan">
+   <div class="sc" data-slot="1"><img src="s/track-kolom.webp" width="1040" height="520" alt="CyberScrum Tracker: papan tugas kelompok siswa, dari To Do sampai Finished"></div>
+   <div class="sc" data-slot="3"><img src="s/sasma-dash.webp" width="1568" height="712" alt="Dashboard admin SASMA-GM: rata-rata nilai per mapel dan per kelas"></div>
+   <div class="sc" data-slot="2"><img src="s/sso-kesiapan.webp" width="1519" height="700" alt="SSO: halaman kesiapan ujian olimpiade"></div>
+   <div class="sc" data-slot="0"><img src="s/pyclass-editor.webp" width="1400" height="700" fetchpriority="high" alt="PyClass: soal ujian Python di kiri, editor kode dan keluarannya di kanan"></div>
+  </div><button type="button" class="spin" aria-pressed="false">Jeda putaran</button></div>
+  <div class="px p1"><a class="chip c1" href="#sasma"><b>312</b><span data-en="students served by SASMA-GM every day">siswa dilayani SASMA-GM setiap hari</span></a></div>
+  <div class="px p2"><a class="chip c2" href="#sso"><b data-en="4,181">4.181</b><span data-en="exam answers graded by the server in SSO">jawaban ujian SSO dinilai oleh server</span></a></div>
+  <div class="px p3"><a class="chip c3" href="#aplikasi"><b>11</b><span data-en="web apps born from real classroom needs">aplikasi web lahir dari kebutuhan kelas</span></a></div>
+  <div class="px p4"><a class="chip c4" href="#iot"><b data-en="Finalist">Finalis</b><span data-en="Grand Finalist, national EEA IoT Innovation Challenge 2026">Grand Finalist EEA IoT Innovation Challenge 2026 tingkat nasional</span></a></div>
  </div>
 </header>
 
@@ -393,7 +514,7 @@ details[open] .inside{animation:open .3s var(--ease)}
   <div class="prof">
    <h2 data-en="An engineer for the system, a teacher for the people">S.T. untuk sistemnya, Gr. untuk orangnya</h2>
    <div>
-    <p class="lead" data-en="My engineering degree in Informatics from Universitas Lampung (2020) lets me build the system. My teaching certificate and years in front of a class since 2021 taught me what an analyst needs every day: explaining technical things simply, listening properly, and staying patient with users who are not yet comfortable with technology.">Gelar S.T. dari Teknik Informatika Universitas Lampung (2020) membuat saya bisa membangun sistemnya. Gelar Gr. dan pengalaman di depan kelas sejak 2021 melatih hal yang tiap hari dibutuhkan seorang analis: menjelaskan hal teknis dengan sederhana, mendengar dengan benar, dan sabar menghadapi pengguna yang belum akrab dengan teknologi.</p>
+    <p class="lead say" data-en="My engineering degree in Informatics from Universitas Lampung (2020) lets me build the system. My teaching certificate and years in front of a class since 2021 taught me what an analyst needs every day: explaining technical things simply, listening properly, and staying patient with users who are not yet comfortable with technology.">Gelar S.T. dari Teknik Informatika Universitas Lampung (2020) membuat saya bisa membangun sistemnya. Gelar Gr. dan pengalaman di depan kelas sejak 2021 melatih hal yang tiap hari dibutuhkan seorang analis: menjelaskan hal teknis dengan sederhana, mendengar dengan benar, dan sabar menghadapi pengguna yang belum akrab dengan teknologi.</p>
     <p class="lead" data-en="I taught at SMK Negeri 3 Kotabumi from 2021, and since July 2022 at SMA Gunung Madu. There, whenever a job kept being done by hand, it usually ended up as a system.">Saya mengajar di SMK Negeri 3 Kotabumi sejak 2021, lalu di SMA Gunung Madu sejak Juli 2022. Di sana, setiap pekerjaan yang terus dikerjakan manual biasanya berakhir jadi sistem.</p>
    </div>
   </div>
@@ -417,9 +538,10 @@ details[open] .inside{animation:open .3s var(--ease)}
 
 <section class="band qual" id="kualifikasi">
  <div class="wrap qual-grid">
-  <div>
+  <div class="qual-side">
    <h2 data-en="The job ad, checked line by line">Syarat lowongan, dicek satu per satu</h2>
    <p class="lead" data-en="My job title is teacher. But the work this role asks for is work I already do at school, and the proof is on this page.">Jabatan saya memang guru. Tapi pekerjaan yang diminta posisi ini sudah saya kerjakan di sekolah, dan buktinya ada di halaman ini.</p>
+   <p class="tally"><b><span id="tally">9</span><small>/9</small></b> <span data-en="requirements met">syarat terpenuhi</span></p>
   </div>
   <dl id="qual"></dl>
  </div>
@@ -441,8 +563,8 @@ details[open] .inside{animation:open .3s var(--ease)}
    <h2 data-en="My classes come with their own apps">Kelas saya punya aplikasinya sendiri</h2>
    <p class="lead" data-en="Whenever a classroom task kept repeating, it usually turned into an app. Eight send data to Google Sheets through Apps Script; three run entirely in the browser. The repositories are private, and I’m happy to demo them at the interview.">Setiap tugas kelas yang terus berulang biasanya berakhir jadi aplikasi. Delapan mengirim data ke Google Sheets lewat Apps Script, tiga berjalan penuh di browser. Repositorinya privat; demonya siap saya tunjukkan saat wawancara.</p>
   </div>
-  <div id="apps"></div>
  </div>
+ <div id="apps"></div>
 </section>
 
 <section class="band iot-band" id="iot">
@@ -554,6 +676,7 @@ const systems = [
 
 /* bulan repositori dibuat, menurut GitHub */
 const since = {"PyClass":"Agu 2026|Aug 2026","WebTM":"Agu 2026|Aug 2026","Seri materi Python":"Jan 2026","Kelas OOP C++":"Jul 2026","SQL Cyber Detective":"Jan 2026","SQL Intelligence Agency":"Jan 2026","CyberScrum Tracker":"Mar 2026","Field Trip 2026":"Apr 2026","Modul OSN KKA":"Jul 2026","Generator RPM":"Sep 2026","GamiKelas":"Des 2026|Dec 2026"};
+const pic = {"PyClass":["s/pyclass-hasil.webp",800,400,"PyClass: hasil ujian siswa, nilai dan rincian per soal"],"WebTM":["s/app-webtm.webp",800,333,"WebTM: cuplikan materi HTML dan jumlah topik, menit ujian, dan capstone"],"Seri materi Python":["s/app-python-forlooping.webp",800,333,"Python Quest: materi perulangan dalam bentuk misi"],"Kelas OOP C++":["s/app-belajar-oop-git.webp",800,333,"Kelas OOP C++: halaman depan 35 pertemuan"],"SQL Cyber Detective":["s/app-sqldetective.webp",800,333,"SQL Cyber Detective: halaman masuk ujian 23 level"],"SQL Intelligence Agency":["s/app-sqltrilogy.webp",800,333,"SQL Intelligence Agency: tiga misi agen"],"CyberScrum Tracker":["s/track-papan.webp",800,335,"CyberScrum Tracker: papan tugas kelompok"],"Field Trip 2026":["s/app-ft2026.webp",800,333,"Field Trip 2026: halaman penutup perjalanan Semarang, Yogyakarta, Bandung"],"Modul OSN KKA":["s/app-modul-osn-kka.webp",800,333,"Modul OSN KKA: halaman depan modul AI"],"Generator RPM":["s/app-generatorrpm.webp",800,333,"Generator RPM: halaman depan generator rencana pembelajaran"],"GamiKelas":["s/app-gamiclass.webp",800,333,"GamiKelas: soal guru jadi permainan kuis tim di papan interaktif"]};
 const sinceOf = n => { const v = (since[typeof n === "object" ? n.id : n] || "").split("|"); return lang === "en" ? v[1] || v[0] : v[0]; };
 
 /* [nama, kategori, deskripsi, mengirim data ke Apps Script?, alur khusus] */
@@ -641,29 +764,35 @@ function render(instant) {
  document.querySelectorAll("[data-en]").forEach(el => { el.dataset.id ??= el.innerHTML; el.innerHTML = lang === "en" ? el.dataset.en : el.dataset.id; });
  document.querySelectorAll("[data-en-label]").forEach(el => { el.dataset.idLabel ??= el.getAttribute("aria-label"); el.setAttribute("aria-label", lang === "en" ? el.dataset.enLabel : el.dataset.idLabel); });
  document.querySelectorAll(".lang button").forEach(x => x.setAttribute("aria-pressed", x.dataset.l === lang));
- const h1 = document.querySelector("h1");
- h1.innerHTML = h1.textContent.split(" ").map((w, i) => `<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(" ");
+ document.querySelectorAll("h1, main h2").forEach(el => { el.innerHTML = el.textContent.split(" ").map((w, i) => `<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(" "); });
+ const say = document.querySelector(".say");
+ say.innerHTML = say.textContent.split(" ").map(w => `<span class="sw">${esc(w)}</span>`).join(" ");
 
- $("way").innerHTML = way.map(([h, p]) => `<li><b>${esc(h)}</b><span>${esc(p)}</span></li>`).join("");
- $("kit").innerHTML = toolkit.map(([g, i]) => `<dt>${esc(g)}</dt><dd>${esc(i)}</dd>`).join("");
+ $("way").innerHTML = way.map(([h, p], i) => `<li style="--i:${i}"><b>${esc(h)}</b><span>${esc(p)}</span></li>`).join("");
+ $("kit").innerHTML = toolkit.map(([g, i]) => `<div><dt>${esc(g)}</dt><dd>${t(i).split(/,\s*(?![^()]*\))/).map(x => `<span class="tag">${esc(x)}</span>`).join("")}</dd></div>`).join("");
  $("qual").innerHTML = qual.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${raw(v)}</dd></div>`).join("");
 
  const open = [...document.querySelectorAll("details[open]")].map(d => d.dataset.k);
  $("cases").innerHTML = systems.map(s => `
  <article class="case" id="${s.id}">
-  <div class="case-top">
+  <div class="case-grid">
+  <div class="case-side">
    <h3>${esc(s.head)}</h3>
-   <div><p class="who">${raw(s.who)}</p><p class="meta">${esc(s.meta)}</p></div>
+   <p class="who">${raw(s.who)}</p><p class="meta">${esc(s.meta)}</p>
+   <div class="kf kf-lead">${s.figs.slice(0, 1).map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>
   </div>
-  <div class="kf">${s.figs.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>
+  <div class="case-body">
+  <div class="kf">${s.figs.slice(1).map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>
   <figure class="shots" data-k="${s.id}">
    <div class="shot-tabs" role="group" aria-label="${L("Pilih layar","Choose a screen")}">${s.shots.map(([, , , lab], i) => `<button type="button" data-i="${i}" aria-pressed="${i === (shotOn[s.id] || 0)}">${esc(lab)}</button>`).join("")}</div>
    <div class="stage">${s.shots.map(([src, w, h, lab, cap], i) => `<a href="${src}" target="_blank" rel="noopener"${i === (shotOn[s.id] || 0) ? ' class="on"' : ' tabindex="-1"'}><img src="${src}" width="${w}" height="${h}" loading="lazy" alt="${esc(lab)}: ${esc(cap)}"></a>`).join("")}</div>
    <figcaption>${esc(s.shots[shotOn[s.id] || 0][4])}</figcaption>
   </figure>
   <div class="ba">
-   <div class="then"><h4>${L("Dulu","Before")}</h4><ul>${li(s.then)}</ul></div>
-   <div class="now"><h4>${L("Sekarang","Now")}</h4><ul>${li(s.now)}</ul></div>
+   <div class="then"><h4>${L("Dulu","Before")}</h4><ul>${s.then.map((x, i) => `<li style="--i:${i}"><span>${esc(x)}</span></li>`).join("")}</ul></div>
+   <div class="now"><h4>${L("Sekarang","Now")}</h4><ul>${s.now.map((x, i) => `<li style="--i:${i}">${esc(x)}</li>`).join("")}</ul></div>
+  </div>
+  </div>
   </div>
   <details data-k="${s.id}"${open.includes(s.id) ? " open" : ""}>
    <summary>${L("Bongkar dapurnya: rancangan, diagram, dan hasil","Behind the scenes: design, diagrams and results")}</summary>
@@ -683,9 +812,8 @@ function render(instant) {
   </details>
  </article>`).join("");
 
- const grp = (h, list) => `<div class="grp"><h3>${h}<span>${list.length} ${L("aplikasi","apps")}</span></h3><div class="tiles">${list.map(([n, k, d, c, f], i) => `
-  <div class="tile${list.length > 3 && i < 2 ? " w" : ""}"><span class="k">${esc(k)} · ${sinceOf(n)}</span><b>${esc(n)}</b><p>${esc(d)}</p><p class="chain">${chain(f || (c ? [L("halaman","page"),"Apps Script","Google Sheets"] : [L("berjalan di browser","runs in the browser")]))}</p></div>`).join("")}</div></div>`;
- $("apps").innerHTML = grp(L("Yang mengumpulkan data","The ones that collect data"), apps.filter(a => a[3])) + grp(L("Yang cukup di browser","The ones that live in the browser"), apps.filter(a => !a[3]));
+ const grp = (cls, h, list) => `<div class="gh ${cls}"><b>${list.length}<small>${L("aplikasi","apps")}</small></b><h3>${h}</h3></div>${list.map(([n, k, d, c, f], i) => `<div class="tile${i === 0 || i === 4 ? " w" : ""}">${(p => p ? `<img src="${p[0]}" width="${p[1]}" height="${p[2]}" loading="lazy" alt="${p[3]}">` : "")(pic[typeof n === "object" ? n.id : n])}<span class="k">${esc(k)} · ${sinceOf(n)}</span><b>${esc(n)}</b><p>${esc(d)}</p><p class="chain">${chain(f || (c ? [L("halaman","page"),"Apps Script","Google Sheets"] : [L("berjalan di browser","runs in the browser")]))}</p></div>`).join("")}`;
+ $("apps").innerHTML = `<div class="rail"><div class="pin"><div class="track" role="region" tabindex="0" aria-label="${L("Daftar aplikasi","App list")}">${grp("g1", L("Yang mengumpulkan data","The ones that collect data"), apps.filter(a => a[3]))}${grp("g2", L("Yang cukup di browser","The ones that live in the browser"), apps.filter(a => !a[3]))}</div></div></div>`;
 
  const p = pju;
  $("iotlist").innerHTML = `
@@ -695,9 +823,9 @@ function render(instant) {
    <p class="who">${raw(p.who)}</p>
   </div>
   <div class="iot-mid">
+   <div class="award"><b>${esc(p.award[0])}</b><span>${esc(p.award[1])}</span></div>
    <div><h4>${L("Masalahnya","The problem")}</h4><p>${esc(p.p)}</p></div>
    <div><h4>${L("Cara kerjanya","How it works")}</h4><p>${esc(p.how)}</p></div>
-   <div class="award"><b>${esc(p.award[0])}</b><span>${esc(p.award[1])}</span></div>
    <div><h4>${L("Jalur data","Data path")}</h4><p class="chain" style="color:#cfdccf">${chain(p.path.map(x => x[0]))}<i>→</i>${L("OLED, dashboard, Telegram","OLED, dashboard, Telegram")}</p></div>
   </div>
   <details data-k="pju"${open.includes("pju") ? " open" : ""}>
@@ -720,6 +848,9 @@ function render(instant) {
 
  setLamp();
  reveal(instant);
+ sizeRail();
+ onScroll();
+ spinLabel();
 }
 
 /* angka dihitung naik sekali saat pertama terlihat; teks akhirnya tetap yang asli */
@@ -753,7 +884,7 @@ const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.
 }), {rootMargin:"0px 0px -8% 0px"}) : null;
 function reveal(instant) {
  if (!io) return;
- const sel = "main h2, main .lead, .way li, .kit dl, .bridge, .qual dl div, .case-top, .kf div, .shots, .ba>div, details, .tile, .iot-top, .iot-mid>div, .small-iot article, footer .name, footer .motto";
+ const sel = "main h2, main .lead, .kit dl div, .bridge, .case-side, .kf div, .shots, .ba>div, details, .tile, .iot-top, .iot-mid>div, .small-iot article, footer .name, footer .motto";
  const groups = new Map();
  document.querySelectorAll(sel).forEach(el => {
   if (el.dataset.seen) return;
@@ -771,6 +902,7 @@ function setLamp() {
  const a = document.querySelector(".iot");
  if (!a) return;
  a.classList.toggle("lit", left > 0);
+ $("iot").classList.toggle("lit", left > 0);
  a.querySelector(".lamp span").textContent = left > 0
   ? L(`Lampu 100% · ada yang lewat · redup lagi dalam ${left} detik`, `Lamp at 100% · someone’s passing · dims in ${left} s`)
   : L("Lampu 30% · jalan sepi", "Lamp at 30% · the road is quiet");
@@ -812,8 +944,59 @@ document.querySelector(".lang").addEventListener("click", e => {
 });
 
 if (!io) document.documentElement.classList.remove("js");
-document.querySelectorAll(".stats>a").forEach((a, i) => { a.style.setProperty("--i", i); countUp(a.querySelector("b"), 560 + i * 70); });
-addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));
+document.querySelectorAll(".stats .chip").forEach((a, i) => { a.style.setProperty("--i", i); countUp(a.querySelector("b"), 640 + i * 90); });
+
+/* kalimat profil: kata menyala seiring bagian itu dibaca */
+function lightSay() {
+ const el = document.querySelector(".say");
+ if (!el) return;
+ const ws = el.querySelectorAll(".sw"), r = el.getBoundingClientRect();
+ const p = still.matches ? 1 : Math.min(Math.max((innerHeight * .82 - r.top) / (r.height + innerHeight * .3), 0), 1);
+ const n = Math.round(p * ws.length);
+ ws.forEach((w, i) => w.classList.toggle("on", i < n));
+}
+/* kualifikasi: tiap syarat tercentang saat melewati tengah layar */
+function checkQual(all) {
+ let n = 0;
+ document.querySelectorAll("#qual>div").forEach(r => { const ok = all || still.matches || r.getBoundingClientRect().top < innerHeight * .62; r.classList.toggle("ok", ok); n += ok; });
+ $("tally").textContent = n;
+}
+
+/* aplikasi: di layar lebar, scroll ke bawah menggeser deretan ke samping */
+const wide = matchMedia("(min-width: 901px)");
+let dist = 0;
+function sizeRail() {
+ const r = document.querySelector(".rail"), on = wide.matches && !still.matches;
+ document.documentElement.style.setProperty("--nav", document.querySelector("nav").offsetHeight + "px");
+ r.classList.toggle("slide", on);
+ if (!on) { r.style.height = ""; r.querySelector(".track").style.transform = ""; dist = 0; return; }
+ dist = Math.max(r.querySelector(".track").scrollWidth - r.firstElementChild.clientWidth, 0);
+ r.style.height = r.firstElementChild.offsetHeight + dist * .75 + "px";   /* deretan bergeser sedikit lebih cepat dari scroll */
+}
+function moveRail() {
+ if (!dist) return;
+ const r = document.querySelector(".rail"), p = Math.min(Math.max(-r.getBoundingClientRect().top / (dist * .75), 0), 1);
+ r.querySelector(".track").style.transform = `translateX(${(-p * dist).toFixed(1)}px)`;
+}
+
+function onScroll() { lightSay(); checkQual(); moveRail(); }
+let raf = 0;
+addEventListener("scroll", () => { raf ||= requestAnimationFrame(() => { raf = 0; onScroll(); }); }, {passive:true});
+addEventListener("resize", () => { sizeRail(); onScroll(); });
+addEventListener("beforeprint", () => { document.querySelectorAll("details").forEach(d => d.open = true); checkQual(true); });
+/* pembuka: empat layar bergantian maju ke depan; berhenti saat dijeda, disorot kursor, atau tak terlihat */
+const fan = document.querySelector(".fan"), spinBtn = document.querySelector(".spin");
+let paused = false, hover = false, heroSeen = true;
+const turn = n => fan.querySelectorAll(".sc").forEach(c => c.dataset.slot = (+c.dataset.slot + n) % 4);
+function spinLabel() { spinBtn.textContent = paused ? L("Putar lagi", "Resume") : L("Jeda putaran", "Pause"); spinBtn.setAttribute("aria-pressed", paused); }
+if (still.matches) spinBtn.hidden = true;
+else setInterval(() => { if (!paused && !hover && heroSeen && !document.hidden) turn(1); }, 3400);
+fan.addEventListener("pointerenter", e => { hover = e.pointerType === "mouse"; });
+fan.addEventListener("pointerleave", () => { hover = false; });
+fan.addEventListener("click", e => { const c = e.target.closest(".sc"); if (c && c.dataset.slot !== "0") turn(4 - +c.dataset.slot); });
+spinBtn.addEventListener("click", () => { paused = !paused; spinLabel(); });
+new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; }).observe(fan);
+
 render();
 }
 </script>
