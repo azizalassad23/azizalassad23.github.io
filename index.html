@@ -275,7 +275,7 @@ details[open] summary::after{transform:rotate(45deg)}
 .gh b small{font-size:20px;letter-spacing:0;margin-left:10px}
 .gh h3{font-size:clamp(26px,2.4vw,34px);line-height:1.1}
 .rail.slide{margin-inline:calc(-1 * var(--pad))}
-.rail.slide .pin{position:sticky;top:0;height:100vh;padding-top:var(--nav,60px);overflow:hidden;display:flex;align-items:center}
+.rail.slide .pin{position:sticky;top:0;height:100vh;height:100svh;padding-top:var(--nav,60px);overflow:hidden;display:flex;align-items:center}
 .rail.slide .track{display:flex;width:max-content;max-width:none;gap:12px;padding-inline:max(var(--pad),calc((100vw - 1280px) / 2))}
 .rail.slide .tile,.rail.slide .gh{flex:none;width:clamp(300px,25vw,370px);height:min(420px,56vh)}
 .rail.slide .tile.w,.rail.slide .gh{width:clamp(380px,33vw,500px)}
@@ -411,6 +411,9 @@ details[open] .inside{animation:open .3s var(--ease)}
  #apps{margin-inline:calc(-1 * var(--pad))}
  .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--pad) 6px;scroll-padding-inline:var(--pad)}
  .tile,.gh{flex:none;width:min(80vw,360px);scroll-snap-align:start}
+ .rail.slide{margin-inline:0}
+ .rail.slide .track{overflow:visible;scroll-snap-type:none;padding:0 var(--pad)}
+ .rail.slide .tile,.rail.slide .tile.w,.rail.slide .gh{width:min(78vw,340px);height:min(500px,70svh)}
  .scene{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;margin-bottom:-72px}
  .fw{grid-column:1/-1;margin-bottom:2px}
  .px{position:static}
@@ -962,11 +965,10 @@ function checkQual(all) {
  $("tally").textContent = n;
 }
 
-/* aplikasi: di layar lebar, scroll ke bawah menggeser deretan ke samping */
-const wide = matchMedia("(min-width: 901px)");
+/* aplikasi: di semua layar, scroll ke bawah menggeser deretan ke samping */
 let dist = 0;
 function sizeRail() {
- const r = document.querySelector(".rail"), on = wide.matches && !still.matches;
+ const r = document.querySelector(".rail"), on = !still.matches;
  document.documentElement.style.setProperty("--nav", document.querySelector("nav").offsetHeight + "px");
  r.classList.toggle("slide", on);
  if (!on) { r.style.height = ""; r.querySelector(".track").style.transform = ""; dist = 0; return; }
