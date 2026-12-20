@@ -82,9 +82,6 @@ header{background:var(--cane);color:var(--onDark);padding:clamp(56px,8vw,112px) 
 .sc[data-slot="1"]::after,.sc[data-slot="3"]::after{opacity:.3}
 .sc[data-slot="2"]::after{opacity:.5}
 .sc:not([data-slot="0"]){cursor:pointer}
-.spin{display:block;margin:clamp(20px,2.4vw,32px) auto 0;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:var(--cane2);color:var(--onDark);font:500 15px "IBM Plex Sans",sans-serif;cursor:pointer;transition:background-color .2s var(--ease),transform .16s var(--ease)}
-.spin:hover{background:color-mix(in srgb,var(--cane2) 82%,#fff)}
-.spin:active{transform:scale(.97)}
 .sc img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:0 0;border-radius:13px}
 .px{position:absolute;z-index:2}
 .p1{left:-1%;top:0;--d:-90px}
@@ -463,7 +460,7 @@ details[open] .inside{animation:open .3s var(--ease)}
  .hero *,.scene *,details .inside{animation:none!important;transform:none!important}
  .w>span{transform:none!important}
  .qual-side,.case-side{position:static}.rail{height:auto!important}.rail .pin{position:static!important;height:auto!important;padding:0!important;display:block!important}.track{display:grid!important;width:auto!important;transform:none!important;padding:0!important}.rail .tile,.rail .gh{width:auto!important;height:auto!important}.say .sw{opacity:1!important}.px{position:static}.way li{position:static}
- #profil{padding-top:18px}.scene{margin:12px 0}.fan{aspect-ratio:auto}.sc{position:static!important;width:100%!important}.sc:not([data-slot="0"]),.spin{display:none!important}
+ #profil{padding-top:18px}.scene{margin:12px 0}.fan{aspect-ratio:auto}.sc{position:static!important;width:100%!important}.sc:not([data-slot="0"]){display:none!important}
  a{color:inherit}
  .kf div,.ba>div,.tile,.way li,.qual dl div,.figs figure,li{break-inside:avoid}
  h2,h3,h4{break-after:avoid}
@@ -504,7 +501,7 @@ details[open] .inside{animation:open .3s var(--ease)}
    <div class="sc" data-slot="3"><img src="s/sasma-dash.webp" width="1568" height="712" alt="Dashboard admin SASMA-GM: rata-rata nilai per mapel dan per kelas"></div>
    <div class="sc" data-slot="2"><img src="s/sso-kesiapan.webp" width="1519" height="700" alt="SSO: halaman kesiapan ujian olimpiade"></div>
    <div class="sc" data-slot="0"><img src="s/pyclass-editor.webp" width="1400" height="700" fetchpriority="high" alt="PyClass: soal ujian Python di kiri, editor kode dan keluarannya di kanan"></div>
-  </div><button type="button" class="spin" aria-pressed="false">Jeda putaran</button></div>
+  </div></div>
   <div class="px p1"><a class="chip c1" href="#sasma"><b>312</b><span data-en="students served by SASMA-GM every day">siswa dilayani SASMA-GM setiap hari</span></a></div>
   <div class="px p2"><a class="chip c2" href="#sso"><b data-en="4,181">4.181</b><span data-en="exam answers graded by the server in SSO">jawaban ujian SSO dinilai oleh server</span></a></div>
   <div class="px p3"><a class="chip c3" href="#aplikasi"><b>11</b><span data-en="web apps born from real classroom needs">aplikasi web lahir dari kebutuhan kelas</span></a></div>
@@ -854,7 +851,6 @@ function render(instant) {
  reveal(instant);
  sizeRail();
  onScroll();
- spinLabel();
 }
 
 /* angka dihitung naik sekali saat pertama terlihat; teks akhirnya tetap yang asli */
@@ -987,17 +983,14 @@ let raf = 0;
 addEventListener("scroll", () => { raf ||= requestAnimationFrame(() => { raf = 0; onScroll(); }); }, {passive:true});
 addEventListener("resize", () => { sizeRail(); onScroll(); });
 addEventListener("beforeprint", () => { document.querySelectorAll("details").forEach(d => d.open = true); checkQual(true); });
-/* pembuka: empat layar bergantian maju ke depan; berhenti saat dijeda, disorot kursor, atau tak terlihat */
-const fan = document.querySelector(".fan"), spinBtn = document.querySelector(".spin");
-let paused = false, hover = false, heroSeen = true;
+/* pembuka: empat layar bergantian maju ke depan; berhenti saat disorot kursor atau tak terlihat */
+const fan = document.querySelector(".fan");
+let hover = false, heroSeen = true;
 const turn = n => fan.querySelectorAll(".sc").forEach(c => c.dataset.slot = (+c.dataset.slot + n) % 4);
-function spinLabel() { spinBtn.textContent = paused ? L("Putar lagi", "Resume") : L("Jeda putaran", "Pause"); spinBtn.setAttribute("aria-pressed", paused); }
-if (still.matches) spinBtn.hidden = true;
-else setInterval(() => { if (!paused && !hover && heroSeen && !document.hidden) turn(1); }, 3400);
+if (!still.matches) setInterval(() => { if (!hover && heroSeen && !document.hidden) turn(1); }, 3400);
 fan.addEventListener("pointerenter", e => { hover = e.pointerType === "mouse"; });
 fan.addEventListener("pointerleave", () => { hover = false; });
 fan.addEventListener("click", e => { const c = e.target.closest(".sc"); if (c && c.dataset.slot !== "0") turn(4 - +c.dataset.slot); });
-spinBtn.addEventListener("click", () => { paused = !paused; spinLabel(); });
 new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; }).observe(fan);
 
 render();
