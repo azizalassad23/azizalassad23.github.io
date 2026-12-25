@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SASMA-GM, sistem akademik SMA Gunung Madu | M. Aziz Al Assad</title>
+<meta name="description" content="Bikin rapor kok repot? Studi kasus SASMA-GM: dari keluhan guru, peta akses enam peran, dua belas tabel inti, sampai cadangan harian. Dipakai 26 akun staf untuk 312 siswa.">
+<link rel="canonical" href="https://azizalassad23.github.io/sasma.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://azizalassad23.github.io/sasma.html">
+<meta property="og:title" content="SASMA-GM, sistem akademik SMA Gunung Madu | M. Aziz Al Assad">
+<meta property="og:description" content="Bikin rapor kok repot? Studi kasus SASMA-GM: dari keluhan guru, peta akses enam peran, dua belas tabel inti, sampai cadangan harian. Dipakai 26 akun staf untuk 312 siswa.">
+<meta property="og:image" content="https://azizalassad23.github.io/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#46614f">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body data-title-en="SASMA-GM, SMA Gunung Madu’s academic system | M. Aziz Al Assad">
+<a class="skip" href="#isi" data-en="Skip to content">Lewati ke konten</a>
+<nav class="nav" aria-label="Navigasi utama" data-en-label="Main navigation">
+<a class="nm" href="index.html">M. Aziz Al Assad</a>
+<div class="ln"><a href="index.html#profil" data-en="Profile">Profil</a><a href="index.html#sasma" data-en="Systems" aria-current="true">Sistem</a><a href="index.html#aplikasi" data-en="Apps">Aplikasi</a><a href="index.html#iot">IoT</a><a href="index.html#kemampuan" data-en="Skills">Kemampuan</a></div>
+<div class="lang" role="group" aria-label="Bahasa" data-en-label="Language"><button type="button" data-l="id" lang="id" aria-label="Bahasa Indonesia" aria-pressed="true">ID</button><button type="button" data-l="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
+</nav>
+
+<main id="isi">
+<header class="f sand open"><div class="w">
+<div class="two">
+<h1 class="h vt-sasma" data-en="Why are reports such a chore?">Bikin rapor kok repot?</h1>
+<div><p class="lead" data-en="<b>SASMA-GM</b>, the academic system that lets SMA Gunung Madu handle grades, report cards and student data in one place."><b>SASMA-GM</b>, sistem akademik yang membuat nilai, rapor, dan data siswa SMA Gunung Madu cukup diurus di satu tempat.</p>
+<p class="meta" data-en="My role: designer, sole developer and system administrator. In development since February 2026, in daily use since 3 December 2026.">Peran saya: perancang, pengembang tunggal, sekaligus admin sistem. Dikembangkan sejak Februari 2026, dipakai harian sejak 3 Desember 2026.</p>
+<p class="go mt1"><a class="btn" href="index.html#coba-rapor" data-en="Try the report yourself">Coba rapornya sendiri</a></p></div>
+</div>
+<figure class="mt2"><a class="shot" style="display:block" href="s/sasma-dash.webp" target="_blank" rel="noopener"><picture><source media="(max-width:700px)" srcset="s/sasma-dash-hp.webp" width="674" height="456"><img src="s/sasma-dash.webp" width="1568" height="712" alt="Dashboard admin SASMA-GM: rata-rata nilai per mapel dan per kelas semester berjalan" data-en-alt="SASMA-GM admin dashboard: average grades per subject and class for the current semester" ></picture></a>
+<figcaption data-en="The admin dashboard: average grades per subject and class for the current semester, straight from one database.">Dashboard admin: rata-rata nilai per mapel dan per kelas semester berjalan, langsung dari satu basis data.</figcaption></figure>
+</div></header>
+
+<section class="f paper"><div class="w">
+<div class="bab"><h2 class="h" id="dengar" data-en="Listen">Dengar</h2><p data-en="Sit down with teachers, committees and students until I understand the real problem, not just the complaint.">Duduk bareng guru, panitia, dan murid sampai paham masalah aslinya, bukan cuma keluhannya.</p></div>
+<table class="jawab tahan mt2"><thead><tr><th scope="col" data-en="Before">Dulu</th><th scope="col" style="padding-left:clamp(16px,2.2vw,32px)" data-en="Now">Sekarang</th></tr></thead><tbody>
+<tr style="--i:0"><td><span data-en="Grades scattered across many Excel and Word files">Nilai tercecer di banyak berkas Excel dan Word</span></td><td data-en="One database, one grading formula on every screen">Satu basis data, satu rumus nilai di semua layar</td></tr>
+<tr style="--i:1"><td><span data-en="Numbers that disagree between files, merged cells everywhere">Angka beda antarberkas, sel gabungan bikin pusing</span></td><td data-en="National reports assemble themselves; empty comments are caught before printing">Rapor nasional tersusun sendiri; komentar kosong ketahuan sebelum dicetak</td></tr>
+<tr style="--i:2"><td><span data-en="Teachers overwriting each other’s files, with no trace of who changed what">Guru saling menimpa berkas, tanpa jejak siapa mengubah apa</span></td><td data-en="Every grade change is logged: who, when, from what to what">Setiap perubahan nilai tercatat: siapa, kapan, dari berapa ke berapa</td></tr>
+<tr style="--i:3"><td><span data-en="Students’ personal data passed around unlocked">Data pribadi siswa beredar tanpa kunci</span></td><td data-en="Each role can only touch its own part">Setiap peran hanya bisa menyentuh bagiannya sendiri</td></tr>
+<tr style="--i:4"><td><span data-en="Homeroom teachers guessing at progress across semesters">Wali kelas menebak-nebak perkembangan siswa antarsemester</span></td><td data-en="Past semesters’ grades come along and show up as progress charts (PSTC)">Nilai semester lalu ikut masuk dan tampil sebagai grafik perkembangan (PSTC)</td></tr></tbody></table>
+</div></section>
+
+<section class="f sage"><div class="w">
+<div class="bab"><h2 class="h" id="petakan" data-en="Map">Petakan</h2><p data-en="Draw the process as it runs today, with its rules and who may do what.">Proses yang berjalan saya gambar dulu, lengkap dengan aturan main dan siapa boleh apa.</p></div>
+<table class="matrix mt2"><caption class="sr" data-en="Main tasks of each role in SASMA-GM">Tugas utama tiap peran di SASMA-GM</caption><colgroup><col><col><col><col><col><col><col></colgroup><thead><tr><td style="background:none"></td><th scope="col">Admin</th><th scope="col" data-en="Teacher">Guru</th><th scope="col" data-en="Homeroom teacher">Wali kelas</th><th scope="col" data-en="Deputy head">Waka Kurikulum</th><th scope="col" data-en="Counsellor">BK</th><th scope="col" data-en="Student">Siswa</th></tr></thead><tbody>
+<tr><th scope="row" data-en="Manage accounts &amp; subject teachers">Kelola akun & guru pengampu</th><td class="y"><span class="sr" data-en="main task">tugas utama</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td></tr>
+<tr><th scope="row" data-en="Import archives &amp; back up data">Impor arsip & cadangan data</th><td class="y"><span class="sr" data-en="main task">tugas utama</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td></tr>
+<tr><th scope="row" data-en="Watch the login &amp; audit logs">Pantau log login & log audit</th><td class="y"><span class="sr" data-en="main task">tugas utama</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td></tr>
+<tr><th scope="row" data-en="Set class &amp; exam timetables">Atur jadwal pelajaran & ujian</th><td class="y"><span class="sr" data-en="main task">tugas utama</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td></tr>
+<tr><th scope="row" data-en="Enter grades &amp; remedials">Input nilai & remedial</th><td class="o"><span class="sr" data-en="can open">bisa membuka</span></td><td class="y"><span class="sr" data-en="main task">tugas utama</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td class="o"><span class="sr" data-en="can open">bisa membuka</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td></tr>
+<tr><th scope="row" data-en="Manage syllabi, objectives &amp; comment bank">Kelola silabus, TP & Bank Komentar</th><td class="o"><span class="sr" data-en="can open">bisa membuka</span></td><td class="y"><span class="sr" data-en="main task">tugas utama</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td class="o"><span class="sr" data-en="can open">bisa membuka</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td></tr>
+<tr><th scope="row" data-en="Print subject reports">Cetak rapor mapel</th><td class="o"><span class="sr" data-en="can open">bisa membuka</span></td><td class="y"><span class="sr" data-en="main task">tugas utama</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td class="o"><span class="sr" data-en="can open">bisa membuka</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td></tr>
+<tr><th scope="row" data-en="Summarise class grades">Rekap nilai kelas</th><td class="o"><span class="sr" data-en="can open">bisa membuka</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td class="y"><span class="sr" data-en="main task">tugas utama</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td></tr>
+<tr><th scope="row" data-en="Print monthly &amp; term reports">Cetak laporan bulanan & rapor</th><td class="o"><span class="sr" data-en="can open">bisa membuka</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td class="y"><span class="sr" data-en="main task">tugas utama</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td></tr>
+<tr><th scope="row" data-en="Manage the class’s student data">Kelola data siswa kelas</th><td class="o"><span class="sr" data-en="can open">bisa membuka</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td class="y"><span class="sr" data-en="main task">tugas utama</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td></tr>
+<tr><th scope="row" data-en="Follow progress charts (PSTC)">Pantau grafik perkembangan (PSTC)</th><td class="o"><span class="sr" data-en="can open">bisa membuka</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td class="y"><span class="sr" data-en="main task">tugas utama</span></td><td class="y"><span class="sr" data-en="main task">tugas utama</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td></tr>
+<tr><th scope="row">Overall Result</th><td class="o"><span class="sr" data-en="can open">bisa membuka</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td class="y"><span class="sr" data-en="main task">tugas utama</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td></tr>
+<tr><th scope="row" data-en="Parallel ranking &amp; Eligible selection">Ranking paralel & seleksi Eligible</th><td class="o"><span class="sr" data-en="can open">bisa membuka</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td class="y"><span class="sr" data-en="main task">tugas utama</span></td><td class="y"><span class="sr" data-en="main task">tugas utama</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td></tr>
+<tr><th scope="row" data-en="Daily attendance">Presensi harian</th><td class="o"><span class="sr" data-en="can open">bisa membuka</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td class="y"><span class="sr" data-en="main task">tugas utama</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td></tr>
+<tr><th scope="row" data-en="Record behaviour (SCM)">Catat perilaku (SCM)</th><td class="o"><span class="sr" data-en="can open">bisa membuka</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td class="y"><span class="sr" data-en="main task">tugas utama</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td></tr>
+<tr><th scope="row" data-en="See own grades &amp; charts">Lihat nilai & grafik sendiri</th><td class="o"><span class="sr" data-en="can open">bisa membuka</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td><span class="sr" data-en="no access">tidak ada akses</span></td><td class="y"><span class="sr" data-en="main task">tugas utama</span></td></tr></tbody></table>
+<p class="key"><span><i></i><span data-en="main task">tugas utama</span></span><span><i class="o"></i><span data-en="can open: Admin opens every menu, the deputy head still teaches">bisa membuka: Admin membuka semua menu, Waka Kurikulum tetap mengajar sebagai guru</span></span><span><i class="n"></i><span data-en="no access">tidak ada akses</span></span></p>
+<div class="two top mt2">
+<h3 data-en="Access by role">Hak akses sesuai peran</h3>
+<div><p class="lead" data-en="Each role only changes its own subjects or sections. Saves merge per column, so teachers entering grades at once never overwrite each other.">Setiap peran hanya mengubah mapel atau bagian miliknya. Simpanan digabung per kolom, jadi guru yang mengisi bersamaan tidak saling menimpa.</p>
+<p class="go" style="margin-top:12px"><a href="d/sasma-usecase.png" data-href-en="d/sasma-usecase-en.png" target="_blank" rel="noopener" data-en="Open the use case diagram">Buka use case diagram-nya</a></p></div>
+</div>
+</div></section>
+
+<section class="f cream"><div class="w">
+<div class="bab"><h2 class="h" id="rancang" data-en="Design">Rancang</h2><p data-en="Database, flows and UML diagrams are done before a single line of code.">Basis data, alur, dan diagram UML selesai sebelum satu baris kode ditulis.</p></div>
+<div class="two mt2">
+<h3 data-en="Twelve core tables, held together by three keys">Dua belas tabel inti, tiga kunci yang mengikatnya</h3>
+<div class="pick" id="kunci" role="group" aria-label="Pilih kunci" data-en-label="Choose a key" style="margin:0"><button type="button" data-g="u" aria-pressed="true">users.id</button><button type="button" data-g="s" aria-pressed="false">students.id</button><button type="button" data-g="p" aria-pressed="false">exam_periods.id</button></div>
+</div>
+<div class="erd mt1"><div class="ent"><h4>users</h4><ul><li data-g="u" class="on">id <small>PK</small></li><li>username</li><li>role</li><li>subject_ids</li><li>assigned_class</li></ul></div><div class="ent"><h4>teaching_load</h4><ul><li data-g="u" class="on">teacher_id <small>PK</small></li><li>subject_id <small>PK</small></li><li>class_name <small>PK</small></li><li>jp</li></ul></div><div class="ent"><h4>timetable</h4><ul><li>class_name <small>PK</small></li><li>day <small>PK</small></li><li>period <small>PK</small></li><li>seq <small>PK</small></li><li>subject_id</li><li data-g="u" class="on">teacher_id <small>FK</small></li><li>room</li></ul></div><div class="ent"><h4>timetable_duty</h4><ul><li>day <small>PK</small></li><li>period <small>PK</small></li><li data-g="u" class="on">teacher_a <small>FK</small></li><li data-g="u" class="on">teacher_b <small>FK</small></li></ul></div><div class="ent"><h4>audit_log</h4><ul><li>id <small>PK</small></li><li data-g="u" class="on">actor <small>FK</small></li><li>action</li><li>entity_type</li><li>entity_id</li><li>detail</li><li>created_at</li></ul></div><div class="ent"><h4>students</h4><ul><li data-g="s">id <small>PK</small></li><li>nis</li><li>student_class</li><li>elective_subject_ids</li><li>records</li></ul></div><div class="ent"><h4>nilai_riwayat</h4><ul><li data-g="s">student_id <small>PK</small></li><li>tahun_ajaran <small>PK</small></li><li>semester <small>PK</small></li><li>mapel <small>PK</small></li><li>nilai</li></ul></div><div class="ent"><h4>last_page</h4><ul><li data-g="s">student_id <small>PK</small></li><li>tahun_ajaran <small>PK</small></li><li>semester <small>PK</small></li><li>data</li></ul></div><div class="ent"><h4>exam_periods</h4><ul><li data-g="p">id <small>PK</small></li><li>jenis</li><li>tahun_ajaran</li><li>semester</li><li>blok</li></ul></div><div class="ent"><h4>exam_slots</h4><ul><li data-g="p">period_id <small>PK</small></li><li>tanggal <small>PK</small></li><li>sesi <small>PK</small></li><li>class_name <small>PK</small></li><li>subject_id</li></ul></div><div class="ent"><h4>syllabus</h4><ul><li>id <small>PK</small></li><li>subject_id</li><li>grade_level</li><li>semester</li><li>topics</li></ul></div><div class="ent"><h4>arsip_periode</h4><ul><li>tahun_ajaran <small>PK</small></li><li>semester <small>PK</small></li><li>data</li></ul></div></div>
+<p class="cap" data-en="Choose a key to see every column that refers to it. Drawn from the running SQLite database; relations are enforced in the application, and the session and login tables are not shown. <a href=&quot;d/sasma-erd.png&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Open the ERD</a>">Pilih satu kunci untuk melihat semua kolom yang merujuk ke sana. Digambar dari basis data SQLite yang sedang berjalan; relasinya dijaga di tingkat aplikasi, dan tabel sesi serta login tidak ditampilkan. <a href="d/sasma-erd.png" target="_blank" rel="noopener">Buka ERD-nya</a></p>
+<div class="facts mt3">
+<div><h3 data-en="One formula for everyone">Satu rumus untuk semua</h3><p data-en="Formative, summative, midterm and final weights are the same on every screen; empty cells count as 0 per school policy.">Bobot formatif, sumatif, UTS, dan UAS sama di semua layar; kotak kosong dihitung 0 sesuai kebijakan sekolah.</p></div>
+<div><h3 data-en="An archive that tells a story">Arsip yang bisa bercerita</h3><p data-en="8,813 grades from the past six semesters were imported from Excel for progress charts (PSTC) and Eligible selection.">8.813 nilai dari enam semester lalu diimpor dari Excel untuk grafik perkembangan (PSTC) dan seleksi Eligible.</p></div>
+</div>
+</div></section>
+
+<section class="f paper"><div class="w">
+<div class="bab"><h2 class="h" id="bangun" data-en="Build">Bangun</h2><p data-en="Web apps are built in stages and guarded by hundreds of automated tests.">Aplikasi web dibangun bertahap dan dijaga ratusan tes otomatis.</p></div>
+<figure class="mt2"><a class="shot" style="display:block" href="s/sasma-komentar.webp" target="_blank" rel="noopener"><picture><source media="(max-width:700px)" srcset="s/sasma-bank-hp.webp" width="444" height="276"><img src="s/sasma-bank.webp" width="1352" height="382" alt="Bank Komentar SASMA-GM: satu tujuan pembelajaran dengan kalimat Inggris dan Indonesia untuk predikat A, B, serta C dan D" data-en-alt="SASMA-GM comment bank: one learning objective with English and Indonesian sentences for grades A, B, and C and D" loading="lazy"></picture></a>
+<figcaption data-en="The real comment bank: one learning objective, three levels of achievement, two languages.">Bank Komentar yang asli: satu tujuan pembelajaran, tiga tingkat capaian, dua bahasa.</figcaption></figure>
+<div class="facts mt2">
+<div><h3 data-en="National reports on autopilot">Rapor nasional jalan sendiri</h3><p data-en="Each objective’s comment is picked from its grade band in the comment bank, joined in order into one paragraph, then printed in the school’s official layout. 4,848 national report rows build themselves.">Komentar tiap TP dipilih dari predikat nilainya lewat Bank Komentar, digabung berurutan menjadi satu paragraf, lalu dicetak dengan tata letak template resmi sekolah. 4.848 baris rapor nasional jadi sendiri.</p></div>
+<div><h3 data-en="One entry, five outputs">Satu isian, lima keluaran</h3><p data-en="A grade entered once feeds the school report, the national report, the PSTC charts, the Eligible selection and the school website’s API.">Nilai yang diisi sekali dipakai untuk rapor sekolah, rapor nasional, grafik PSTC, seleksi Eligible, dan API website sekolah.</p></div>
+<div><span class="tests xl" role="img" aria-label="429 kotak, satu untuk setiap tes" data-en-label="429 squares, one for every test"></span></div>
+<div><h3 data-en="429 tests guard the rules">429 tes menjaga aturannya</h3><p data-en="Automated Vitest tests check the API contract before an update goes in. Built with React 19, TypeScript, Vite, Tailwind CSS, Recharts, SheetJS, Node.js + Express and SQLite.">Tes otomatis dengan Vitest memeriksa kontrak API sebelum pembaruan dipasang. Dibangun dengan React 19, TypeScript, Vite, Tailwind CSS, Recharts, SheetJS, Node.js + Express, dan SQLite.</p></div>
+</div>
+</div></section>
+
+<section class="f night"><div class="w">
+<div class="bab"><h2 class="h" id="kawal" data-en="See it through">Kawal</h2><p data-en="The server goes up, the guide gets written, and users get support until it’s second nature.">Server dipasang, panduan ditulis, pengguna didampingi sampai terbiasa.</p></div>
+<div class="cols mt3">
+<div><h3 data-en="Every morning, before anyone arrives">Setiap pagi, sebelum ada yang datang</h3>
+<div class="day mt1"><time>06.00</time><p data-en="The server backs up the whole database and keeps it for 30 days.">Server mencadangkan seluruh basis data dan menyimpannya 30 hari.</p>
+<time>07.00</time><p data-en="A school PC pulls a copy, checks its integrity with SHA-256, and keeps the last 30.">PC sekolah menarik salinannya, memeriksa keutuhannya dengan SHA-256, lalu menyimpan 30 salinan terakhir.</p></div></div>
+<div><h3 data-en="Moving house to a VPS">Pindah rumah ke VPS</h3>
+<p data-en="From the school LAN to an HTTPS VPS via a dry run and a final move. The final move is designed to take ±30 minutes, outside grading hours.">Dari jaringan lokal sekolah ke VPS ber-HTTPS lewat gladi dan pindah final. Pindah finalnya dirancang ±30 menit, di luar jam pengisian nilai.</p>
+<ol class="steps" style="margin-top:16px">
+<li data-en="A dry run on a copy of the data while teachers keep working">Gladi dengan salinan data, guru tetap bekerja seperti biasa</li>
+<li data-en="Database fingerprints are matched: students, accounts, grades, syllabi and settings must be identical">Sidik isi database dicocokkan: jumlah siswa, akun, nilai, silabus, dan pengaturan harus sama persis</li>
+<li data-en="The old server stays intact, so there is always a way back">Server lama tidak dihapus, jadi selalu ada jalan kembali</li>
+</ol></div>
+</div>
+<div class="facts mt3">
+<div><h3 data-en="Data guarded in layers">Data dijaga berlapis</h3><p data-en="An audit log of every change, a login log, daily backups kept in two places, and installs that verify data integrity.">Log audit setiap perubahan, log login, cadangan harian di dua tempat, dan pemasangan yang memverifikasi keutuhan data.</p></div>
+<div><h3 data-en="No personal data leaves the building">Tidak ada data pribadi yang ikut keluar</h3><p data-en="The read-only API for the school website exposes no student data (PDP Law No. 27/2022).">API baca-saja untuk website sekolah tidak membuka data pribadi siswa (UU PDP No. 27/2022).</p></div>
+</div>
+</div></section>
+
+<section class="f cream"><div class="w">
+<div class="two top">
+<h2 class="h" data-en="Results you can check">Hasil yang bisa diperiksa</h2>
+<ul class="res">
+<li data-en="In daily use by 26 staff accounts, 22 of them teachers, for 312 active students">Dipakai harian oleh 26 akun staf, 22 di antaranya guru, untuk 312 siswa aktif</li>
+<li data-en="59 syllabi and their comment bank managed centrally">59 silabus beserta Bank Komentar dikelola terpusat</li>
+<li data-en="Every student’s national report built without manual mail merge">Rapor nasional seluruh siswa tersusun tanpa mail merge manual</li>
+<li data-en="Every grade change traceable per student">Setiap perubahan nilai bisa ditelusuri per siswa</li>
+<li data-en="Updates installed with no data loss, proven by matching database contents before and after">Pembaruan dipasang tanpa kehilangan data, dibuktikan dengan pencocokan isi database sebelum dan sesudah</li>
+</ul>
+</div>
+<div class="docs mt3" aria-label="Tiga halaman pertama dokumen operasional" data-en-label="First three pages of the operations document" role="group">
+<img src="s/dok-1.webp" width="720" height="1019" alt="Dokumen operasional SASMA-GM halaman 1: tujuan, daftar isi, dan cara masuk ke aplikasi" data-en-alt="SASMA-GM operations document page 1: purpose, contents and signing in" loading="lazy">
+<img src="s/dok-2.webp" width="720" height="1019" alt="Halaman 2: langkah mengisi nilai dan mencetak laporan bulanan" data-en-alt="Page 2: steps for entering grades and printing monthly reports" loading="lazy">
+<img src="s/dok-3.webp" width="720" height="1019" alt="Halaman 3: pemindahan server ke VPS" data-en-alt="Page 3: moving the server to a VPS" loading="lazy">
+</div>
+<div class="two mt1">
+<p class="lead" data-en="The SASMA-GM operations document: teachers’ guide, the VPS move procedure, backup and restore, and a troubleshooting table.">Dokumen operasional SASMA-GM: panduan guru, prosedur pindah server ke VPS, cadangan dan pemulihan, serta tabel penanganan masalah.</p>
+<p class="go"><a class="btn" href="docs/sasma-gm-dokumen-operasional.pdf" target="_blank" rel="noopener" data-en="Open the PDF, 5 pages, in Indonesian">Buka PDF, 5 halaman</a></p>
+</div>
+</div></section>
+
+<section class="f sage"><a class="w next" href="sso.html"><p class="lead" data-en="Next case study: SSO, the science olympiad selection">Studi kasus berikutnya: SSO, seleksi olimpiade sains</p><h2 class="vt-sso" data-en="Judges forget. Data doesn’t.">Juri boleh lupa, data tidak</h2></a></section>
+</main>
+
+<footer class="f night end"><div class="w">
+<p class="motto" data-en="&lt;span class=&quot;br&quot;&gt;Tedious?&lt;/span&gt; Systemize it."><span class="br">Repot?</span> Jadikan sistem.</p>
+<div class="two">
+<p class="say" data-en="M. Aziz Al Assad, S.T., Gr. An informatics teacher who analyses, designs and runs systems.">M. Aziz Al Assad, S.T., Gr. Guru informatika yang menganalisis, merancang, dan menjalankan sistem.</p>
+<p class="go"><a class="btn" href="https://www.linkedin.com/in/azizalassad/" rel="me" data-en="Reach me on LinkedIn">Hubungi lewat LinkedIn</a></p>
+</div>
+<p class="fine">© 2026 M. Aziz Al Assad, S.T., Gr.</p>
+</div></footer>
+<script src="main.js"></script>
+</body>
+</html>

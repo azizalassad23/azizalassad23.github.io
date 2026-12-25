@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSO, seleksi olimpiade sains sekolah | M. Aziz Al Assad</title>
+<meta name="description" content="Juri boleh lupa, data tidak. Studi kasus SSO: ujian di HP, nilai dihitung server, aturan lolos ganda, dan audit 10 sifat untuk 79 murid di sembilan mapel.">
+<link rel="canonical" href="https://azizalassad23.github.io/sso.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://azizalassad23.github.io/sso.html">
+<meta property="og:title" content="SSO, seleksi olimpiade sains sekolah | M. Aziz Al Assad">
+<meta property="og:description" content="Juri boleh lupa, data tidak. Studi kasus SSO: ujian di HP, nilai dihitung server, aturan lolos ganda, dan audit 10 sifat untuk 79 murid di sembilan mapel.">
+<meta property="og:image" content="https://azizalassad23.github.io/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#46614f">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body data-title-en="SSO, school science olympiad selection | M. Aziz Al Assad">
+<a class="skip" href="#isi" data-en="Skip to content">Lewati ke konten</a>
+<nav class="nav" aria-label="Navigasi utama" data-en-label="Main navigation">
+<a class="nm" href="index.html">M. Aziz Al Assad</a>
+<div class="ln"><a href="index.html#profil" data-en="Profile">Profil</a><a href="index.html#sasma" data-en="Systems" aria-current="true">Sistem</a><a href="index.html#aplikasi" data-en="Apps">Aplikasi</a><a href="index.html#iot">IoT</a><a href="index.html#kemampuan" data-en="Skills">Kemampuan</a></div>
+<div class="lang" role="group" aria-label="Bahasa" data-en-label="Language"><button type="button" data-l="id" lang="id" aria-label="Bahasa Indonesia" aria-pressed="true">ID</button><button type="button" data-l="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
+</nav>
+
+<main id="isi">
+<header class="f sage open w1"><div class="w">
+<h1 class="h vt-sso" data-en="Judges forget. Data doesn’t.">Juri boleh lupa, data tidak</h1>
+<div class="two top mt1">
+<p class="lead" data-en="<b>SSO</b> (School Science Olympiad), the school’s science olympiad selection app: exams on phones, scores computed by the server, and every name that passes can be accounted for."><b>SSO</b> (School Science Olympiad), aplikasi seleksi olimpiade sains sekolah: ujian di HP, nilai dihitung server, dan setiap nama yang lolos bisa dipertanggungjawabkan.</p>
+<div><p class="meta" style="margin:0" data-en="My role: system designer, developer and selection operator, 18 August to 17 November 2026.">Peran saya: perancang sistem, pengembang, dan operator seleksi, 18 Agustus sampai 17 November 2026.</p>
+<p class="go mt1"><a class="btn" href="index.html#coba-seleksi" data-en="Try disputing a result">Coba sanggah hasilnya</a></p></div>
+</div>
+<figure class="mt2"><a class="shot" style="display:block" href="s/sso-kesiapan.webp" target="_blank" rel="noopener"><picture><source media="(max-width:700px)" srcset="s/sso-siap-hp.webp" width="454" height="230"><img src="s/sso-kesiapan.webp" width="1506" height="700" alt="Halaman Kesiapan SSO: 79 dari 79 peserta sudah memilih mapel, 9 mapel punya soal, dan jumlah soal per mapel" data-en-alt="SSO readiness page: 79 of 79 participants have chosen subjects, 9 subjects have questions, and the count per subject" ></picture></a>
+<figcaption data-en="Readiness: one screen that answers whether the selection is ready to run, from participants and subjects to the question bank.">Kesiapan: satu layar yang menjawab apakah seleksi siap dijalankan, dari peserta, mapel, sampai bank soal.</figcaption></figure>
+</div></header>
+
+<section class="f paper"><div class="w">
+<h2 class="h" data-en="Four complaints, four answers">Empat keluhan, empat jawaban</h2>
+<table class="jawab tahan mt2"><thead><tr><th scope="col" data-en="Before">Dulu</th><th scope="col" style="padding-left:clamp(16px,2.2vw,32px)" data-en="Now">Sekarang</th></tr></thead><tbody>
+<tr style="--i:0"><td><span data-en="Questions printed, marked by hand, tallied in a spreadsheet for days">Soal dicetak, dikoreksi tangan, direkap di spreadsheet berhari-hari</span></td><td data-en="Exams on phones; tallies and rankings done in seconds">Ujian di HP; rekap dan peringkat beres dalam hitungan detik</td></tr>
+<tr style="--i:1"><td><span data-en="Students passing two subjects sorted out with no fixed rule">Murid yang lolos di dua mapel dipilah tanpa aturan baku</span></td><td data-en="The double-pass rule runs automatically and the same for everyone">Aturan lolos ganda berjalan otomatis dan sama untuk semua</td></tr>
+<tr style="--i:2"><td><span data-en="When a result was disputed, all anyone had was the committee’s memory">Saat hasil disanggah, yang ada cuma ingatan panitia</span></td><td data-en="Every manual decision needs a written reason and is logged">Setiap keputusan manual wajib beralasan dan tercatat</td></tr>
+<tr style="--i:3"><td><span data-en="Answer keys circulating on paper">Kunci jawaban beredar dalam bentuk cetakan</span></td><td data-en="Answer keys never touch a student’s phone">Kunci jawaban tidak pernah menyentuh HP murid</td></tr></tbody></table>
+</div></section>
+
+<section class="f night" id="sesi"><div class="w">
+<h2 class="h" data-en="One exam session, message by message">Satu sesi ujian, pesan demi pesan</h2>
+<p class="lead mt1" data-en="The student’s phone only asks and sends. The server always decides: who may start, when time is up, and what the score is.">HP murid hanya bertanya dan mengirim. Yang memutuskan selalu server: siapa boleh mulai, kapan waktunya habis, dan berapa skornya.</p>
+<div class="seq mt2">
+<p class="who" aria-hidden="true"><span data-en="Proctor">Pengawas</span><span data-en="Student’s phone">HP murid</span><span>Server</span><span data-en="Database">Basis data</span></p>
+<h3 data-en="Before the start">Sebelum mulai</h3><ol><li class="p" style="--a:1;--b:4"><span><em data-en="Proctor to server">Pengawas ke server</em><span data-en="This student was checked face to face, let them in">Murid ini sudah dicek tatap muka, boleh masuk</span></span></li>
+<li style="--a:3;--b:5"><span><em data-en="Server to database">Server ke basis data</em><span data-en="Save who checked and at what time">Simpan siapa yang mengecek dan jam berapa</span></span></li>
+<li class="m" style="--a:2;--b:4"><span><em data-en="Student’s phone to server">HP murid ke server</em><span data-en="Start the exam">Mulai ujian</span></span></li>
+<li class="s" style="--a:3;--b:4"><span><em>Server: </em><span data-en="Refuse if not checked in">Tolak kalau belum dicek</span></span></li>
+<li style="--a:3;--b:5"><span><em data-en="Server to database">Server ke basis data</em><span data-en="Create the session: deadline and shuffle seed">Buat sesi: batas waktu dan benih acakan</span></span></li>
+<li class="l" style="--a:2;--b:4"><span><em data-en="Server to student’s phone">Server ke HP murid</em><span data-en="Shuffled questions, no answer keys">Soal teracak, tanpa kunci jawaban</span></span></li></ol>
+<h3 data-en="During the exam">Selama ujian</h3><ol><li class="m" style="--a:2;--b:4"><span><em data-en="Student’s phone to server">HP murid ke server</em><span data-en="Save each answer as it is chosen">Simpan setiap jawaban begitu dipilih</span></span></li>
+<li style="--a:3;--b:5"><span><em data-en="Server to database">Server ke basis data</em><span data-en="Update the student’s answers">Perbarui jawaban murid</span></span></li>
+<li class="m" style="--a:2;--b:4"><span><em data-en="Student’s phone to server">HP murid ke server</em><span data-en="A heartbeat every 15 seconds">Tanda hidup setiap 15 detik</span></span></li>
+<li class="m" style="--a:2;--b:4"><span><em data-en="Student’s phone to server">HP murid ke server</em><span data-en="Tab switch, leaving fullscreen, or another device">Pindah tab, keluar layar penuh, atau masuk dari perangkat lain</span></span></li>
+<li style="--a:3;--b:5"><span><em data-en="Server to database">Server ke basis data</em><span data-en="Record it as a proctoring event">Catat sebagai event pengawasan</span></span></li></ol>
+<h3 data-en="On pressing Submit">Saat menekan Kirim</h3><ol><li class="s" style="--a:3;--b:4"><span><em>Server: </em><span data-en="Is every question answered?">Semua soal sudah dijawab?</span></span></li>
+<li class="l" style="--a:2;--b:4"><span><em data-en="Server to student’s phone">Server ke HP murid</em><span data-en="No: refused, sent to the first blank question">Belum: ditolak, diantar ke soal kosong pertama</span></span></li>
+<li class="s" style="--a:3;--b:4"><span><em>Server: </em><span data-en="Deadline passed by the server’s clock: session closed">Batas waktu lewat menurut jam server: sesi ditutup</span></span></li>
+<li style="--a:3;--b:5"><span><em data-en="Server to database">Server ke basis data</em><span data-en="Grade multiple choice, queue essays for teachers">Nilai pilihan ganda, antrekan esai ke guru</span></span></li>
+<li class="l" style="--a:2;--b:4"><span><em data-en="Server to student’s phone">Server ke HP murid</em><span data-en="Answers received">Jawaban terkirim</span></span></li></ol>
+</div>
+<p class="go mt1"><a href="d/sso-sequence.png" data-href-en="d/sso-sequence-en.png" target="_blank" rel="noopener" data-en="Open the full sequence diagram">Buka sequence diagram lengkapnya</a></p>
+</div></section>
+
+<section class="f sand" id="seleksi"><div class="w">
+<h2 class="h" data-en="Rankings beyond argument">Peringkat yang tak bisa diperdebatkan</h2>
+<p class="lead mt1" data-en="Ties break in a fixed order; exact ties at fifth place all pass. A student passing two subjects is locked to their first choice, and the other subject is recalculated until no one passes twice.">Seri dipecah dengan urutan tetap; seri persis di batas peringkat lima diluluskan semua. Murid yang lolos di dua mapel dikunci di pilihan pertamanya, lalu mapel lain dihitung ulang sampai tak ada yang lolos ganda.</p>
+<div class="cols mt2">
+<ol class="steps lead">
+<li data-en="Teachers finish grading every essay.">Semua esai selesai dinilai guru.</li>
+<li data-en="Each subject is sorted: highest score, fastest duration, earliest submission, then id.">Tiap mapel diurutkan: skor tertinggi, durasi tercepat, waktu kirim paling awal, lalu id.</li>
+<li data-en="The fifth score becomes the threshold. Everyone who reaches it passes.">Skor kelima menjadi batas lolos. Semua yang mencapainya lolos.</li>
+<li data-en="Someone passed two subjects? They are locked to their first choice, and the other subject goes back to step two.">Ada yang lolos di dua mapel? Ia dikunci di pilihan pertama, dan mapel satunya kembali ke langkah kedua.</li>
+<li data-en="The result is stored as a new calculation. Older ones are never overwritten.">Hasilnya disimpan sebagai kalkulasi baru. Yang lama tidak ditimpa.</li>
+<li data-en="Audited on 10 properties, and only then announced.">Diaudit 10 sifat, baru diumumkan.</li>
+</ol>
+<div><h3 data-en="Overrule it, but say why">Boleh beda, asal beralasan</h3>
+<p data-en="The committee may depart from the automatic result, but a written reason is enforced by a database constraint. Each calculation is saved separately so two versions can be compared when a result is disputed.">Panitia boleh menyimpang dari hasil otomatis, tapi alasannya wajib ditulis, dipaksa constraint database. Tiap kalkulasi disimpan terpisah agar dua versi bisa dibandingkan saat ada sanggahan.</p>
+<figure class="mt1"><div class="shot"><picture><source media="(max-width:700px)" srcset="s/sso-riwayat-hp.webp" width="446" height="202"><img src="s/sso-riwayat.webp" width="776" height="310" alt="Riwayat kalkulasi SSO: lima kalkulasi dengan tanggal, jam, dan jumlah baris peringkat" data-en-alt="SSO calculation history: five runs with date, time and number of ranked rows" loading="lazy"></picture></div>
+<figcaption data-en="The real calculation history, newest first.">Riwayat kalkulasi yang asli, terbaru di atas.</figcaption></figure>
+<p class="go" style="margin-top:12px"><a href="d/sso-activity.png" data-href-en="d/sso-activity-en.png" target="_blank" rel="noopener" data-en="Open the activity diagram">Buka activity diagram-nya</a></p></div>
+</div>
+</div></section>
+
+<section class="f cream"><div class="w">
+<div class="two">
+<h2 class="h" data-en="Honest about its limits">Jujur soal batas anti-curang</h2>
+<p class="lead" data-en="The committee knew these limits, and no one is disqualified on logs alone.">Batas ini disampaikan ke panitia, dan diskualifikasi tidak diputuskan dari log saja.</p>
+</div>
+<div class="ya mt2">
+<div><h3 data-en="Detected">Terdeteksi</h3><ul><li data-en="Switching tabs">Pindah tab</li>
+<li data-en="Leaving fullscreen">Keluar layar penuh</li>
+<li data-en="Copy and paste">Salin-tempel</li>
+<li data-en="A second device">Perangkat kedua</li></ul></div>
+<div><h3 data-en="Not detected">Tidak terdeteksi</h3><ul><li data-en="Screenshots">Tangkapan layar</li>
+<li data-en="A second phone on the desk">HP kedua di meja</li></ul></div>
+</div>
+<div class="facts mt2">
+<div><h3 data-en="Answer keys never leave the server">Kunci jawaban tak pernah keluar server</h3><p data-en="The student app reads questions only through an API that strips the key columns. Timers and scores are computed on the server; the phone clock is for display only.">Aplikasi murid hanya membaca soal lewat API yang menyaring kolom kunci. Timer dan skor dihitung di server; jam HP hanya untuk tampilan.</p></div>
+<div><h3 data-en="Audited on 10 properties">Diaudit 10 sifat</h3><p data-en="Stored results are re-checked against raw data: scores match answers, no one passes in two subjects, test accounts stay out of the rankings. It found 0 problems.">Hasil tersimpan diperiksa ulang terhadap data mentah: skor cocok dengan jawaban, tak ada yang lolos di dua mapel, akun uji coba tidak ikut peringkat. Temuannya 0.</p></div>
+</div>
+</div></section>
+
+<section class="f paper"><div class="w">
+<h2 class="h" data-en="Results you can check">Hasil yang bisa diperiksa</h2>
+<table class="led mt2"><tbody>
+<tr><th scope="row">239</th><td data-en="questions used in 32 exams over 3 days: 218 multiple choice and 21 essays">soal diujikan dalam 32 ujian selama 3 hari: 218 pilihan ganda dan 21 esai</td></tr>
+<tr><th scope="row" data-en="4,181">4.181</th><td data-en="answers graded from 143 exam sessions; 79 students, 10 teachers, 9 subjects">jawaban dinilai dari 143 sesi ujian; 79 murid, 10 guru, 9 mapel</td></tr>
+<tr><th scope="row" data-en="77 of 79">77 dari 79</th><td data-en="students fully graded; 40 went on to coaching">murid tuntas dinilai; 40 murid lolos ke pembinaan</td></tr>
+<tr><th scope="row" data-en="1,495">1.495</th><td data-en="audit entries and 192 proctoring events recorded">entri audit dan 192 event pengawasan tercatat</td></tr>
+<tr><th scope="row">472</th><td data-en="pages generated: 2 notice boards, 5 announcements, 6 summaries, 459 per-student sheets">halaman terbit otomatis: 2 papan, 5 pengumuman, 6 rekap, 459 lembar per murid</td></tr>
+<tr><th scope="row">198</th><td data-en="automated checks guard the selection rules">pemeriksaan otomatis menjaga aturan seleksi</td></tr>
+</tbody></table>
+<div class="two top mt2">
+<h3 data-en="Transparent in three layers">Transparan tiga lapis</h3>
+<p class="lead" data-en="A notice board, a full announcement with the grading method, a score summary for everyone, and a sheet per student showing each question, answer and score.">Papan pengumuman, pengumuman lengkap dengan metode penilaian, rekap nilai semua peserta, dan lembar per murid berisi tiap soal, jawaban, dan skornya.</p>
+</div>
+<ol class="pace mt3">
+<li style="--d:43"><div><b data-en="18 August">18 Agustus</b><span data-en="Spec locked">Spesifikasi dikunci</span></div></li>
+<li style="--d:46"><div><b>30 September</b><span data-en="Version 1 complete">Versi 1 lengkap</span></div></li>
+<li class="made" style="--d:3"><div><b>15–17 November</b><span data-en="Selection held, final results on day three">Seleksi berjalan, hasil final keluar di hari ketiga</span></div></li>
+</ol>
+<div class="two top mt2">
+<h3 data-en="Built with">Dibangun dengan</h3>
+<p class="lead" data-en="Next.js 16, React 19, TypeScript, Tailwind v4, Supabase (PostgreSQL, Auth, Realtime, RLS), PWA and server-side LaTeX">Next.js 16, React 19, TypeScript, Tailwind v4, Supabase (PostgreSQL, Auth, Realtime, RLS), PWA, dan LaTeX di server</p>
+</div>
+</div></section>
+
+<section class="f sand"><a class="w next" href="sasma.html"><p class="lead" data-en="The other case study: SASMA-GM, the school’s academic system">Studi kasus lainnya: SASMA-GM, sistem akademik sekolah</p><h2 class="vt-sasma" data-en="Why are reports such a chore?">Bikin rapor kok repot?</h2></a></section>
+</main>
+
+<footer class="f sage end"><div class="w">
+<p class="motto" data-en="&lt;span class=&quot;br&quot;&gt;Tedious?&lt;/span&gt; Systemize it."><span class="br">Repot?</span> Jadikan sistem.</p>
+<div class="two">
+<p class="say" data-en="M. Aziz Al Assad, S.T., Gr. An informatics teacher who analyses, designs and runs systems.">M. Aziz Al Assad, S.T., Gr. Guru informatika yang menganalisis, merancang, dan menjalankan sistem.</p>
+<p class="go"><a class="btn" href="https://www.linkedin.com/in/azizalassad/" rel="me" data-en="Reach me on LinkedIn">Hubungi lewat LinkedIn</a></p>
+</div>
+<p class="fine">© 2026 M. Aziz Al Assad, S.T., Gr.</p>
+</div></footer>
+<script src="main.js"></script>
+</body>
+</html>
